@@ -17,6 +17,8 @@ class CoaLevelOne extends Model
 
     protected $table = 'coa_level_1';
 
+    protected $keyType = 'string';
+
     public $timestamps = false;
 
     // Relationships

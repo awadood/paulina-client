@@ -17,6 +17,8 @@ class CoaLevelThree extends Model
 
     protected $table = 'coa_level_3';
 
+    protected $keyType = 'string';
+
     // Relationships
 
     /**
