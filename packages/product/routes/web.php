@@ -1,0 +1,53 @@
+<?php
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\Route;
+use Paulina\Product\Http\Controllers\ProductController;
+use Paulina\Product\Http\Controllers\StockController;
+use Paulina\Product\Http\Controllers\StockItemController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::middleware(['web', 'auth'])->group(function () {
+    Route::get('/products', [ProductController::class, 'index'])
+        ->name(config('permission.route.product-index'));
+    Route::post('/products', [ProductController::class, 'store'])
+        ->name(config('permission.route.product-store'));
+    Route::get('/products/{product}', [ProductController::class, 'show'])
+        ->name(config('permission.route.product-show'));
+    Route::put('/products/{product}', [ProductController::class, 'update'])
+        ->name(config('permission.route.product-update'));
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])
+        ->name(config('permission.route.product-destroy'));
+
+    Route::get('/stocks', [StockController::class, 'index'])
+        ->name(config('permission.route.stock-index'));
+    Route::post('/stocks', [StockController::class, 'store'])
+        ->name(config('permission.route.stock-store'));
+    Route::get('/stocks/{stock}', [StockController::class, 'show'])
+        ->name(config('permission.route.stock-show'));
+    Route::put('/stocks/{stock}', [StockController::class, 'update'])
+        ->name(config('permission.route.stock-update'));
+    Route::delete('/stocks/{stock}', [StockController::class, 'destroy'])
+        ->name(config('permission.route.stock-destroy'));
+
+    Route::get('/stock/items', [StockItemController::class, 'index'])
+        ->name(config('permission.route.stock-item-index'));
+    Route::post('/stock/items', [StockItemController::class, 'store'])
+        ->name(config('permission.route.stock-item-store'));
+    Route::get('/stock/items/{stockItem}', [StockItemController::class, 'show'])
+        ->name(config('permission.route.stock-item-show'));
+    Route::put('/stock/items/{stockItem}', [StockItemController::class, 'update'])
+        ->name(config('permission.route.stock-item-update'));
+    Route::delete('/stock/items/{stockItem}', [StockItemController::class, 'destroy'])
+        ->name(config('permission.route.stock-item-destroy'));
+});

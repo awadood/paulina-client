@@ -1,0 +1,33 @@
+{
+    "name": "paulina/marketing",
+    "description": "Marketing",
+    "type": "library",
+    "license": "Commercial",
+    "authors": [
+        {
+            "name": "Abdul Wadood",
+            "email": "awadoodraj@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Paulina\\Marketing\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Paulina\\Marketing\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Paulina\\Marketing\\Providers\\MarketingServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=7.4"
+    }
+}

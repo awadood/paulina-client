@@ -1,0 +1,31 @@
+{
+    "name": "paulina/appointment",
+    "description": "An appointments module for managing the employees schedule",
+    "type": "library",
+    "license": "Commercial",
+    "authors": [
+        {
+            "name": "Abdul Wadood",
+            "email": "awadoodraj@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Paulina\\Appointment\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Paulina\\Appointment\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Paulina\\Appointment\\Providers\\AppointmentServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "require": {}
+}

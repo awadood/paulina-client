@@ -1,0 +1,33 @@
+{
+    "name": "paulina/suvey",
+    "description": "Surveys",
+    "type": "library",
+    "license": "Commercial",
+    "authors": [
+        {
+            "name": "Abdul Wadood",
+            "email": "awadoodraj@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Paulina\\Survey\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Paulina\\Survey\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Paulina\\Survey\\Providers\\SurveyServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=7.4"
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "name": "paulina/ems",
+    "description": "Employee Management System",
+    "type": "library",
+    "license": "Commercial",
+    "authors": [
+        {
+            "name": "Abdul Wadood",
+            "email": "awadoodraj@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Paulina\\Ems\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Paulina\\Ems\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Paulina\\Ems\\Providers\\EmsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=7.4"
+    }
+}
