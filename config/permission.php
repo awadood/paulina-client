@@ -344,7 +344,10 @@ return [
 
         'appointment-agenda' => 'View Agenda',
         'appointment-store' => 'Create Appointment',
-        'appointment-change-status' => 'Change Appointment Status',
+        'change-service-status' => 'Change Appointment Status',
+        'change-payment-status' => 'Change Payment Status',
+        'change-specialist' => 'Change Specialist',
+        'change-appointment-time' => 'Change Appointment Time',
 
     ],
 ];

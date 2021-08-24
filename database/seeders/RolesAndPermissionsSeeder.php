@@ -265,7 +265,10 @@ class RolesAndPermissionsSeeder extends Seeder
 
                     config('permission.route.appointment-agenda'),
                     config('permission.route.appointment-store'),
-                    config('permission.route.appointment-change-status'),
+                    config('permission.route.change-service-status'),
+                    config('permission.route.change-payment-status'),
+                    config('permission.route.change-specialist'),
+                    config('permission.route.change-appointment-time'),
 
                 ],
             ],

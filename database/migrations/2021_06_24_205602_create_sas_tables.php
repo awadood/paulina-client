@@ -172,7 +172,7 @@ class CreateSasTables extends Migration
             $table->bigIncrements('id');
             $table->string('name');
             $table->smallInteger('duration');
-            $table->decimal('original_price');
+            $table->decimal('retail_price');
             $table->decimal('cost_price')->nullable();
             $table->text('cost_notes')->nullable();
             $table->decimal('commission');
@@ -642,25 +642,26 @@ class CreateSasTables extends Migration
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('appointment_id')->references('id')->on('appointments');
         });
-        Schema::create('coa_l1_heads', function (Blueprint $table) {
+        Schema::create('coa_level_1', function (Blueprint $table) {
             $table->string('id')->primary();
             $table->string('title');
         });
-        Schema::create('coa_l2_heads', function (Blueprint $table) {
+        Schema::create('coa_level_2', function (Blueprint $table) {
             $table->string('id')->primary();
             $table->string('title');
             $table->string('level_one_id');
 
-            $table->foreign('level_one_id')->references('id')->on('coa_l1_heads');
+            $table->foreign('level_one_id')->references('id')->on('coa_level_1');
         });
-        Schema::create('coa_l3_heads', function (Blueprint $table) {
+        Schema::create('coa_level_3', function (Blueprint $table) {
             $table->string('id')->primary();
             $table->string('title');
             $table->string('level_two_id');
             $table->string('level_one_id');
+            $table->timestamps();
 
-            $table->foreign('level_two_id')->references('id')->on('coa_l2_heads');
-            $table->foreign('level_one_id')->references('id')->on('coa_l1_heads');
+            $table->foreign('level_two_id')->references('id')->on('coa_level_2');
+            $table->foreign('level_one_id')->references('id')->on('coa_level_1');
         });
         Schema::create('discounts', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -810,6 +811,8 @@ class CreateSasTables extends Migration
             $table->decimal('retail_price');
             $table->decimal('sale_commission')->default(0);
             $table->text('notes')->nullable();
+            $table->smallInteger('quantity');
+            $table->smallInteger('notify_stock_quantity');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('product_stock_id');
             $table->timestamps();
@@ -824,6 +827,8 @@ class CreateSasTables extends Migration
             $table->decimal('cost_price');
             $table->decimal('retail_price');
             $table->decimal('sale_commission')->default(0);
+            $table->smallInteger('quantity');
+            $table->smallInteger('notify_stock_quantity');
             $table->unsignedBigInteger('product_stock_id');
             $table->unsignedBigInteger('product_id');
 
@@ -907,8 +912,10 @@ class CreateSasTables extends Migration
             $table->string('cheque_number')->nullable();
             $table->string('bank_name')->nullable();
             $table->string('bank_branch')->nullable();
+            $table->string('user_name');
             $table->boolean('is_adjustment')->default(false);
             $table->string('payment_option_code');
+            $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_branch_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
@@ -919,6 +926,7 @@ class CreateSasTables extends Migration
             $table->index(['client_id', 'voucher_number']);
 
             $table->foreign('payment_option_code')->references('code')->on('payment_options');
+            $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_branch_id')->references('id')->on('client_branches');
             $table->foreign('client_id')->references('id')->on('clients');
         });
@@ -926,6 +934,11 @@ class CreateSasTables extends Migration
             $table->bigIncrements('id');
             $table->decimal('dr_amount');
             $table->decimal('cr_amount');
+            $table->string('service_name');
+            $table->string('product_name');
+            $table->string('employee_name');
+            $table->string('discount_name');
+            $table->string('promotion_name');
             $table->unsignedBigInteger('account_cashbook_id');
             $table->string('dr_id');
             $table->string('cr_id');
@@ -937,13 +950,27 @@ class CreateSasTables extends Migration
             $table->timestamps();
 
             $table->foreign('account_cashbook_id')->references('id')->on('account_cashbooks');
-            $table->foreign('dr_id')->references('id')->on('coa_l3_heads');
-            $table->foreign('cr_id')->references('id')->on('coa_l3_heads');
+            $table->foreign('dr_id')->references('id')->on('coa_level_3');
+            $table->foreign('cr_id')->references('id')->on('coa_level_3');
             $table->foreign('service_id')->references('id')->on('services');
             $table->foreign('product_id')->references('id')->on('products');
             $table->foreign('employee_id')->references('id')->on('employees');
             $table->foreign('discount_id')->references('id')->on('discounts');
             $table->foreign('promotion_id')->references('id')->on('promotions');
+        });
+        Schema::create('closed_months', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->smallInteger('year_month');
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('client_id');
+            $table->timestamps();
+
+            $table->unique(['client_id', 'year_month']);
+
+            $table->index(['client_id', 'year_month']);
+
+            $table->foreign('user_id')->references('id')->on('users');
+            $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('invoices', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -1154,6 +1181,7 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('invoice_comments');
         Schema::dropIfExists('invoice_items');
         Schema::dropIfExists('invoices');
+        Schema::dropIfExists('closed_months');
         Schema::dropIfExists('account_cashbook_entries');
         Schema::dropIfExists('account_cashbooks');
         Schema::dropIfExists('promotion_customers');
@@ -1176,9 +1204,9 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('survey_question_types');
         Schema::dropIfExists('survey_summary_action_types');
         Schema::dropIfExists('discounts');
-        Schema::dropIfExists('coa_l3_heads');
-        Schema::dropIfExists('coa_l2_heads');
-        Schema::dropIfExists('coa_l1_heads');
+        Schema::dropIfExists('coa_level_3');
+        Schema::dropIfExists('coa_level_2');
+        Schema::dropIfExists('coa_level_1');
         Schema::dropIfExists('customer_payments');
         Schema::dropIfExists('appointment_service_statuses');
         Schema::dropIfExists('appointment_services');

@@ -21,7 +21,7 @@ class AppointmentServiceTransformer extends TransformerAbstract
     {
         $transformedService = [
             'id' => $service->id,
-            'appointment_date' => $service->appointment_date,
+            'agenda_date' => $service->agenda_date,
             'employee_preferred' => $service->employee_preferred,
             'start_time' => $service->start_time,
             'end_time' => $service->end_time,

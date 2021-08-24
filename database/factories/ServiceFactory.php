@@ -35,7 +35,7 @@ class ServiceFactory extends Factory
         return [
             'name' => $this->faker->streetName,
             'duration' => $minutes - ($minutes % 15),
-            'original_price' => $originalPrice,
+            'retail_price' => $originalPrice,
             'cost_price' => round($originalPrice - ($originalPrice * 0.2), 2),
             'cost_notes' => $this->faker->text(),
             'commission' => $this->faker->randomDigit(),

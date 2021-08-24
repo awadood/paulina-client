@@ -53,6 +53,14 @@ class AppointmentRepository implements IAppointmentRepository
     /**
      * @inheritDoc
      */
+    public function changePaymentStatus(AppointmentService $appointmentService, string $status, int $modifier): void
+    {
+        $appointmentService->update(['payment_status' => $status]);
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function changeServiceStatus(int $appointmentServiceId, string $status, ?string $notes, int $modifier): void
     {
         AppointmentServiceStatus::create([
@@ -61,6 +69,26 @@ class AppointmentRepository implements IAppointmentRepository
             'notes' => $notes,
             'modified_by' => $modifier,
         ]);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function changeSpecialist(
+        AppointmentService $appointmentService,
+        int $employeeId,
+        bool $preferred,
+        int $modifier
+    ): void {
+        $appointmentService->update(['employee_id' => $employeeId, 'employee_preferred' => $preferred]);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function changeTime(AppointmentService $appointmentService, string $start, string $end, int $modifier): void
+    {
+        $appointmentService->update(['start_time' => $start, 'end_time' => $end]);
     }
 
     /**

@@ -35,7 +35,6 @@ class CreateUsersTable extends Migration
             $table->rememberToken();
             $table->timestamp('audit_trail_viewed_at')->default(Carbon::now()->subDays(2));
             $table->timestamp('notification_viewed_at')->default(Carbon::now()->subDays(2));
-            $table->boolean('active')->default(true);
             $table->string('user_status_reason')->nullable();
             $table->string('user_status_code');
             $table->timestamps();

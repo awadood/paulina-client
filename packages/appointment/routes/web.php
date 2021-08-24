@@ -21,5 +21,11 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::post('/appointments', [AppointmentController::class, 'store'])
         ->name(config('permission.route.appointment-store'));
     Route::post('/appointments/service/status/{service}', [AppointmentController::class, 'changeServiceStatus'])
-        ->name(config('permission.route.appointment-store'));
+        ->name(config('permission.route.change-service-status'));
+    Route::post('/appointments/payment/status/{service}', [AppointmentController::class, 'changePaymentStatus'])
+        ->name(config('permission.route.change-payment-status'));
+    Route::post('/appointments/service/specialist/{service}', [AppointmentController::class, 'changeSpecialist'])
+        ->name(config('permission.route.change-specialist'));
+    Route::post('/appointments/service/time/{service}', [AppointmentController::class, 'changeAppointmentTime'])
+        ->name(config('permission.route.change-appointment-time'));
 });

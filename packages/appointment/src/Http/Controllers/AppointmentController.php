@@ -7,8 +7,13 @@ use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\AppointmentService;
 use App\Models\AppointmentStatus;
+use App\Models\Employee;
 use Illuminate\Http\JsonResponse;
 use Paulina\Appointment\Http\Requests\AppointmentRequest;
+use Paulina\Appointment\Http\Requests\AppointmentTimeRequest;
+use Paulina\Appointment\Http\Requests\PaymentStatusRequest;
+use Paulina\Appointment\Http\Requests\ServiceStatusRequest;
+use Paulina\Appointment\Http\Requests\SpecialistRequest;
 use Paulina\Appointment\Repository\Contracts\IAppointmentRepository;
 use Paulina\Appointment\Transformers\AppointmentServiceTransformer;
 use Paulina\Appointment\Transformers\AppointmentTransformer;
@@ -70,20 +75,63 @@ class AppointmentController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
+     * Changes payment status of the appointment service.
      *
+     * @param \Paulina\Appointment\Http\Requests\PaymentStatusRequest $request
      * @param \App\Models\AppointmentService $service
      * @return \Illuminate\Http\JsonResponse
      */
-    public function changeServiceStatus(AppointmentService $service): JsonResponse
+    public function changePaymentStatus(PaymentStatusRequest $request, AppointmentService $service): JsonResponse
     {
-        $data = $this->validatedData();
-        $this->repository->changeServiceStatus(
-            $service->id,
-            $data['status'],
-            $data['notes'],
+        $this->repository->changePaymentStatus($service, $request->status, session('user_id'));
+        return response()->json();
+    }
+
+    /**
+     * Changes status of the appointment service.
+     *
+     * @param \Paulina\Appointment\Http\Requests\ServiceStatusRequest $request
+     * @param \App\Models\AppointmentService $service
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function changeServiceStatus(ServiceStatusRequest $request, AppointmentService $service): JsonResponse
+    {
+        $this->repository->changeServiceStatus($service->id, $request->status, $request->notes, session('user_id'));
+        return response()->json();
+    }
+
+    /**
+     * Changes employee of the appointment service.
+     *
+     * @param \Paulina\Appointment\Http\Requests\SpecialistRequest $request
+     * @param \App\Models\AppointmentService $service
+     * @return \Illuminate\Http\JsonResponse
+     * @throws \Illuminate\Auth\Access\AuthorizationException
+     */
+    public function changeSpecialist(SpecialistRequest $request, AppointmentService $service): JsonResponse
+    {
+        $employee = Employee::findOrFail($request->employee_id);
+        parent::isIllegalAttempt($employee);
+
+        $this->repository->changeSpecialist(
+            $service,
+            $request->employee_id,
+            $request->employee_preferred,
             session('user_id'),
         );
+        return response()->json();
+    }
+
+    /**
+     * Changes appointment time of the appointment service.
+     *
+     * @param \Paulina\Appointment\Http\Requests\AppointmentTimeRequest $request
+     * @param \App\Models\AppointmentService $service
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function changeAppointmentTime(AppointmentTimeRequest $request, AppointmentService $service): JsonResponse
+    {
+        $this->repository->changeTime($service, $request->start_time, $request->end_time, session('user_id'));
         return response()->json();
     }
 
@@ -93,18 +141,7 @@ class AppointmentController extends Controller
      */
     private function validatedData(): array
     {
-        $statuses = implode(',', [
-            AppointmentStatus::SCHEDULED,
-            AppointmentStatus::ONGOING,
-            AppointmentStatus::COMPLETED,
-            AppointmentStatus::CANCELED,
-            AppointmentStatus::CLIENT_NOT_APPEARED,
-        ]);
-        $rules = [
-            'status' => ['required', 'string', 'max:255', 'in:' . $statuses],
-            'notes' => ['string', 'max:255'],
-        ];
-        return request()->validate($rules);
+        return [];
     }
 
     /**
@@ -124,7 +161,7 @@ class AppointmentController extends Controller
      */
     public function update(Appointment $appointment): JsonResponse
     {
-        $data = $this->validatedData();
+        $data = $this->validatedData();//TODO whether to keep this method or not.
 
         $this->repository->update($appointment, $data);
 

@@ -56,6 +56,7 @@ class AllStatusesSeeder extends Seeder
         PaymentOption::create(['code' => 'CHEQUE', 'name' => 'Cheque']);
         PaymentOption::create(['code' => 'CREDIT_CARD', 'name' => 'Credit Card']);
         PaymentOption::create(['code' => 'DEBIT_CARD', 'name' => 'Debit Card']);
+        PaymentOption::create(['code' => 'JV_TRANSACTION', 'name' => 'Journal Voucher']);
 
         SurveyQuestionType::truncate();
         SurveyQuestionType::create(['code' => 'MULTIPLE_CHOICE', 'name' => 'Multiple Choice']);
