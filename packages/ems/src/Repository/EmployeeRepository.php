@@ -22,7 +22,7 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Employee::where('client_id', $clientId)->orderBy('calling_name')->get();
+        return Employee::where('client_id', $clientId)->orderBy('active', 'desc')->orderBy('calling_name')->get();
     }
 
     /**
@@ -30,7 +30,23 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
      */
     public function listSpecialists(int $clientId): Collection|static
     {
-        return Employee::where('client_id', $clientId)->where('specialist', true)->orderBy('calling_name')->get();
+        return Employee::where('client_id', $clientId)
+            ->where('specialist', true)
+            ->orderBy('active', 'desc')
+            ->orderBy('calling_name')
+            ->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function listSpecialistsForAgenda(int $clientId): Collection|static
+    {
+        return Employee::with('services')
+            ->with('attendance')
+            ->where('specialist', '=', true)
+            ->where('active', '=', true)
+            ->get();
     }
 
     /**

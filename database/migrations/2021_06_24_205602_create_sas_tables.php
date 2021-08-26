@@ -501,7 +501,8 @@ class CreateSasTables extends Migration
         });
         Schema::create('employee_leaves', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->date('leave_date');
+            $table->date('from_date');
+            $table->date('to_date');
             $table->decimal('leave_count');
             $table->string('reason')->nullable();
             $table->boolean('dismissed')->default(false);
@@ -1160,6 +1161,21 @@ class CreateSasTables extends Migration
 
             $table->foreign('work_schedule_id')->references('id')->on('work_schedules');
         });
+        Schema::create('attendances', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->date('date');
+            $table->boolean('present');
+            $table->boolean('notified');
+            $table->smallInteger('late_minutes')->default(0);
+            $table->unsignedBigInteger('work_hour_id');
+            $table->unsignedBigInteger('employee_id');
+            $table->timestamps();
+
+            $table->index(['date', 'employee_id']);
+
+            $table->foreign('work_hour_id')->references('id')->on('work_hours');
+            $table->foreign('employee_id')->references('id')->on('employees');
+        });
     }
 
     /**
@@ -1169,6 +1185,7 @@ class CreateSasTables extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('attendance');
         Schema::dropIfExists('work_hours');
         Schema::dropIfExists('work_schedules');
         Schema::dropIfExists('work_schedule_selectors');

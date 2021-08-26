@@ -179,4 +179,12 @@ class Employee extends Model
     {
         return $this->hasMany(AppointmentService::class);
     }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function attendance(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
+    }
 }
