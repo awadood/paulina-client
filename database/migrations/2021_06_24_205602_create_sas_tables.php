@@ -224,13 +224,15 @@ class CreateSasTables extends Migration
             $table->boolean('walked_in');
             $table->string('customer_name');
             $table->string('contact_number');
+            $table->string('particular_products')->nullable();
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
             $table->index(['client_id', 'appointment_date']);
-            $table->index('contact_number');
+            $table->index('contact_number', null, 'hash');
+            $table->index('customer_id', null, 'hash');
 
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('user_id')->references('id')->on('users');
@@ -643,6 +645,30 @@ class CreateSasTables extends Migration
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('appointment_id')->references('id')->on('appointments');
         });
+        Schema::create('customer_profiles', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->integer('total_appointment_services');
+            $table->integer('canceled_appointment_services');
+            $table->integer('refunded_appointment_services');
+            $table->integer('total_purchased_products');
+            $table->decimal('total_payments')->default(0);
+            $table->decimal('outstanding_balance');
+            $table->unsignedBigInteger('customer_id');
+            $table->timestamps();
+
+            $table->foreign('customer_id')->references('id')->on('customers');
+        });
+        Schema::create('customer_identities', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('contact_number');
+            $table->string('notes')->nullable();
+            $table->integer('customer_id');
+            $table->timestamps();
+
+            $table->index(['contact_number']);
+
+            $table->foreign('customer_id')->references('id')->on('customers');
+        });
         Schema::create('coa_level_1', function (Blueprint $table) {
             $table->string('id')->primary();
             $table->string('title');
@@ -916,6 +942,9 @@ class CreateSasTables extends Migration
             $table->string('user_name');
             $table->boolean('is_adjustment')->default(false);
             $table->string('payment_option_code');
+            $table->text('appointment_serialized');
+            $table->text('discount_serialized')->nullable();
+            $table->text('promotion_serialized')->nullable();
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_branch_id');
             $table->unsignedBigInteger('client_id');
@@ -1185,7 +1214,7 @@ class CreateSasTables extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('attendance');
+        Schema::dropIfExists('attendances');
         Schema::dropIfExists('work_hours');
         Schema::dropIfExists('work_schedules');
         Schema::dropIfExists('work_schedule_selectors');
@@ -1224,6 +1253,8 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('coa_level_3');
         Schema::dropIfExists('coa_level_2');
         Schema::dropIfExists('coa_level_1');
+        Schema::dropIfExists('customer_identities');
+        Schema::dropIfExists('customer_profiles');
         Schema::dropIfExists('customer_payments');
         Schema::dropIfExists('appointment_service_statuses');
         Schema::dropIfExists('appointment_services');

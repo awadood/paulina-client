@@ -25,6 +25,7 @@ class Appointment extends Model
         'walked_in',
         'customer_name',
         'contact_number',
+        'particular_products',
         'username',
         'customer_id',
         'user_id',

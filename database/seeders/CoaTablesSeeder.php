@@ -26,603 +26,189 @@ class CoaTablesSeeder extends Seeder
         CoaLevelTwo::truncate();
         CoaLevelOne::truncate();
 
-        CoaLevelOne::create(['id' => 'income', 'title' => 'Income']);
-        CoaLevelOne::create(['id' => 'other_income', 'title' => 'Other Income']);
-        CoaLevelOne::create(['id' => 'expenditure', 'title' => 'Expenditure']);
-        CoaLevelOne::create(['id' => 'non_current_assets', 'title' => 'Non Current Assets']);
-        CoaLevelOne::create(['id' => 'current_assets', 'title' => 'Current Assets']);
-        CoaLevelOne::create(['id' => 'equity', 'title' => 'Equity']);
-        CoaLevelOne::create(['id' => 'non_current_liabilities', 'title' => 'Non Current Liabilities']);
-        CoaLevelOne::create(['id' => 'current_liabilities', 'title' => 'Current Liabilities']);
+        foreach ($this->coaLevelOne() as $head) {
+            CoaLevelOne::create($head);
+        }
 
-        CoaLevelTwo::create(['id' => 'salon_income', 'title' => 'Salon Income', 'level_one_id' => 'income']);
-        CoaLevelTwo::create(['id' => 'spa_income', 'title' => 'Spa Income', 'level_one_id' => 'income']);
-        CoaLevelTwo::create(['id' => 'product_sale', 'title' => 'Product Sale', 'level_one_id' => 'income']);
+        foreach ($this->coaLevelTwo() as $head) {
+            CoaLevelTwo::create(['id' => $head[0], 'title' => $head[1], 'level_one_id' => $head[2]]);
+        }
 
-        CoaLevelTwo::create([
-            'id' => 'additional_charges',
-            'title' => 'Additional Charges',
-            'level_one_id' => 'other_income'
-        ]);
+        foreach ($this->coaLevelThree() as $head) {
+            CoaLevelThree::create([
+                'id' => $head[0],
+                'title' => $head[1],
+                'level_one_id' => $head[2],
+                'level_two_id' => $head[3],
+            ]);
+        }
+    }
 
-        CoaLevelTwo::create([
-            'id' => 'administrative_expenses',
-            'title' => 'Administrative Expenses',
-            'level_one_id' => 'expenditure'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'commissions',
-            'title' => 'Commissions',
-            'level_one_id' => 'expenditure'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'discount_packages',
-            'title' => 'Discount Packages',
-            'level_one_id' => 'expenditure'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'promotions',
-            'title' => 'Promotions',
-            'level_one_id' => 'expenditure'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'repair_and_maintenance',
-            'title' => 'Repair And Maintenance',
-            'level_one_id' => 'expenditure'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'loss_on_disposal_of_fixed_assets',
-            'title' => 'Loss On Disposal Of Fixed Assets',
-            'level_one_id' => 'expenditure'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'prior_year_adjustment',
-            'title' => 'Prior Year Adjustment',
-            'level_one_id' => 'expenditure'
-        ]);
+    /**
+     * @return \string[][]
+     */
+    private function coaLevelOne(): array
+    {
+        return [
+            ['id' => 'income', 'title' => 'Income'],
+            ['id' => 'other_income', 'title' => 'Other Income'],
+            ['id' => 'expenditure', 'title' => 'Expenditure'],
+            ['id' => 'non_current_assets', 'title' => 'Non Current Assets'],
+            ['id' => 'current_assets', 'title' => 'Current Assets'],
+            ['id' => 'equity', 'title' => 'Equity'],
+            ['id' => 'non_current_liabilities', 'title' => 'Non Current Liabilities'],
+            ['id' => 'current_liabilities', 'title' => 'Current Liabilities'],
+        ];
+    }
 
-        CoaLevelTwo::create([
-            'id' => 'property_plant_and_equipment',
-            'title' => 'Property Plant And Equipment',
-            'level_one_id' => 'non_current_assets'
-        ]);
+    /**
+     * @return \string[][]
+     */
+    private function coaLevelTwo(): array
+    {
+        return [
+            ['product_sale', 'Product Sale', 'income'],
+            ['salon_income', 'Salon Income', 'income'],
+            ['spa_income', 'Spa Income', 'income'],
 
-        CoaLevelTwo::create([
-            'id' => 'employee_gratuity_fund',
-            'title' => 'Employee Gratuity Fund',
-            'level_one_id' => 'non_current_assets'
-        ]);
+            ['additional_charges', 'Additional Charges', 'other_income'],
 
-        CoaLevelTwo::create([
-            'id' => 'interest_on_employee_gratuity_fund',
-            'title' => 'Interest On Employee Gratuity Fund',
-            'level_one_id' => 'non_current_assets'
-        ]);
+            ['administrative_expenses', 'Administrative Expenses', 'expenditure'],
+            ['commissions', 'Commissions', 'expenditure'],
+            ['discount_packages', 'Discount Packages', 'expenditure'],
+            ['loss_on_disposal', 'Disposal Of Fixed Assets', 'expenditure'],
+            ['prior_year_adjustment', 'Prior Year Adjustment', 'expenditure'],
+            ['promotions', 'Promotions', 'expenditure'],
+            ['repair_and_maintenance', 'Repair And Maintenance', 'expenditure'],
 
-        CoaLevelTwo::create([
-            'id' => 'stock_and_stores',
-            'title' => 'Stock And Stores',
-            'level_one_id' => 'current_assets'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'receivables_from_customers',
-            'title' => 'Receivables From Customers',
-            'level_one_id' => 'current_assets'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'advances_deposits_and_prepayments',
-            'title' => 'Advances, Deposits And Prepayments',
-            'level_one_id' => 'current_assets'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'cash_and_bank_balances',
-            'title' => 'Cash And Bank Balances',
-            'level_one_id' => 'current_assets'
-        ]);
+            ['employee_gratuity_fund', 'Employee Gratuity Fund', 'non_current_assets'],
+            ['interest', 'Interest', 'non_current_assets'],
+            ['property_and_equipment', 'Property And Equipment', 'non_current_assets'],
 
-        CoaLevelTwo::create([
-            'id' => 'capital',
-            'title' => 'Capital',
-            'level_one_id' => 'equity'
-        ]);
-        CoaLevelTwo::create([
-            'id' => 'reserves',
-            'title' => 'Reserves',
-            'level_one_id' => 'equity'
-        ]);
+            ['advances_and_deposits_and_prepayments', 'Advances And Deposits And Prepayments', 'current_assets'],
+            ['cash_and_bank_balances', 'Cash And Bank Balances', 'current_assets'],
+            ['receivables_from_customers', 'Receivables From Customers', 'current_assets'],
+            ['stock_and_stores', 'Stock And Stores', 'current_assets'],
 
-        CoaLevelTwo::create([
-            'id' => 'staff_gratuity',
-            'title' => 'Staff Gratuity',
-            'level_one_id' => 'non_current_liabilities'
-        ]);
+            ['capital', 'Capital', 'equity'],
+            ['reserves', 'Reserves', 'equity'],
 
-        CoaLevelTwo::create(['id' => 'lease', 'title' => 'Lease', 'level_one_id' => 'current_liabilities']);
-        CoaLevelTwo::create([
-            'id' => 'creditors_accrual_and_other_liabilities',
-            'title' => 'Creditors, Accrual And Other Liabilities',
-            'level_one_id' => 'current_liabilities'
-        ]);
-        CoaLevelTwo::create(['id' => 'tax_payable', 'title' => 'Tax Payable', 'level_one_id' => 'current_liabilities']);
+            ['staff_gratuity', 'Staff Gratuity', 'non_current_liabilities'],
 
-        CoaLevelThree::create([
-            'id' => 'salon_service',
-            'title' => 'Salon Service',
-            'level_one_id' => 'income',
-            'level_two_id' => 'salon_income',
-        ]);
+            ['creditors_and_accrual_and_others', 'Creditors And Accrual And Others', 'current_liabilities'],
+            ['lease', 'Lease', 'current_liabilities'],
+            ['tax_payable', 'Tax Payable', 'current_liabilities'],
+        ];
+    }
 
-        CoaLevelThree::create([
-            'id' => 'spa_service',
-            'title' => 'Spa Service',
-            'level_one_id' => 'income',
-            'level_two_id' => 'spa_income',
-        ]);
+    /**
+     * @return \string[][]
+     */
+    private function coaLevelThree(): array
+    {
+        return [
+            ['product_sale', 'Product Sale', 'income', 'product_sale'],
 
-        CoaLevelThree::create([
-            'id' => 'product_sale',
-            'title' => 'Product Sale',
-            'level_one_id' => 'income',
-            'level_two_id' => 'product_sale',
-        ]);
+            ['salon_service', 'Salon Service', 'income', 'salon_income'],
 
-        CoaLevelThree::create([
-            'id' => 'additional_charges',
-            'title' => 'Additional Charges',
-            'level_one_id' => 'other_income',
-            'level_two_id' => 'additional_charges',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'home_service_charges',
-            'title' => 'Home Service Charges',
-            'level_one_id' => 'other_income',
-            'level_two_id' => 'additional_charges',
-        ]);
+            ['spa_service', 'Spa Service', 'income', 'spa_income'],
 
-        CoaLevelThree::create([
-            'id' => 'staff salaries and wages',
-            'title' => 'Staff Salaries And Wages',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'employees_overtime',
-            'title' => 'Employees Overtime',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'gratuity',
-            'title' => 'Gratuity',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'interest_of_gratuity',
-            'title' => 'Interest of Gratuity',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'bonuses',
-            'title' => 'Bonuses',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'electricity',
-            'title' => 'Electricity',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'fuel_charges',
-            'title' => 'Fuel Charges',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'fare_charges',
-            'title' => 'Fare Charges',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'service_charges',
-            'title' => 'Service Charges',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'administrative_charges',
-            'title' => 'Administrative Charges',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'marketing',
-            'title' => 'Marketing',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'printing_and_stationery',
-            'title' => 'Printing And Stationery',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'audit_fee',
-            'title' => 'Audit Fee',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'bank_charges',
-            'title' => 'Bank Charges',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'uniforms',
-            'title' => 'Uniforms',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'medical_expenses',
-            'title' => 'Medical Expenses',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'rent',
-            'title' => 'Rent',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'depreciation',
-            'title' => 'Depreciation',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'legal_charges',
-            'title' => 'Legal Charges',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'miscellaneous',
-            'title' => 'Miscellaneous',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'administrative_expenses',
-        ]);
+            ['additional_charges', 'Additional Charges', 'other_income', 'additional_charges'],
 
-        CoaLevelThree::create([
-            'id' => 'salon_service_commission',
-            'title' => 'Salon Service Commission',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'commissions',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'spa_service_commission',
-            'title' => 'Spa Service Commission',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'commissions',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'product_sale_commission',
-            'title' => 'Product Sale Commission',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'commissions',
-        ]);
+            ['administrative_charges', 'Administrative Charges', 'expenditure', 'administrative_expenses'],
+            ['audit_fee', 'Audit Fee', 'expenditure', 'administrative_expenses'],
+            ['bank_charges_credit_card', 'Bank Charges Credit Card', 'expenditure', 'administrative_expenses'],
+            ['bank_charges_debit_card', 'Bank Charges Debit Card', 'expenditure', 'administrative_expenses'],
+            ['bank_charges_Others', 'Bank Charges Others', 'expenditure', 'administrative_expenses'],
+            ['bonuses', 'Bonuses', 'expenditure', 'administrative_expenses'],
+            ['depreciation', 'Depreciation', 'expenditure', 'administrative_expenses'],
+            ['electricity', 'Electricity', 'expenditure', 'administrative_expenses'],
+            ['employees_overtime', 'Employees Overtime', 'expenditure', 'administrative_expenses'],
+            ['fare_charges', 'Fare Charges', 'expenditure', 'administrative_expenses'],
+            ['fuel_charges', 'Fuel Charges', 'expenditure', 'administrative_expenses'],
+            ['gratuity', 'Gratuity', 'expenditure', 'administrative_expenses'],
+            ['interest_of_gratuity', 'Interest of Gratuity', 'expenditure', 'administrative_expenses'],
+            ['legal_charges', 'Legal Charges', 'expenditure', 'administrative_expenses'],
+            ['marketing', 'Marketing', 'expenditure', 'administrative_expenses'],
+            ['medical_expenses', 'Medical Expenses', 'expenditure', 'administrative_expenses'],
+            ['miscellaneous', 'Miscellaneous', 'expenditure', 'administrative_expenses'],
+            ['printing_and_stationery', 'Printing And Stationery', 'expenditure', 'administrative_expenses'],
+            ['rent', 'Rent', 'expenditure', 'administrative_expenses'],
+            ['service_charges', 'Service Charges', 'expenditure', 'administrative_expenses'],
+            ['staff salaries and wages', 'Staff Salaries And Wages', 'expenditure', 'administrative_expenses'],
+            ['uniforms', 'Uniforms', 'expenditure', 'administrative_expenses'],
 
-        CoaLevelThree::create([
-            'id' => 'discount',
-            'title' => 'Discount',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'discount_packages',
-        ]);
+            ['product_sale_commission', 'Product Sale Commission', 'expenditure', 'commissions'],
+            ['salon_service_commission', 'Salon Service Commission', 'expenditure', 'commissions'],
+            ['spa_service_commission', 'Spa Service Commission', 'expenditure', 'commissions'],
 
-        CoaLevelThree::create([
-            'id' => 'promotion',
-            'title' => 'Promotion',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'promotions',
-        ]);
+            ['custom_discount', 'Custom Discount', 'expenditure', 'discount_packages'],
+            ['discount', 'Discount', 'expenditure', 'discount_packages'],
 
-        CoaLevelThree::create([
-            'id' => 'electric_equipments',
-            'title' => 'Electric Equipments',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'sanitary',
-            'title' => 'Sanitary',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'furniture',
-            'title' => 'Furniture',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'building_expense',
-            'title' => 'Building Expense',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'gas_equipments',
-            'title' => 'Gas Equipments',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'kitchen_equipments',
-            'title' => 'Kitchen Equipments',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'telephone_equipments',
-            'title' => 'Telephone Equipments',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'computers',
-            'title' => 'Computers',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'vehicle',
-            'title' => 'Vehicle',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'generators',
-            'title' => 'Generators',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'repair_and_maintenance',
-        ]);
+            ['disposal_of_fixed_assets', 'Disposal Of Fixed Assets', 'expenditure', 'loss_on_disposal'],
 
-        CoaLevelThree::create([
-            'id' => 'loss_on_disposal_of_fixed_assets',
-            'title' => 'Loss On Disposal Of Fixed Assets',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'loss_on_disposal_of_fixed_assets',
-        ]);
+            ['prior_year_adjustment', 'Prior Year Adjustment', 'expenditure', 'prior_year_adjustment'],
 
-        CoaLevelThree::create([
-            'id' => 'prior_year_adjustment',
-            'title' => 'Prior Year Adjustment',
-            'level_one_id' => 'expenditure',
-            'level_two_id' => 'prior_year_adjustment',
-        ]);
+            ['promotion', 'Promotion', 'expenditure', 'promotions'],
 
-        CoaLevelThree::create([
-            'id' => 'office_equipments',
-            'title' => 'Office Equipments',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'property_plant_and_equipment',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'building',
-            'title' => 'Building',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'property_plant_and_equipment',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'computer_equipments',
-            'title' => 'Computer Equipments',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'property_plant_and_equipment',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'vehicles',
-            'title' => 'Vehicles',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'property_plant_and_equipment',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'furniture_fixture',
-            'title' => 'Furniture/Fixture',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'property_plant_and_equipment',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'sale_of_fixed_assets',
-            'title' => 'Sale of Fixed Assets',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'property_plant_and_equipment',
-        ]);
+            ['building_expense', 'Building Expense', 'expenditure', 'repair_and_maintenance'],
+            ['computers', 'Computers', 'expenditure', 'repair_and_maintenance'],
+            ['electric_equipments', 'Electric Equipments', 'expenditure', 'repair_and_maintenance'],
+            ['furniture', 'Furniture', 'expenditure', 'repair_and_maintenance'],
+            ['gas_equipments', 'Gas Equipments', 'expenditure', 'repair_and_maintenance'],
+            ['generators', 'Generators', 'expenditure', 'repair_and_maintenance'],
+            ['kitchen_equipments', 'Kitchen Equipments', 'expenditure', 'repair_and_maintenance'],
+            ['sanitary', 'Sanitary', 'expenditure', 'repair_and_maintenance'],
+            ['telephone_equipments', 'Telephone Equipments', 'expenditure', 'repair_and_maintenance'],
+            ['vehicle', 'Vehicle', 'expenditure', 'repair_and_maintenance'],
 
-        CoaLevelThree::create([
-            'id' => 'employee_gratuity_fund',
-            'title' => 'Employee Gratuity Fund',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'employee_gratuity_fund',
-        ]);
+            ['employee_gratuity_fund', 'Employee Gratuity Fund', 'non_current_assets', 'employee_gratuity_fund'],
 
-        CoaLevelThree::create([
-            'id' => 'interest_on_employee_gratuity_fund',
-            'title' => 'Interest On Employee Gratuity Fund',
-            'level_one_id' => 'non_current_assets',
-            'level_two_id' => 'interest_on_employee_gratuity_fund',
-        ]);
+            ['interest_on_gratuity_fund', 'Interest On Gratuity Fund', 'non_current_assets', 'interest'],
 
-        CoaLevelThree::create([
-            'id' => 'stationary',
-            'title' => 'Stationary',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'stock_and_stores',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'products',
-            'title' => 'Products',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'stock_and_stores',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'salon_equipments',
-            'title' => 'Salon Equipments',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'stock_and_stores',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'spa_equipments',
-            'title' => 'Spa Equipments',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'stock_and_stores',
-        ]);
+            ['building', 'Building', 'non_current_assets', 'property_and_equipment'],
+            ['computer_equipments', 'Computer Equipments', 'non_current_assets', 'property_and_equipment'],
+            ['furniture_or_fixture', 'Furniture or Fixture', 'non_current_assets', 'property_and_equipment'],
+            ['office_equipments', 'Office Equipments', 'non_current_assets', 'property_and_equipment'],
+            ['sale_of_fixed_assets', 'Sale of Fixed Assets', 'non_current_assets', 'property_and_equipment'],
+            ['vehicles', 'Vehicles', 'non_current_assets', 'property_and_equipment'],
 
-        CoaLevelThree::create([
-            'id' => 'consider_good',
-            'title' => 'Consider Good',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'receivables_from_customers',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'consider_doubtful',
-            'title' => 'Consider Doubtful',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'receivables_from_customers',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'provision_for_doubtful_debts',
-            'title' => 'Provision For Doubtful Debts',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'receivables_from_customers',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'unpaid_cheque',
-            'title' => 'Unpaid Cheque',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'receivables_from_customers',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'considered_bad_debts',
-            'title' => 'Considered Bad Debts',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'receivables_from_customers',
-        ]);
+            ['advance_to_staff', 'Advance to Staff', 'current_assets', 'advances_and_deposits_and_prepayments'],
 
-        CoaLevelThree::create([
-            'id' => 'advance_to_staff',
-            'title' => 'Advance to Staff',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'advances_deposits_and_prepayments',
-        ]);
+            ['cash_at_bank', 'Cash at Bank', 'current_assets', 'cash_and_bank_balances'],
+            ['cash_in_hand', 'Cash in hand', 'current_assets', 'cash_and_bank_balances'],
+            ['online_transfer', 'Online Transfer', 'current_assets', 'cash_and_bank_balances'],
+            ['petty_cash', 'Petty Cash', 'current_assets', 'cash_and_bank_balances'],
 
-        CoaLevelThree::create([
-            'id' => 'cash_at_bank',
-            'title' => 'Cash at Bank',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'cash_and_bank_balances',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'cash_in_hand',
-            'title' => 'Cash in hand',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'cash_and_bank_balances',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'online_transfer',
-            'title' => 'Online Transfer',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'cash_and_bank_balances',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'petty_cash',
-            'title' => 'Petty Cash',
-            'level_one_id' => 'current_assets',
-            'level_two_id' => 'cash_and_bank_balances',
-        ]);
+            ['consider_doubtful', 'Consider Doubtful', 'current_assets', 'receivables_from_customers'],
+            ['consider_good', 'Consider Good', 'current_assets', 'receivables_from_customers'],
+            ['considered_bad_debts', 'Considered Bad Debts', 'current_assets', 'receivables_from_customers'],
+            ['provision_for_doubtful_debts', 'Provision For Doubtful Debts', 'current_assets', 'receivables_from_customers'],
+            ['unpaid_cheque', 'Unpaid Cheque', 'current_assets', 'receivables_from_customers'],
 
-        CoaLevelThree::create([
-            'id' => 'opening_balance',
-            'title' => 'Opening Balance',
-            'level_one_id' => 'equity',
-            'level_two_id' => 'capital',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'surplus_deficit_for_the_year',
-            'title' => 'Surplus/Deficit for the year',
-            'level_one_id' => 'equity',
-            'level_two_id' => 'capital',
-        ]);
+            ['products', 'Products', 'current_assets', 'stock_and_stores'],
+            ['salon_equipments', 'Salon Equipments', 'current_assets', 'stock_and_stores'],
+            ['spa_equipments', 'Spa Equipments', 'current_assets', 'stock_and_stores'],
+            ['stationary', 'Stationary', 'current_assets', 'stock_and_stores'],
 
-        CoaLevelThree::create([
-            'id' => 'capital_reserve',
-            'title' => 'Capital Reserve',
-            'level_one_id' => 'equity',
-            'level_two_id' => 'reserves',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'other_reserve',
-            'title' => 'Other Reserve',
-            'level_one_id' => 'equity',
-            'level_two_id' => 'reserves',
-        ]);
+            ['opening_balance', 'Opening Balance', 'equity', 'capital'],
+            ['surplus_or_deficit_for_the_year', 'Surplus or Deficit for the year', 'equity', 'capital'],
 
-        CoaLevelThree::create([
-            'id' => 'opening_balance_of_gratuity',
-            'title' => 'Opening Balance of Gratuity',
-            'level_one_id' => 'non_current_liabilities',
-            'level_two_id' => 'staff_gratuity',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'opening_balance_of_interest',
-            'title' => 'Opening Balance of Interest',
-            'level_one_id' => 'non_current_liabilities',
-            'level_two_id' => 'staff_gratuity',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'interest_for_the_year',
-            'title' => 'Interest for the year',
-            'level_one_id' => 'non_current_liabilities',
-            'level_two_id' => 'staff_gratuity',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'provision_for_the_year',
-            'title' => 'Provision for the year',
-            'level_one_id' => 'non_current_liabilities',
-            'level_two_id' => 'staff_gratuity',
-        ]);
+            ['capital_reserve', 'Capital Reserve', 'equity', 'reserves'],
+            ['other_reserve', 'Other Reserve', 'equity', 'reserves'],
 
-        CoaLevelThree::create([
-            'id' => 'building_lease',
-            'title' => 'Building Lease',
-            'level_one_id' => 'current_liabilities',
-            'level_two_id' => 'lease',
-        ]);
+            ['opening_balance_of_gratuity', 'Opening Balance of Gratuity', 'non_current_liabilities', 'staff_gratuity'],
+            ['opening_balance_of_interest', 'Opening Balance of Interest', 'non_current_liabilities', 'staff_gratuity'],
+            ['interest_for_the_year', 'Interest for the year', 'non_current_liabilities', 'staff_gratuity'],
+            ['provision_for_the_year', 'Provision for the year', 'non_current_liabilities', 'staff_gratuity'],
 
-        CoaLevelThree::create([
-            'id' => 'staff_bonus_payable',
-            'title' => 'Staff Bonus Payable',
-            'level_one_id' => 'current_liabilities',
-            'level_two_id' => 'creditors_accrual_and_other_liabilities',
-        ]);
-        CoaLevelThree::create([
-            'id' => 'audit_fee_payable',
-            'title' => 'Audit Fee Payable',
-            'level_one_id' => 'current_liabilities',
-            'level_two_id' => 'creditors_accrual_and_other_liabilities',
-        ]);
+            ['audit_fee_payable', 'Audit Fee Payable', 'current_liabilities', 'creditors_and_accrual_and_others'],
+            ['staff_bonus_payable', 'Staff Bonus Payable', 'current_liabilities', 'creditors_and_accrual_and_others'],
 
-        CoaLevelThree::create([
-            'id' => 'vat_payable',
-            'title' => 'VAT Payable',
-            'level_one_id' => 'current_liabilities',
-            'level_two_id' => 'tax_payable',
-        ]);
+            ['building_lease', 'Building Lease', 'current_liabilities', 'lease'],
+
+            ['gst_payable', 'GST Payable', 'current_liabilities', 'tax_payable'],
+            ['vat_payable', 'VAT Payable', 'current_liabilities', 'tax_payable'],
+        ];
     }
 }
