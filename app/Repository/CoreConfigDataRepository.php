@@ -82,6 +82,22 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
     /**
      * @inheritDoc
      */
+    public function getGstRate(int $clientId): string
+    {
+        return $this->getConfigValue($clientId, Constant::CONFIG_GST_RATE);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getVatRate(int $clientId): string
+    {
+        return $this->getConfigValue($clientId, Constant::CONFIG_VAT_RATE);
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function updateCurrency(string $configValue, int $clientId): void
     {
         $this->updateConfigValue(Constant::CONFIG_CURRENCY, $configValue, $clientId);
@@ -141,6 +157,22 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
     public function updateDebitCardRate(string $configValue, int $clientId): void
     {
         $this->updateConfigValue(Constant::CONFIG_SPAN_RATE_DC, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateGstRate(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_GST_RATE, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateVatRate(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_VAT_RATE, $configValue, $clientId);
     }
 
     /**

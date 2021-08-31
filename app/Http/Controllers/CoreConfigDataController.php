@@ -135,6 +135,34 @@ class CoreConfigDataController extends Controller
     }
 
     /**
+     * updates gst rate
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updateGstRate(Request $request): JsonResponse
+    {
+        $data = $this->validatedData(Constant::CONFIG_GST_RATE);
+
+        $this->repository->updateGstRate($data['config_value'], session('client_id'));
+
+        return response()->json([], 204);
+    }
+
+    /**
+     * updates vat rate
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updateVatRate(Request $request): JsonResponse
+    {
+        $data = $this->validatedData(Constant::CONFIG_VAT_RATE);
+
+        $this->repository->updateVatRate($data['config_value'], session('client_id'));
+
+        return response()->json([], 204);
+    }
+
+    /**
      * provides with the data after applying all validations.
      * @param string $configCode
      * @return array

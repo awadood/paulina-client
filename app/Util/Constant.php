@@ -29,6 +29,8 @@ class Constant
     public const CONFIG_COLOR_CODE = 'COLOR_CODE';
     public const CONFIG_SPAN_RATE_CC = 'CREDIT_CARD_RATE';
     public const CONFIG_SPAN_RATE_DC = 'DEBIT_CARD_RATE';
+    public const CONFIG_GST_RATE = 'GST_RATE';
+    public const CONFIG_VAT_RATE = 'VAT_RATE';
 
     public const ROLE_ADMIN = 'admin';
     public const ROLE_CLIENT = 'client';

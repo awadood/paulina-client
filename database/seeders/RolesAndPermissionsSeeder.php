@@ -85,6 +85,8 @@ class RolesAndPermissionsSeeder extends Seeder
                     config('permission.route.update-color-code'),
                     config('permission.route.update-span-rate-cc'),
                     config('permission.route.update-span-rate-dc'),
+                    config('permission.route.update-gst-rate'),
+                    config('permission.route.update-vat-rate'),
 
                     config('permission.route.create-employee-user'),
 

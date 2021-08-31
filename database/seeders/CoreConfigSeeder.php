@@ -86,5 +86,21 @@ class CoreConfigSeeder extends Seeder
             'active' => true,
             'notes' => 'These are the deduction charges by the bank on each transaction of debit card',
         ]);
+        CoreConfig::create([
+            'code' => 'GST_RATE',
+            'label' => 'GST Rate',
+            'default_value' => '0',
+            'required_by_client' => false,
+            'active' => true,
+            'notes' => 'General sales tax rate',
+        ]);
+        CoreConfig::create([
+            'code' => 'VAT_RATE',
+            'label' => 'VAT Rate',
+            'default_value' => '0',
+            'required_by_client' => false,
+            'active' => true,
+            'notes' => 'Value added tax rate',
+        ]);
     }
 }

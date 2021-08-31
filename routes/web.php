@@ -38,9 +38,13 @@ Route::middleware(['web', 'auth', 'role:super-admin|client'])->group(function ()
     Route::post('/update/color/code', [CoreConfigDataController::class, 'updateColorCode'])
         ->name(config('permission.route.update-color-code'));
     Route::post('/update/span/rate/cc', [CoreConfigDataController::class, 'updateDeductionRateOfCreditCard'])
-        ->name(config('permission.route.update-color-code'));
+        ->name(config('permission.route.update-span-rate-cc'));
     Route::post('/update/span/rate/dc', [CoreConfigDataController::class, 'updateDeductionRateOfDebitCard'])
-        ->name(config('permission.route.update-color-code'));
+        ->name(config('permission.route.update-span-rate-dc'));
+    Route::post('/update/gst/rate', [CoreConfigDataController::class, 'updateGstRate'])
+        ->name(config('permission.route.update-gst-rate'));
+    Route::post('/update/vat/rate', [CoreConfigDataController::class, 'updateVatRate'])
+        ->name(config('permission.route.update-vat-rate'));
 
     Route::get('/client/branches', [ClientController::class, 'index'])
         ->name(config('permission.route.client-branch-index'));
