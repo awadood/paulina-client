@@ -27,6 +27,8 @@ class Constant
     public const CONFIG_TIME_SLOT_LENGTH = 'TIME_SLOT_LENGTH';
     public const CONFIG_TIME_ZONE = 'TIME_ZONE';
     public const CONFIG_COLOR_CODE = 'COLOR_CODE';
+    public const CONFIG_SPAN_RATE_CC = 'CREDIT_CARD_RATE';
+    public const CONFIG_SPAN_RATE_DC = 'DEBIT_CARD_RATE';
 
     public const ROLE_ADMIN = 'admin';
     public const ROLE_CLIENT = 'client';

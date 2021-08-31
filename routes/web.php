@@ -37,6 +37,10 @@ Route::middleware(['web', 'auth', 'role:super-admin|client'])->group(function ()
         ->name(config('permission.route.update-time-zone'));
     Route::post('/update/color/code', [CoreConfigDataController::class, 'updateColorCode'])
         ->name(config('permission.route.update-color-code'));
+    Route::post('/update/span/rate/cc', [CoreConfigDataController::class, 'updateDeductionRateOfCreditCard'])
+        ->name(config('permission.route.update-color-code'));
+    Route::post('/update/span/rate/dc', [CoreConfigDataController::class, 'updateDeductionRateOfDebitCard'])
+        ->name(config('permission.route.update-color-code'));
 
     Route::get('/client/branches', [ClientController::class, 'index'])
         ->name(config('permission.route.client-branch-index'));

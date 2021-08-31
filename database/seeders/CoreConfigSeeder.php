@@ -70,5 +70,21 @@ class CoreConfigSeeder extends Seeder
             'active' => true,
             'notes' => 'Theme color of the application is customizable for every client',
         ]);
+        CoreConfig::create([
+            'code' => 'CREDIT_CARD_RATE',
+            'label' => 'Bank charges of sales on credit card',
+            'default_value' => '0',
+            'required_by_client' => false,
+            'active' => true,
+            'notes' => 'These are the deduction charges by the bank on each transaction of credit card',
+        ]);
+        CoreConfig::create([
+            'code' => 'DEBIT_CARD_RATE',
+            'label' => 'Bank charges of sales on debit card',
+            'default_value' => '0',
+            'required_by_client' => false,
+            'active' => true,
+            'notes' => 'These are the deduction charges by the bank on each transaction of debit card',
+        ]);
     }
 }

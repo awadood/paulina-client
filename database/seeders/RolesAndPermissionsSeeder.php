@@ -83,6 +83,8 @@ class RolesAndPermissionsSeeder extends Seeder
                     config('permission.route.update-time-slot-length'),
                     config('permission.route.update-time-zone'),
                     config('permission.route.update-color-code'),
+                    config('permission.route.update-span-rate-cc'),
+                    config('permission.route.update-span-rate-dc'),
 
                     config('permission.route.create-employee-user'),
 

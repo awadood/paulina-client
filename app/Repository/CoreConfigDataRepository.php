@@ -20,13 +20,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getCurrency(int $clientId): string
     {
-        $configValue = CoreConfigData::where('core_config_code', Constant::CONFIG_CURRENCY)
-            ->where('client_id', $clientId)
-            ->first();
-        if (!$configValue) {
-            return CoreConfig::where('code', Constant::CONFIG_CURRENCY)->first()->default_value;
-        }
-        return $configValue->config_value;
+        return $this->getConfigValue($clientId, Constant::CONFIG_CURRENCY);
     }
 
     /**
@@ -34,13 +28,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getFiscalYearMonth(int $clientId): string
     {
-        $configValue = CoreConfigData::where('core_config_code', Constant::CONFIG_FY_START_MONTH)
-            ->where('client_id', $clientId)
-            ->first();
-        if (!$configValue) {
-            return CoreConfig::where('code', Constant::CONFIG_FY_START_MONTH)->first()->default_value;
-        }
-        return $configValue->config_value;
+        return $this->getConfigValue($clientId, Constant::CONFIG_FY_START_MONTH);
     }
 
     /**
@@ -48,13 +36,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getMonthClosingDate(int $clientId): string
     {
-        $configValue = CoreConfigData::where('core_config_code', Constant::CONFIG_MONTH_CLOSING_DATE)
-            ->where('client_id', $clientId)
-            ->first();
-        if (!$configValue) {
-            return CoreConfig::where('code', Constant::CONFIG_MONTH_CLOSING_DATE)->first()->default_value;
-        }
-        return $configValue->config_value;
+        return $this->getConfigValue($clientId, Constant::CONFIG_MONTH_CLOSING_DATE);
     }
 
     /**
@@ -62,13 +44,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getTimeSlotLength(int $clientId): string
     {
-        $configValue = CoreConfigData::where('core_config_code', Constant::CONFIG_TIME_SLOT_LENGTH)
-            ->where('client_id', $clientId)
-            ->first();
-        if (!$configValue) {
-            return CoreConfig::where('code', Constant::CONFIG_TIME_SLOT_LENGTH)->first()->default_value;
-        }
-        return $configValue->config_value;
+        return $this->getConfigValue($clientId, Constant::CONFIG_TIME_SLOT_LENGTH);
     }
 
     /**
@@ -76,13 +52,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getTimeZone(int $clientId): string
     {
-        $configValue = CoreConfigData::where('core_config_code', Constant::CONFIG_TIME_ZONE)
-            ->where('client_id', $clientId)
-            ->first();
-        if (!$configValue) {
-            return CoreConfig::where('code', Constant::CONFIG_TIME_ZONE)->first()->default_value;
-        }
-        return $configValue->config_value;
+        return $this->getConfigValue($clientId, Constant::CONFIG_TIME_ZONE);
     }
 
     /**
@@ -90,61 +60,104 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getColorCode(int $clientId): string
     {
-        $configValue = CoreConfigData::where('core_config_code', Constant::CONFIG_COLOR_CODE)
-            ->where('client_id', $clientId)
-            ->first();
+        return $this->getConfigValue($clientId, Constant::CONFIG_COLOR_CODE);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getCreditCardRate(int $clientId): string
+    {
+        return $this->getConfigValue($clientId, Constant::CONFIG_SPAN_RATE_CC);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function getDebitCardRate(int $clientId): string
+    {
+        return $this->getConfigValue($clientId, Constant::CONFIG_SPAN_RATE_DC);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateCurrency(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_CURRENCY, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateFiscalYearMonth(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_FY_START_MONTH, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateMonthClosingDate(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_MONTH_CLOSING_DATE, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateTimeSlotLength(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_TIME_SLOT_LENGTH, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateTimeZone(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_TIME_ZONE, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateColorCode(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_COLOR_CODE, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateCreditCardRate(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_SPAN_RATE_CC, $configValue, $clientId);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateDebitCardRate(string $configValue, int $clientId): void
+    {
+        $this->updateConfigValue(Constant::CONFIG_SPAN_RATE_DC, $configValue, $clientId);
+    }
+
+    /**
+     * It fetches the value of the given config code from the database. if not
+     * set by the client then returns the default value.
+     *
+     * @param int $clientId
+     * @param string $configCode
+     * @return string
+     */
+    private function getConfigValue(int $clientId, string $configCode): string
+    {
+        $configValue = CoreConfigData::where('core_config_code', $configCode)->where('client_id', $clientId)->first();
         if (!$configValue) {
             return CoreConfig::where('code', Constant::CONFIG_COLOR_CODE)->first()->default_value;
         }
         return $configValue->config_value;
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function updateCurrency(string $configValue, int $userId, int $clientId): void
-    {
-        $this->updateConfigValue(Constant::CONFIG_CURRENCY, $configValue, $userId, $clientId);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function updateFiscalYearMonth(string $configValue, int $userId, int $clientId): void
-    {
-        $this->updateConfigValue(Constant::CONFIG_FY_START_MONTH, $configValue, $userId, $clientId);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function updateMonthClosingDate(string $configValue, int $userId, int $clientId): void
-    {
-        $this->updateConfigValue(Constant::CONFIG_MONTH_CLOSING_DATE, $configValue, $userId, $clientId);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function updateTimeSlotLength(string $configValue, int $userId, int $clientId): void
-    {
-        $this->updateConfigValue(Constant::CONFIG_TIME_SLOT_LENGTH, $configValue, $userId, $clientId);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function updateTimeZone(string $configValue, int $userId, int $clientId): void
-    {
-        $this->updateConfigValue(Constant::CONFIG_TIME_ZONE, $configValue, $userId, $clientId);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function updateColorCode(string $configValue, int $userId, int $clientId): void
-    {
-        $this->updateConfigValue(Constant::CONFIG_COLOR_CODE, $configValue, $userId, $clientId);
     }
 
     /**
@@ -154,7 +167,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      * @param int $userId
      * @param int $clientId
      */
-    private function updateConfigValue(string $configCode, string $configValue, int $userId, int $clientId): void
+    private function updateConfigValue(string $configCode, string $configValue, int $clientId): void
     {
         $config = CoreConfigData::where('core_config_code', $configCode)->where('client_id', $clientId)->first();
 

@@ -156,6 +156,8 @@ return [
         'update-time-slot-length' => 'Change Time Slot Duration',
         'update-time-zone' => 'Change Time Zone',
         'update-color-code' => 'Change Company Color',
+        'update-span-rate-cc' => 'Change Deduction Rate of Credit Card',
+        'update-span-rate-dc' => 'Change Deduction Rate of Debit Card',
 
         'create-admin-user' => 'Create Admin User',
         'create-client-user' => 'Create Client User',

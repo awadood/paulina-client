@@ -47,45 +47,73 @@ interface ICoreConfigDataRepository
      */
     public function getColorCode(int $clientId): string;
     /**
+     * It fetches the config value of the configuration CONFIG_SPAN_RATE_CC
+     * if set by the client otherwise returns the default value. A span rate
+     * is a deduction rate defined by the bank.
+     * @param int $clientId
+     */
+    public function getCreditCardRate(int $clientId): string;
+    /**
+     * It fetches the config value of the configuration CONFIG_SPAN_RATE_DC
+     * if set by the client otherwise returns the default value. A span rate
+     * is a deduction rate defined by the bank.
+     * @param int $clientId
+     */
+    public function getDebitCardRate(int $clientId): string;
+    /**
      * It updates or creates the value for the configuration CURRENCY
      * @param string $configValue
      * @param int $userId
      * @param int $clientId
      */
-    public function updateCurrency(string $configValue, int $userId, int $clientId): void;
+    public function updateCurrency(string $configValue, int $clientId): void;
     /**
      * It updates or creates the value for the configuration FISCAL_YEAR_START_MONTH
      * @param string $configValue
      * @param int $userId
      * @param int $clientId
      */
-    public function updateFiscalYearMonth(string $configValue, int $userId, int $clientId): void;
+    public function updateFiscalYearMonth(string $configValue, int $clientId): void;
     /**
      * It updates or creates the value for the configuration CONFIG_MONTH_CLOSING_DATE
      * @param string $configValue
      * @param int $userId
      * @param int $clientId
      */
-    public function updateMonthClosingDate(string $configValue, int $userId, int $clientId): void;
+    public function updateMonthClosingDate(string $configValue, int $clientId): void;
     /**
      * It updates or creates the value for the configuration CONFIG_TIME_SLOT_LENGTH
      * @param string $configValue
      * @param int $userId
      * @param int $clientId
      */
-    public function updateTimeSlotLength(string $configValue, int $userId, int $clientId): void;
+    public function updateTimeSlotLength(string $configValue, int $clientId): void;
     /**
      * It updates or creates the value for the configuration CONFIG_TIME_ZONE
      * @param string $configValue
      * @param int $userId
      * @param int $clientId
      */
-    public function updateTimeZone(string $configValue, int $userId, int $clientId): void;
+    public function updateTimeZone(string $configValue, int $clientId): void;
     /**
      * It updates or creates the value for the configuration CONFIG_COLOR_CODE
      * @param string $configValue
      * @param int $userId
      * @param int $clientId
      */
-    public function updateColorCode(string $configValue, int $userId, int $clientId): void;
+    public function updateColorCode(string $configValue, int $clientId): void;
+    /**
+     * It updates or creates the value for the configuration CONFIG_SPAN_RATE_CC
+     * @param string $configValue
+     * @param int $userId
+     * @param int $clientId
+     */
+    public function updateCreditCardRate(string $configValue, int $clientId): void;
+    /**
+     * It updates or creates the value for the configuration CONFIG_SPAN_RATE_DC
+     * @param string $configValue
+     * @param int $userId
+     * @param int $clientId
+     */
+    public function updateDebitCardRate(string $configValue, int $clientId): void;
 }
