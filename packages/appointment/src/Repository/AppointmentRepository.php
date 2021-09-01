@@ -18,8 +18,6 @@ use Paulina\Appointment\Repository\Contracts\IAppointmentRepository;
  */
 class AppointmentRepository implements IAppointmentRepository
 {
-    protected string $model = Appointment::class;
-
     /**
      * @inheritDoc
      */

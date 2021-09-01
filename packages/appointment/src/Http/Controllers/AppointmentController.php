@@ -6,7 +6,6 @@ namespace Paulina\Appointment\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Appointment;
 use App\Models\AppointmentService;
-use App\Models\AppointmentStatus;
 use App\Models\Employee;
 use Illuminate\Http\JsonResponse;
 use Paulina\Appointment\Http\Requests\AppointmentRequest;
