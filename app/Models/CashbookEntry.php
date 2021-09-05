@@ -10,11 +10,11 @@ use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * Class AccountCashbookEntry
+ * Class CashbookEntry
  * @package App\Models
  * @author Abdul Wadood
  */
-class AccountCashbookEntry extends Model
+class CashbookEntry extends Model
 {
     use HasFactory;
     use LogsActivity;
@@ -27,7 +27,7 @@ class AccountCashbookEntry extends Model
         'employee_name',
         'discount_name',
         'promotion_name',
-        'account_cashbook_id',
+        'cashbook_id',
         'dr_id',
         'cr_id',
         'service_id',
@@ -57,7 +57,7 @@ class AccountCashbookEntry extends Model
      */
     public function cashbook(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(AccountCashbook::class);
+        return $this->belongsTo(Cashbook::class);
     }
 
     /**

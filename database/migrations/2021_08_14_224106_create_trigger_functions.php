@@ -27,9 +27,9 @@ class CreateTriggerFunctions extends Migration
      */
     public function down()
     {
-        DB::unprepared('drop trigger if exists tr_account_cashbooks_bu on account_cashbooks');
-        DB::unprepared('drop trigger if exists tr_account_cashbooks_bi on account_cashbooks');
-        DB::unprepared('drop trigger if exists tr_account_cashbooks_bd on account_cashbooks');
+        DB::unprepared('drop trigger if exists tr_cashbooks_bu on cashbooks');
+        DB::unprepared('drop trigger if exists tr_cashbooks_bi on cashbooks');
+        DB::unprepared('drop trigger if exists tr_cashbooks_bd on cashbooks');
         DB::unprepared('drop function if exists check_if_tx_belongs_to_closed_month');
     }
 
@@ -65,15 +65,15 @@ class CreateTriggerFunctions extends Migration
     private function createTriggersOnAccountsCashbook()
     {
         $beforeDelete = '
-            CREATE TRIGGER tr_account_cashbooks_bd BEFORE DELETE ON public.account_cashbooks
+            CREATE TRIGGER tr_cashbooks_bd BEFORE DELETE ON public.cashbooks
             FOR EACH ROW EXECUTE PROCEDURE public.check_if_tx_belongs_to_closed_month();
         ';
         $beforeInsert = '
-            CREATE TRIGGER tr_account_cashbooks_bi BEFORE INSERT ON public.account_cashbooks
+            CREATE TRIGGER tr_cashbooks_bi BEFORE INSERT ON public.cashbooks
             FOR EACH ROW EXECUTE PROCEDURE public.check_if_tx_belongs_to_closed_month();
         ';
         $beforeUpdate = '
-            CREATE TRIGGER tr_account_cashbooks_bu BEFORE UPDATE ON public.account_cashbooks
+            CREATE TRIGGER tr_cashbooks_bu BEFORE UPDATE ON public.cashbooks
             FOR EACH ROW EXECUTE PROCEDURE public.check_if_tx_belongs_to_closed_month();
         ';
 

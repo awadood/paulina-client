@@ -61,17 +61,9 @@ class Promotion extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
-    public function branches(): BelongsToMany
-    {
-        return $this->belongsToMany(ClientBranch::class, 'promotion_client_branches');
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
     public function customers(): BelongsToMany
     {
-        return $this->belongsToMany(Customer::class, 'promotion_customers')
+        return $this->belongsToMany(Customer::class, 'promotion_customer')
             ->withPivot('times_used')
             ->withTimestamps();
     }

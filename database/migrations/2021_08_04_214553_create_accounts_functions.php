@@ -134,7 +134,7 @@ class CreateAccountsFunctions extends Migration
         $ledger = "
             CREATE FUNCTION public.ledger(_client_id bigint, _from_date date, _to_date date)
             RETURNS TABLE(
-                account_cashbook_id bigint,
+                cashbook_id bigint,
                 account_head_title varchar,
                 tx_date date,
                 voucher_number varchar,
@@ -149,11 +149,11 @@ class CreateAccountsFunctions extends Migration
                 with entries as (
                     select cb.tx_date, cb.voucher_number, cb.narration, cb.cheque_number, cb.bank_name, cb.bank_branch,
                         case when d.dr_id is null then d.cr_id else d.dr_id end account_head_id, d.*
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries d on cb.id = d.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries d on cb.id = d.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ), transaction_detail as (
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.account_head_title, ']',
@@ -166,18 +166,18 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
                 ), ledger_report as (
-                    select e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
+                    select e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
-                    group by e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
+                    group by e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
                 )
-                select lr.account_cashbook_id, lr.account_head_title, lr.tx_date,
+                select lr.cashbook_id, lr.account_head_title, lr.tx_date,
                     lr.voucher_number, td.account_head_detail, lr.narration, lr.dr_amount, lr.cr_amount
                 from ledger_report lr
-                left join transaction_detail td on lr.account_cashbook_id = td.account_cashbook_id
-                order by lr.account_head_title, lr.account_cashbook_id;
+                left join transaction_detail td on lr.cashbook_id = td.cashbook_id
+                order by lr.account_head_title, lr.cashbook_id;
             END;
             $$;
         ";
@@ -190,7 +190,7 @@ class CreateAccountsFunctions extends Migration
         $ledger = "
             CREATE FUNCTION public.ledger_by_account_head(_client_id bigint, _from_date date, _to_date date, _account_head_id varchar)
             RETURNS TABLE(
-                account_cashbook_id bigint,
+                cashbook_id bigint,
                 account_head_title varchar,
                 tx_date date,
                 voucher_number varchar,
@@ -205,11 +205,11 @@ class CreateAccountsFunctions extends Migration
                 with entries as (
                     select cb.tx_date, cb.voucher_number, cb.narration, cb.cheque_number, cb.bank_name, cb.bank_branch,
                         case when d.dr_id is null then d.cr_id else d.dr_id end account_head_id, d.*
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries d on cb.id = d.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries d on cb.id = d.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ), transaction_detail as (
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.account_head_title, ']',
@@ -222,19 +222,19 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
                 ), ledger_report as (
-                    select e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
+                    select e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
                     where e.account_head_id = _account_head_id
-                    group by e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
+                    group by e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
                 )
-                select lr.account_cashbook_id, lr.account_head_title, lr.tx_date,
+                select lr.cashbook_id, lr.account_head_title, lr.tx_date,
                     lr.voucher_number, td.account_head_detail, lr.narration, lr.dr_amount, lr.cr_amount
                 from ledger_report lr
-                left join transaction_detail td on lr.account_cashbook_id = td.account_cashbook_id
-                order by lr.account_head_title, lr.account_cashbook_id;
+                left join transaction_detail td on lr.cashbook_id = td.cashbook_id
+                order by lr.account_head_title, lr.cashbook_id;
             END;
             $$;
         ";
@@ -247,7 +247,7 @@ class CreateAccountsFunctions extends Migration
         $ledger = "
             CREATE FUNCTION public.ledger_by_discount(_client_id bigint, _from_date date, _to_date date, _discount_id bigint)
             RETURNS TABLE(
-                account_cashbook_id bigint,
+                cashbook_id bigint,
                 account_head_title varchar,
                 tx_date date,
                 voucher_number varchar,
@@ -262,11 +262,11 @@ class CreateAccountsFunctions extends Migration
                 with entries as (
                     select cb.tx_date, cb.voucher_number, cb.narration, cb.cheque_number, cb.bank_name, cb.bank_branch,
                         case when d.dr_id is null then d.cr_id else d.dr_id end account_head_id, d.*
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries d on cb.id = d.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries d on cb.id = d.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ), transaction_detail as (
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.account_head_title, ']',
@@ -279,21 +279,21 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
                 ), ledger_report as (
-                    select e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
+                    select e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
-                    where e.account_cashbook_id in (
-                            select ent.account_cashbook_id from entries ent where ent.discount_id = _discount_id
+                    where e.cashbook_id in (
+                            select ent.cashbook_id from entries ent where ent.discount_id = _discount_id
                         )
-                    group by e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
+                    group by e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
                 )
-                select lr.account_cashbook_id, lr.account_head_title, lr.tx_date,
+                select lr.cashbook_id, lr.account_head_title, lr.tx_date,
                     lr.voucher_number, td.account_head_detail, lr.narration, lr.dr_amount, lr.cr_amount
                 from ledger_report lr
-                left join transaction_detail td on lr.account_cashbook_id = td.account_cashbook_id
-                order by lr.account_head_title, lr.account_cashbook_id;
+                left join transaction_detail td on lr.cashbook_id = td.cashbook_id
+                order by lr.account_head_title, lr.cashbook_id;
             END;
             $$;
         ";
@@ -306,7 +306,7 @@ class CreateAccountsFunctions extends Migration
         $ledger = "
             CREATE FUNCTION public.ledger_by_employee(_client_id bigint, _from_date date, _to_date date, _employee_id bigint)
             RETURNS TABLE(
-                account_cashbook_id bigint,
+                cashbook_id bigint,
                 account_head_title varchar,
                 tx_date date,
                 voucher_number varchar,
@@ -321,11 +321,11 @@ class CreateAccountsFunctions extends Migration
                 with entries as (
                     select cb.tx_date, cb.voucher_number, cb.narration, cb.cheque_number, cb.bank_name, cb.bank_branch,
                         case when d.dr_id is null then d.cr_id else d.dr_id end account_head_id, d.*
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries d on cb.id = d.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries d on cb.id = d.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ), transaction_detail as (
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.account_head_title, ']',
@@ -338,21 +338,21 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
                 ), ledger_report as (
-                    select e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
+                    select e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
-                    where e.account_cashbook_id in (
-                            select ent.account_cashbook_id from entries ent where ent.employee_id = _employee_id
+                    where e.cashbook_id in (
+                            select ent.cashbook_id from entries ent where ent.employee_id = _employee_id
                         )
-                    group by e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
+                    group by e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
                 )
-                select lr.account_cashbook_id, lr.account_head_title, lr.tx_date,
+                select lr.cashbook_id, lr.account_head_title, lr.tx_date,
                     lr.voucher_number, td.account_head_detail, lr.narration, lr.dr_amount, lr.cr_amount
                 from ledger_report lr
-                left join transaction_detail td on lr.account_cashbook_id = td.account_cashbook_id
-                order by lr.account_head_title, lr.account_cashbook_id;
+                left join transaction_detail td on lr.cashbook_id = td.cashbook_id
+                order by lr.account_head_title, lr.cashbook_id;
             END;
             $$;
         ";
@@ -365,7 +365,7 @@ class CreateAccountsFunctions extends Migration
         $ledger = "
             CREATE FUNCTION public.ledger_by_product(_client_id bigint, _from_date date, _to_date date, _product_id bigint)
             RETURNS TABLE(
-                account_cashbook_id bigint,
+                cashbook_id bigint,
                 account_head_title varchar,
                 tx_date date,
                 voucher_number varchar,
@@ -380,11 +380,11 @@ class CreateAccountsFunctions extends Migration
                 with entries as (
                     select cb.tx_date, cb.voucher_number, cb.narration, cb.cheque_number, cb.bank_name, cb.bank_branch,
                         case when d.dr_id is null then d.cr_id else d.dr_id end account_head_id, d.*
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries d on cb.id = d.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries d on cb.id = d.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ), transaction_detail as (
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.account_head_title, ']',
@@ -397,21 +397,21 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
                 ), ledger_report as (
-                    select e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
+                    select e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
-                    where e.account_cashbook_id in (
-                            select ent.account_cashbook_id from entries ent where ent.product_id = _product_id
+                    where e.cashbook_id in (
+                            select ent.cashbook_id from entries ent where ent.product_id = _product_id
                         )
-                    group by e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
+                    group by e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
                 )
-                select lr.account_cashbook_id, lr.account_head_title, lr.tx_date,
+                select lr.cashbook_id, lr.account_head_title, lr.tx_date,
                     lr.voucher_number, td.account_head_detail, lr.narration, lr.dr_amount, lr.cr_amount
                 from ledger_report lr
-                left join transaction_detail td on lr.account_cashbook_id = td.account_cashbook_id
-                order by lr.account_head_title, lr.account_cashbook_id;
+                left join transaction_detail td on lr.cashbook_id = td.cashbook_id
+                order by lr.account_head_title, lr.cashbook_id;
             END;
             $$;
         ";
@@ -424,7 +424,7 @@ class CreateAccountsFunctions extends Migration
         $ledger = "
             CREATE FUNCTION public.ledger_by_promotion(_client_id bigint, _from_date date, _to_date date, _promotion_id bigint)
             RETURNS TABLE(
-                account_cashbook_id bigint,
+                cashbook_id bigint,
                 account_head_title varchar,
                 tx_date date,
                 voucher_number varchar,
@@ -439,11 +439,11 @@ class CreateAccountsFunctions extends Migration
                 with entries as (
                     select cb.tx_date, cb.voucher_number, cb.narration, cb.cheque_number, cb.bank_name, cb.bank_branch,
                         case when d.dr_id is null then d.cr_id else d.dr_id end account_head_id, d.*
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries d on cb.id = d.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries d on cb.id = d.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ), transaction_detail as (
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.account_head_title, ']',
@@ -456,21 +456,21 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
                 ), ledger_report as (
-                    select e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
+                    select e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
-                    where e.account_cashbook_id in (
-                            select ent.account_cashbook_id from entries ent where ent.promotion_id = _promotion_id
+                    where e.cashbook_id in (
+                            select ent.cashbook_id from entries ent where ent.promotion_id = _promotion_id
                         )
-                    group by e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
+                    group by e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
                 )
-                select lr.account_cashbook_id, lr.account_head_title, lr.tx_date,
+                select lr.cashbook_id, lr.account_head_title, lr.tx_date,
                     lr.voucher_number, td.account_head_detail, lr.narration, lr.dr_amount, lr.cr_amount
                 from ledger_report lr
-                left join transaction_detail td on lr.account_cashbook_id = td.account_cashbook_id
-                order by lr.account_head_title, lr.account_cashbook_id;
+                left join transaction_detail td on lr.cashbook_id = td.cashbook_id
+                order by lr.account_head_title, lr.cashbook_id;
             END;
             $$;
         ";
@@ -483,7 +483,7 @@ class CreateAccountsFunctions extends Migration
         $ledger = "
             CREATE FUNCTION public.ledger_by_service(_client_id bigint, _from_date date, _to_date date, _service_id bigint)
             RETURNS TABLE(
-                account_cashbook_id bigint,
+                cashbook_id bigint,
                 account_head_title varchar,
                 tx_date date,
                 voucher_number varchar,
@@ -498,11 +498,11 @@ class CreateAccountsFunctions extends Migration
                 with entries as (
                     select cb.tx_date, cb.voucher_number, cb.narration, cb.cheque_number, cb.bank_name, cb.bank_branch,
                         case when d.dr_id is null then d.cr_id else d.dr_id end account_head_id, d.*
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries d on cb.id = d.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries d on cb.id = d.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ), transaction_detail as (
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.account_head_title, ']',
@@ -515,21 +515,21 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
                 ), ledger_report as (
-                    select e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
+                    select e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
-                    where e.account_cashbook_id in (
-                            select ent.account_cashbook_id from entries ent where ent.service_id = _service_id
+                    where e.cashbook_id in (
+                            select ent.cashbook_id from entries ent where ent.service_id = _service_id
                         )
-                    group by e.account_cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
+                    group by e.cashbook_id, e.account_head_title, e.tx_date, e.voucher_number, e.narration
                 )
-                select lr.account_cashbook_id, lr.account_head_title, lr.tx_date,
+                select lr.cashbook_id, lr.account_head_title, lr.tx_date,
                     lr.voucher_number, td.account_head_detail, lr.narration, lr.dr_amount, lr.cr_amount
                 from ledger_report lr
-                left join transaction_detail td on lr.account_cashbook_id = td.account_cashbook_id
-                order by lr.account_head_title, lr.account_cashbook_id;
+                left join transaction_detail td on lr.cashbook_id = td.cashbook_id
+                order by lr.account_head_title, lr.cashbook_id;
             END;
             $$;
         ";
@@ -553,9 +553,9 @@ class CreateAccountsFunctions extends Migration
                         end, 0
                     ) amount
                 from (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ) e
                 right join  (
@@ -592,9 +592,9 @@ class CreateAccountsFunctions extends Migration
                         end, 0
                     ) amount
                 from (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ) e
                 right join  (
@@ -631,9 +631,9 @@ class CreateAccountsFunctions extends Migration
                         end, 0
                     ) amount
                 from (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date <= _till_date
                 ) e
                 right join  (
@@ -670,9 +670,9 @@ class CreateAccountsFunctions extends Migration
                         end, 0
                     ) amount
                 from (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date <= _till_date
                 ) e
                 right join  (
@@ -706,8 +706,8 @@ class CreateAccountsFunctions extends Migration
                     select case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end account_head_id,
                         sum(case when cbd.dr_amount-cbd.cr_amount > 0 then cbd.dr_amount-cbd.cr_amount else 0 end) dr,
                         sum(case when cbd.dr_amount-cbd.cr_amount < 0 then cbd.cr_amount-cbd.dr_amount else 0 end) cr
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                     group by account_head_id
                 ) t, coa_level_3 c
@@ -748,8 +748,8 @@ class CreateAccountsFunctions extends Migration
                         sum(case when cb.tx_year = _trial_balance_year then cbd.cr_amount else 0 end) current_credit,
                         sum(cbd.dr_amount) balance_debit,
                         sum(cbd.cr_amount) balance_credit
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_year <= _trial_balance_year
                     group by account_head_id, cb.tx_year
                 ) t
@@ -776,9 +776,9 @@ class CreateAccountsFunctions extends Migration
                         else sum(e.cr_amount - e.dr_amount)
                     end, 0) amount
                 from (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ) e
                 right join  (
@@ -840,10 +840,10 @@ class CreateAccountsFunctions extends Migration
                         else sum(e.cr_amount - e.dr_amount)
                     end, 0) amount
                 from (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount,
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount,
                         cbd.service_name, cbd.product_name, cbd.promotion_name, cbd.discount_name, cbd.employee_name
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 ) e
                 right join  (
@@ -872,9 +872,9 @@ class CreateAccountsFunctions extends Migration
             BEGIN
                 RETURN QUERY
                 with entries as (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                 )
                 select (
@@ -903,9 +903,9 @@ class CreateAccountsFunctions extends Migration
             BEGIN
                 RETURN QUERY
                 with entries as (
-                    select cbd.account_cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
-                    from account_cashbooks cb
-                    inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                    select cbd.cashbook_id, case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.dr_amount, cbd.cr_amount
+                    from cashbooks cb
+                    inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                     where cb.client_id = _client_id and cb.tx_date <= _till_date
                 )
                 select (
@@ -948,8 +948,8 @@ class CreateAccountsFunctions extends Migration
                         select cb.tx_date, cb.voucher_number, cb.narration,
                             cb.payment_option_code, cb.cheque_number, cb.bank_name, cb.bank_branch,
                             case when cbd.dr_id is null then cbd.cr_id else cbd.dr_id end head_id, cbd.*
-                        from account_cashbooks cb
-                        inner join account_cashbook_entries cbd on cb.id = cbd.account_cashbook_id
+                        from cashbooks cb
+                        inner join cashbook_entries cbd on cb.id = cbd.cashbook_id
                         where cb.client_id = _client_id and cb.tx_date between _from_date and _to_date
                             and cb.payment_option_code IN ('CASH', 'CHEQUE', 'CREDIT_CARD', 'DEBIT_CARD')
                     ) t left join coa_level_3 c on head_id = c.id
@@ -958,17 +958,17 @@ class CreateAccountsFunctions extends Migration
                     cr.voucher_number, th.account_head_detail, cr.narration, cr.dr_amount, cr.cr_amount
                 from (
                     -- find sum of cr and dr for each head in each transaction
-                    select e.account_cashbook_id, e.head_id, e.level_three_title as account_head_title,
+                    select e.cashbook_id, e.head_id, e.level_three_title as account_head_title,
                         e.payment_option_code, e.tx_date, e.voucher_number, e.narration,
                         sum(e.dr_amount) dr_amount, sum(e.cr_amount) cr_amount
                     from entries e
                     where e.head_id = 'cash_at_bank' or e.head_id = 'cash_in_hand'
-                    group by e.account_cashbook_id, e.head_id, e.level_three_title, e.payment_option_code,
+                    group by e.cashbook_id, e.head_id, e.level_three_title, e.payment_option_code,
                         e.tx_date, e.voucher_number, e.narration
                 ) cr
                 left join (
                     -- find all account heads for each transaction
-                    select e.account_cashbook_id,
+                    select e.cashbook_id,
                         concat(case when e.cheque_number is null then '' else concat('[Cheque: ',e.cheque_number,' - Bank: ',e.bank_name,' - Branch: ',e.bank_branch,']') end,
                             array_to_string(array_agg(
                                 concat(' [', e.level_three_title, ']',
@@ -981,9 +981,9 @@ class CreateAccountsFunctions extends Migration
                             ), ' ')
                         ) account_head_detail
                     from entries e
-                    group by e.account_cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
-                ) th on cr.account_cashbook_id = th.account_cashbook_id
-                order by cr.payment_option_code asc, cr.tx_date asc, cr.account_cashbook_id asc;
+                    group by e.cashbook_id, e.cheque_number, e.bank_name, e.bank_branch
+                ) th on cr.cashbook_id = th.cashbook_id
+                order by cr.payment_option_code asc, cr.tx_date asc, cr.cashbook_id asc;
             END;
             $$;
         ";

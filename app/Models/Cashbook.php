@@ -6,16 +6,17 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
- * Class AccountCashbook
+ * Class Cashbook
  * @package App\Models
  * @author Abdul Wadood
  */
-class AccountCashbook extends Model
+class Cashbook extends Model
 {
     use HasFactory;
     use LogsActivity;
@@ -33,7 +34,6 @@ class AccountCashbook extends Model
         'is_adjustment',
         'payment_option_code',
         'user_id',
-        'client_branch_id',
         'client_id',
     ];
 
@@ -82,6 +82,14 @@ class AccountCashbook extends Model
     public function paymentOption(): BelongsTo
     {
         return $this->belongsTo(PaymentOption::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function customers(): BelongsToMany
+    {
+        return $this->belongsToMany(Customer::class)->withTimestamps();
     }
 
     /**

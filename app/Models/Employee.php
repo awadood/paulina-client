@@ -49,7 +49,6 @@ class Employee extends Model
         'user_id',
         'registered_by',
         'modified_by',
-        'client_branch_id',
         'client_id',
     ];
 
@@ -74,14 +73,6 @@ class Employee extends Model
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function branch(): BelongsTo
-    {
-        return $this->belongsTo(ClientBranch::class);
     }
 
     /**

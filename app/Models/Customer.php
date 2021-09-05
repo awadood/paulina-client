@@ -72,7 +72,17 @@ class Customer extends Model
      */
     public function promotions(): BelongsToMany
     {
-        return $this->belongsToMany(Promotion::class)->withPivot('times_used')->withTimestamps();
+        return $this->belongsToMany(Promotion::class, 'promotion_customer')
+            ->withPivot('times_used')
+            ->withTimestamps();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function cashbooks(): BelongsToMany
+    {
+        return $this->belongsToMany(Cashbook::class)->withTimestamps();
     }
 
     /**

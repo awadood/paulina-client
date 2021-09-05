@@ -55,7 +55,6 @@ class EmployeeFactory extends Factory
             'user_id' => 4,
             'registered_by' => 3,
             'modified_by' => 3,
-            'client_branch_id' => 1,
             'client_id' => 1,
         ];
     }

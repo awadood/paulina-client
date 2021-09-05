@@ -30,7 +30,7 @@ class PromotionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return $rules = [
+        return [
             'description' => ['required', 'string'],
             'from_date' => ['required', 'date', 'date_format:Y-m-d'],
             'to_date' => ['required', 'date', 'date_format:Y-m-d'],

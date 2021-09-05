@@ -126,7 +126,6 @@ class EmployeeController extends Controller
             'education_level_id' => ['required', 'integer'],
             'designation_id' => ['required', 'integer'],
             'user_id' => ['required', 'integer'],
-            'client_branch_id' => ['required', 'integer'],
         ];
         if ($update) {
             $rules['active'] = ['required', 'boolean'];
