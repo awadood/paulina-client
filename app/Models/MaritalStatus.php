@@ -10,6 +10,12 @@ namespace App\Models;
  */
 class MaritalStatus extends AbstractModel
 {
+    public const DIVORCED = 'DIVORCED';
+    public const MARRIED = 'MARRIED';
+    public const SEPARATED = 'SEPARATED';
+    public const SINGLE = 'SINGLE';
+    public const UNDISCLOSED = 'UNDISCLOSED';
+
     protected $fillable = ['code', 'name'];
 
     protected $primaryKey = 'code';

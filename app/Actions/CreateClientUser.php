@@ -8,7 +8,7 @@ use App\Http\Rules\PhoneNumberRule;
 use App\Models\Client;
 use App\Models\Package;
 use App\Models\User;
-use App\Util\Constant;
+use App\Models\UserStatus;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -52,7 +52,7 @@ class CreateClientUser implements CreatesNewUsers
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'user_status_code' => Constant::USER_STATUS_ACTIVE,
+            'user_status_code' => UserStatus::ACTIVE,
         ]);
         $user->assignRole($input['user_type']);
 

@@ -10,6 +10,10 @@ namespace App\Models;
  */
 class IncomeSource extends AbstractModel
 {
+    public const SALON = 'SALON';
+    public const SPA = 'SPA';
+    public const PRODUCT = 'PRODUCT';
+
     protected $fillable = ['code', 'name'];
 
     protected $primaryKey = 'code';

@@ -9,7 +9,7 @@ use App\Actions\Fortify\UpdateUserProfileInformation;
 use App\Http\Responses\LoginResponse;
 use App\Http\Responses\LogoutResponse;
 use App\Models\User;
-use App\Util\Constant;
+use App\Models\UserStatus;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -46,7 +46,7 @@ class FortifyServiceProvider extends ServiceProvider
     {
         Fortify::authenticateUsing(function (Request $request) {
             $user = User::where('email', $request->username)
-                ->where('user_status_code', Constant::USER_STATUS_ACTIVE)
+                ->where('user_status_code', UserStatus::ACTIVE)
                 ->first();
 
             if ($user && Hash::check($request->password, $user->password)) {

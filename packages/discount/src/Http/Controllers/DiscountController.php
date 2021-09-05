@@ -6,7 +6,7 @@ namespace Paulina\Discount\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Http\Rules\LetterSpaceNumRule;
 use App\Models\Discount;
-use App\Util\Constant;
+use App\Models\DiscountType;
 use Illuminate\Http\JsonResponse;
 use Paulina\Discount\Repository\Contracts\IDiscountRepository;
 
@@ -93,10 +93,11 @@ class DiscountController extends Controller
      */
     private function validatedData(bool $update = false): array
     {
+        $discountTypes = implode(',', [DiscountType::FIXED, DiscountType::NEW_PRICE, DiscountType::PERCENTAGE]);
         $rules = [
             'name' => ['required', new LetterSpaceNumRule()],
             'amount' => ['required', 'numeric'],
-            'discount_type_code' => ['required', 'in:'.Constant::AMOUNT_FIXED.','.Constant::AMOUNT_PERCENTAGE],
+            'discount_type_code' => ['required', 'in:' . $discountTypes],
             'customer_group_id' => ['integer', 'exists:App\Models\CustomerGroup,id'],
         ];
         if ($update) {

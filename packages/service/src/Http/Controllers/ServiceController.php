@@ -5,8 +5,8 @@ namespace Paulina\Service\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Rules\ServiceDurationRule;
+use App\Models\IncomeSource;
 use App\Models\Service;
-use App\Util\Constant;
 use Illuminate\Http\JsonResponse;
 use Paulina\Service\Repository\Contracts\IServiceRepository;
 
@@ -101,7 +101,7 @@ class ServiceController extends Controller
             'cost_notes' => ['string', 'max:255'],
             'commission' => ['required', 'numeric'],
             'additional_info' => ['string', 'max:255'],
-            'income_source_code' => ['required', 'in:'.Constant::INCOME_SALON.','.Constant::INCOME_SPA],
+            'income_source_code' => ['required', 'in:'.IncomeSource::SALON.','.IncomeSource::SPA],
             'group_id' => ['required', 'integer'],
         ];
         if ($update) {

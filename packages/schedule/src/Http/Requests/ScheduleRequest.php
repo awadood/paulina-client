@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Paulina\Schedule\Http\Requests;
 
 use App\Http\Rules\LetterSpaceNumRule;
+use App\Models\WorkScheduleSelector;
 use App\Util\Constant;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -32,10 +33,10 @@ class ScheduleRequest extends FormRequest
     public function rules(): array
     {
         $selectors = [
-            Constant::SCHEDULE_DAY,
-            Constant::SCHEDULE_DATE,
-            Constant::SCHEDULE_DEFAULT,
-            Constant::SCHEDULE_HOLIDAY,
+            WorkScheduleSelector::DAY,
+            WorkScheduleSelector::DATE,
+            WorkScheduleSelector::DEFAULT,
+            WorkScheduleSelector::HOLIDAY,
         ];
         $days = [
             Constant::SUNDAY,
@@ -50,25 +51,25 @@ class ScheduleRequest extends FormRequest
             'title' => ['required', new LetterSpaceNumRule()],
             'selector' => ['required', 'in:' . implode(',', $selectors)],
             'effective_from' => [
-                'exclude_if:selector,'.Constant::SCHEDULE_DEFAULT,
-                'exclude_if:selector,'.Constant::SCHEDULE_DAY,
+                'exclude_if:selector,'.WorkScheduleSelector::DEFAULT,
+                'exclude_if:selector,'.WorkScheduleSelector::DAY,
                 'required',
                 'date_format:Y-m-d'
             ],
             'effective_to' => [
-                'exclude_if:selector,'.Constant::SCHEDULE_DEFAULT,
-                'exclude_if:selector,'.Constant::SCHEDULE_DAY,
+                'exclude_if:selector,'.WorkScheduleSelector::DEFAULT,
+                'exclude_if:selector,'.WorkScheduleSelector::DAY,
                 'required',
                 'date_format:Y-m-d'
             ],
             'day_name' => [
-                'exclude_if:selector,'.Constant::SCHEDULE_DEFAULT,
-                'exclude_if:selector,'.Constant::SCHEDULE_DATE,
-                'exclude_if:selector,'.Constant::SCHEDULE_HOLIDAY,
+                'exclude_if:selector,'.WorkScheduleSelector::DEFAULT,
+                'exclude_if:selector,'.WorkScheduleSelector::DATE,
+                'exclude_if:selector,'.WorkScheduleSelector::HOLIDAY,
                 'required',
                 'in:' . implode(',', $days)
             ],
-            'work_hours' => ['exclude_if:selector,'.Constant::SCHEDULE_HOLIDAY, 'array'],
+            'work_hours' => ['exclude_if:selector,'.WorkScheduleSelector::HOLIDAY, 'array'],
             'work_hours.*.start_time' => ['required', 'date_format:H:i:s'],
             'work_hours.*.end_time' => ['required', 'date_format:H:i:s'],
         ];

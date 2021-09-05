@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Models\CoreConfig;
 use App\Repository\Contracts\ICoreConfigDataRepository;
-use App\Util\Constant;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -29,7 +29,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateCurrency(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_CURRENCY);
+        $data = $this->validatedData(CoreConfig::CURRENCY);
 
         $this->repository->updateCurrency($data['config_value'], session('client_id'));
 
@@ -43,7 +43,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateFiscalYearMonth(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_FY_START_MONTH);
+        $data = $this->validatedData(CoreConfig::FY_START_MONTH);
 
         $this->repository->updateFiscalYearMonth($data['config_value'], session('client_id'));
 
@@ -57,7 +57,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateMonthClosingDate(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_MONTH_CLOSING_DATE);
+        $data = $this->validatedData(CoreConfig::MONTH_CLOSING_DATE);
 
         $this->repository->updateMonthClosingDate($data['config_value'], session('client_id'));
 
@@ -71,7 +71,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateTimeSlotLength(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_TIME_SLOT_LENGTH);
+        $data = $this->validatedData(CoreConfig::TIME_SLOT_LENGTH);
 
         $this->repository->updateTimeSlotLength($data['config_value'], session('client_id'));
 
@@ -85,7 +85,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateTimeZone(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_TIME_ZONE);
+        $data = $this->validatedData(CoreConfig::TIME_ZONE);
 
         $this->repository->updateTimeZone($data['config_value'], session('client_id'));
 
@@ -99,7 +99,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateColorCode(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_COLOR_CODE);
+        $data = $this->validatedData(CoreConfig::COLOR_CODE);
 
         $this->repository->updateColorCode($data['config_value'], session('client_id'));
 
@@ -113,7 +113,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateDeductionRateOfCreditCard(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_SPAN_RATE_CC);
+        $data = $this->validatedData(CoreConfig::SPAN_RATE_CC);
 
         $this->repository->updateCreditCardRate($data['config_value'], session('client_id'));
 
@@ -127,7 +127,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateDeductionRateOfDebitCard(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_SPAN_RATE_DC);
+        $data = $this->validatedData(CoreConfig::SPAN_RATE_DC);
 
         $this->repository->updateDebitCardRate($data['config_value'], session('client_id'));
 
@@ -141,7 +141,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateGstRate(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_GST_RATE);
+        $data = $this->validatedData(CoreConfig::GST_RATE);
 
         $this->repository->updateGstRate($data['config_value'], session('client_id'));
 
@@ -155,7 +155,7 @@ class CoreConfigDataController extends Controller
      */
     public function updateVatRate(Request $request): JsonResponse
     {
-        $data = $this->validatedData(Constant::CONFIG_VAT_RATE);
+        $data = $this->validatedData(CoreConfig::VAT_RATE);
 
         $this->repository->updateVatRate($data['config_value'], session('client_id'));
 
@@ -171,22 +171,22 @@ class CoreConfigDataController extends Controller
     {
         $rules = ['required', 'string', 'max:255'];
         switch ($configCode) {
-            case Constant::CONFIG_CURRENCY:
+            case CoreConfig::CURRENCY:
                 $rules[] = 'max:3';
                 break;
-            case Constant::CONFIG_FY_START_MONTH:
-            case Constant::CONFIG_MONTH_CLOSING_DATE:
+            case CoreConfig::FY_START_MONTH:
+            case CoreConfig::MONTH_CLOSING_DATE:
                 $rules[] = 'digits:2';
                 break;
-            case Constant::CONFIG_TIME_SLOT_LENGTH:
+            case CoreConfig::TIME_SLOT_LENGTH:
                 $rules[] = 'integer';
                 $rules[] = 'in:' . implode(',', [5, 10, 15, 20, 25, 30]);
                 break;
-            case Constant::CONFIG_TIME_ZONE:
+            case CoreConfig::TIME_ZONE:
                 $rules[] = 'timezone';
                 break;
-            case Constant::CONFIG_SPAN_RATE_CC:
-            case Constant::CONFIG_SPAN_RATE_DC:
+            case CoreConfig::SPAN_RATE_CC:
+            case CoreConfig::SPAN_RATE_DC:
                 $rules[] = 'numeric';
                 break;
         }

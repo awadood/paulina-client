@@ -42,6 +42,10 @@ class CreateSasTables extends Migration
             $table->string('code')->primary();
             $table->string('name');
         });
+        Schema::create('attributes', function (Blueprint $table) {
+            $table->string('code')->primary();
+            $table->string('name');
+        });
         Schema::create('survey_question_types', function (Blueprint $table) {
             $table->string('code')->primary();
             $table->string('name');
@@ -642,15 +646,12 @@ class CreateSasTables extends Migration
         });
         Schema::create('customer_profiles', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->integer('total_appointment_services');
-            $table->integer('canceled_appointment_services');
-            $table->integer('refunded_appointment_services');
-            $table->integer('total_purchased_products');
-            $table->decimal('total_payments')->default(0);
-            $table->decimal('outstanding_balance');
+            $table->string('value');
+            $table->string('attribute_code');
             $table->unsignedBigInteger('customer_id');
             $table->timestamps();
 
+            $table->foreign('attribute_code')->references('code')->on('attributes');
             $table->foreign('customer_id')->references('id')->on('customers');
         });
         Schema::create('customer_identities', function (Blueprint $table) {
@@ -921,7 +922,6 @@ class CreateSasTables extends Migration
             $table->text('narration');
             $table->date('tx_date');
             $table->smallInteger('tx_year_month');
-            $table->smallInteger('tx_year');
             $table->string('cheque_number')->nullable();
             $table->string('bank_name')->nullable();
             $table->string('bank_branch')->nullable();
@@ -937,6 +937,7 @@ class CreateSasTables extends Migration
 
             $table->index(['client_id', 'tx_date']);
             $table->index(['client_id', 'voucher_number']);
+            $table->index(['client_id', 'tx_year_month']);
 
             $table->foreign('payment_option_code')->references('code')->on('payment_options');
             $table->foreign('user_id')->references('id')->on('users');
@@ -1203,6 +1204,7 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('core_config');
         Schema::dropIfExists('clients');
         Schema::dropIfExists('packages');
+        Schema::dropIfExists('attributes');
         Schema::dropIfExists('payment_options');
         Schema::dropIfExists('promotion_statuses');
         Schema::dropIfExists('marital_statuses');

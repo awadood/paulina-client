@@ -35,7 +35,7 @@ class WorkScheduleSeeder extends Seeder
             'effective_to' => '2021-01-18',
             'day_name' => null,
             'active' => true,
-            'selector' => Constant::SCHEDULE_DATE,
+            'selector' => WorkScheduleSelector::DATE,
             'client_id' => 1,
         ]);
         WorkSchedule::create([
@@ -44,7 +44,7 @@ class WorkScheduleSeeder extends Seeder
             'effective_to' => null,
             'day_name' => Constant::TUESDAY,
             'active' => true,
-            'selector' => Constant::SCHEDULE_DAY,
+            'selector' => WorkScheduleSelector::DAY,
             'client_id' => 1,
         ]);
         WorkSchedule::create([
@@ -62,7 +62,7 @@ class WorkScheduleSeeder extends Seeder
             'effective_to' => '2021-01-15',
             'day_name' => null,
             'active' => true,
-            'selector' => Constant::SCHEDULE_HOLIDAY,
+            'selector' => WorkScheduleSelector::HOLIDAY,
             'client_id' => 1,
         ]);
         WorkSchedule::create([
@@ -71,7 +71,7 @@ class WorkScheduleSeeder extends Seeder
             'effective_to' => null,
             'day_name' => Constant::THURSDAY,
             'active' => true,
-            'selector' => Constant::SCHEDULE_DAY,
+            'selector' => WorkScheduleSelector::DAY,
             'client_id' => 1,
         ]);
         WorkSchedule::create([
@@ -80,7 +80,7 @@ class WorkScheduleSeeder extends Seeder
             'effective_to' => '2021-01-20',
             'day_name' => null,
             'active' => true,
-            'selector' => Constant::SCHEDULE_DATE,
+            'selector' => WorkScheduleSelector::DATE,
             'client_id' => 1,
         ]);
         WorkHour::create(['work_schedule_id' => 1, 'start_time' => '08:00:00', 'end_time' => '13:59:59']);
@@ -95,25 +95,25 @@ class WorkScheduleSeeder extends Seeder
     private function createSelectors(): void
     {
         WorkScheduleSelector::create([
-            'code' => Constant::SCHEDULE_HOLIDAY,
+            'code' => WorkScheduleSelector::HOLIDAY,
             'name' => 'Holiday',
             'description' => 'the working hours will be applied to the selected day of every week.',
             'priority' => '1',
         ]);
         WorkScheduleSelector::create([
-            'code' => Constant::SCHEDULE_DATE,
+            'code' => WorkScheduleSelector::DATE,
             'name' => 'Date Based Hours',
             'description' => 'the working hours will be applied to the given dates range',
             'priority' => '2',
         ]);
         WorkScheduleSelector::create([
-            'code' => Constant::SCHEDULE_DAY,
+            'code' => WorkScheduleSelector::DAY,
             'name' => 'Day Based Hours',
             'description' => 'the working hours will be applied to the selected day of every week.',
             'priority' => '3',
         ]);
         WorkScheduleSelector::create([
-            'code' => Constant::SCHEDULE_DEFAULT,
+            'code' => WorkScheduleSelector::DEFAULT,
             'name' => 'Standard Work Hours',
             'description' => 'The default working hours if no criteria matched.',
             'priority' => '4',

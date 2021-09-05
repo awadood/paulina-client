@@ -6,7 +6,6 @@ namespace App\Repository;
 use App\Models\CoreConfig;
 use App\Models\CoreConfigData;
 use App\Repository\Contracts\ICoreConfigDataRepository;
-use App\Util\Constant;
 
 /**
  * Class CoreConfigDataRepository
@@ -20,7 +19,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getCurrency(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_CURRENCY);
+        return $this->getConfigValue($clientId, CoreConfig::CURRENCY);
     }
 
     /**
@@ -28,7 +27,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getFiscalYearMonth(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_FY_START_MONTH);
+        return $this->getConfigValue($clientId, CoreConfig::FY_START_MONTH);
     }
 
     /**
@@ -36,7 +35,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getMonthClosingDate(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_MONTH_CLOSING_DATE);
+        return $this->getConfigValue($clientId, CoreConfig::MONTH_CLOSING_DATE);
     }
 
     /**
@@ -44,7 +43,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getTimeSlotLength(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_TIME_SLOT_LENGTH);
+        return $this->getConfigValue($clientId, CoreConfig::TIME_SLOT_LENGTH);
     }
 
     /**
@@ -52,7 +51,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getTimeZone(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_TIME_ZONE);
+        return $this->getConfigValue($clientId, CoreConfig::TIME_ZONE);
     }
 
     /**
@@ -60,7 +59,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getColorCode(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_COLOR_CODE);
+        return $this->getConfigValue($clientId, CoreConfig::COLOR_CODE);
     }
 
     /**
@@ -68,7 +67,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getCreditCardRate(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_SPAN_RATE_CC);
+        return $this->getConfigValue($clientId, CoreConfig::SPAN_RATE_CC);
     }
 
     /**
@@ -76,7 +75,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getDebitCardRate(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_SPAN_RATE_DC);
+        return $this->getConfigValue($clientId, CoreConfig::SPAN_RATE_DC);
     }
 
     /**
@@ -84,7 +83,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getGstRate(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_GST_RATE);
+        return $this->getConfigValue($clientId, CoreConfig::GST_RATE);
     }
 
     /**
@@ -92,7 +91,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getVatRate(int $clientId): string
     {
-        return $this->getConfigValue($clientId, Constant::CONFIG_VAT_RATE);
+        return $this->getConfigValue($clientId, CoreConfig::VAT_RATE);
     }
 
     /**
@@ -100,7 +99,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateCurrency(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_CURRENCY, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::CURRENCY, $configValue, $clientId);
     }
 
     /**
@@ -108,7 +107,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateFiscalYearMonth(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_FY_START_MONTH, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::FY_START_MONTH, $configValue, $clientId);
     }
 
     /**
@@ -116,7 +115,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateMonthClosingDate(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_MONTH_CLOSING_DATE, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::MONTH_CLOSING_DATE, $configValue, $clientId);
     }
 
     /**
@@ -124,7 +123,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateTimeSlotLength(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_TIME_SLOT_LENGTH, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::TIME_SLOT_LENGTH, $configValue, $clientId);
     }
 
     /**
@@ -132,7 +131,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateTimeZone(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_TIME_ZONE, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::TIME_ZONE, $configValue, $clientId);
     }
 
     /**
@@ -140,7 +139,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateColorCode(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_COLOR_CODE, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::COLOR_CODE, $configValue, $clientId);
     }
 
     /**
@@ -148,7 +147,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateCreditCardRate(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_SPAN_RATE_CC, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::SPAN_RATE_CC, $configValue, $clientId);
     }
 
     /**
@@ -156,7 +155,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateDebitCardRate(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_SPAN_RATE_DC, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::SPAN_RATE_DC, $configValue, $clientId);
     }
 
     /**
@@ -164,7 +163,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateGstRate(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_GST_RATE, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::GST_RATE, $configValue, $clientId);
     }
 
     /**
@@ -172,7 +171,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function updateVatRate(string $configValue, int $clientId): void
     {
-        $this->updateConfigValue(Constant::CONFIG_VAT_RATE, $configValue, $clientId);
+        $this->updateConfigValue(CoreConfig::VAT_RATE, $configValue, $clientId);
     }
 
     /**
@@ -187,7 +186,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
     {
         $configValue = CoreConfigData::where('core_config_code', $configCode)->where('client_id', $clientId)->first();
         if (!$configValue) {
-            return CoreConfig::where('code', Constant::CONFIG_COLOR_CODE)->first()->default_value;
+            return CoreConfig::where('code', CoreConfig::COLOR_CODE)->first()->default_value;
         }
         return $configValue->config_value;
     }

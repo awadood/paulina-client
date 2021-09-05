@@ -30,10 +30,10 @@ class ConfigController extends Controller
     final public function genders(): array
     {
         return [
-            trans('gender.female'),
-            trans('gender.male'),
-            trans('gender.neuter'),
-            trans('gender.undisclosed'),
+            trans('system.gender.female'),
+            trans('system.gender.male'),
+            trans('system.gender.neuter'),
+            trans('system.gender.undisclosed'),
         ];
     }
 }

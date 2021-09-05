@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Models\User;
-use App\Util\Constant;
+use App\Models\UserStatus;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -42,7 +42,7 @@ class CreateAdminUser implements CreatesNewUsers
             'name' => $input['name'],
             'email' => $input['email'],
             'password' => Hash::make($input['password']),
-            'user_status_code' => Constant::USER_STATUS_ACTIVE,
+            'user_status_code' => UserStatus::ACTIVE,
         ]);
         $user->assignRole($input['user_type']);
 

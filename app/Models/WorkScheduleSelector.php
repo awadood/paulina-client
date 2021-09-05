@@ -10,6 +10,11 @@ namespace App\Models;
  */
 class WorkScheduleSelector extends AbstractModel
 {
+    public const HOLIDAY = 'HOLIDAY';
+    public const DATE = 'DATE';
+    public const DAY = 'DAY';
+    public const DEFAULT = 'DEFAULT';
+
     protected $fillable = ['code', 'name', 'description', 'priority'];
 
     protected $primaryKey = 'code';

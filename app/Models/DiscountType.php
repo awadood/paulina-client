@@ -12,6 +12,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class DiscountType extends AbstractModel
 {
+    public const FIXED = 'FIXED';
+    public const NEW_PRICE = 'NEW_PRICE';
+    public const PERCENTAGE = 'PERCENTAGE';
+
     protected $fillable = ['code', 'name'];
 
     protected $primaryKey = 'code';

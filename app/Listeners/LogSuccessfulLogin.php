@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace App\Listeners;
 
+use App\Models\CoreConfig;
 use App\Models\CoreConfigData;
 use App\Models\Login as LoginModel;
-use App\Util\Constant;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Login;
 
@@ -24,7 +24,7 @@ class LogSuccessfulLogin
      */
     public function handle(Login $event)
     {
-        $tz = CoreConfigData::where('core_config_code', Constant::CONFIG_TIME_ZONE)
+        $tz = CoreConfigData::where('core_config_code', CoreConfig::TIME_ZONE)
             ->where('client_id', session('client_id'))->pluck('config_value')->first();
 
         LoginModel::create([

@@ -3,9 +3,9 @@ declare(strict_types=1);
 
 namespace App\Listeners;
 
+use App\Models\CoreConfig;
 use App\Models\CoreConfigData;
 use App\Models\Login;
-use App\Util\Constant;
 use Illuminate\Auth\Events\Logout;
 use Carbon\Carbon;
 
@@ -24,7 +24,7 @@ class LogSuccessfulLogout
      */
     public function handle(Logout $event)
     {
-        $tz = CoreConfigData::where('core_config_code', Constant::CONFIG_TIME_ZONE)
+        $tz = CoreConfigData::where('core_config_code', CoreConfig::TIME_ZONE)
             ->where('client_id', session('client_id'))->pluck('config_value')->first();
 
         $lastLogin = Login::where('user_id', $event->user->id)->latest('login_at')->first();

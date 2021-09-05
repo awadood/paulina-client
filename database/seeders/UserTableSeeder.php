@@ -5,7 +5,6 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\UserStatus;
-use App\Util\Constant;
 use Carbon\Carbon;
 use Faker\Factory;
 use Illuminate\Database\Seeder;
@@ -39,10 +38,10 @@ class UserTableSeeder extends Seeder
     private function seedUserStatuses()
     {
         // TODO i will consider status of clients. users will be either active or inactive.
-        UserStatus::create(['code' => Constant::USER_STATUS_ACTIVE, 'name' => 'Active and can login']);
-        UserStatus::create(['code' => Constant::USER_STATUS_TERMINATED, 'name' => 'Account terminated']);
-        UserStatus::create(['code' => Constant::USER_STATUS_BLOCKED_BY_ADMIN, 'name' => 'blocked by admin']);
-        UserStatus::create(['code' => Constant::USER_STATUS_BLOCKED_BY_CLIENT, 'name' => 'blocked by client']);
+        UserStatus::create(['code' => UserStatus::ACTIVE, 'name' => 'Active and can login']);
+        UserStatus::create(['code' => UserStatus::TERMINATED, 'name' => 'Account terminated']);
+        UserStatus::create(['code' => UserStatus::BLOCKED_BY_ADMIN, 'name' => 'blocked by admin']);
+        UserStatus::create(['code' => UserStatus::BLOCKED_BY_CLIENT, 'name' => 'blocked by client']);
     }
 
     /**
@@ -67,7 +66,7 @@ class UserTableSeeder extends Seeder
                 'password' => $password,
                 'email_verified_at' => Carbon::now(),
                 'remember_token' => Str::random(10),
-                'user_status_code' => Constant::USER_STATUS_ACTIVE,
+                'user_status_code' => UserStatus::ACTIVE,
                 'user_status_reason' => 'dummy users for development purpose',
             ]);
         }

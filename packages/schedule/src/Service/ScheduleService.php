@@ -4,8 +4,8 @@ declare(strict_types=1);
 namespace Paulina\Schedule\Service;
 
 use App\Models\WorkSchedule;
+use App\Models\WorkScheduleSelector;
 use App\Repository\Contracts\ICoreConfigDataRepository;
-use App\Util\Constant;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -39,20 +39,20 @@ class ScheduleService
      */
     public function addNewSchedule(array $data, int $clientId): Model
     {
-        if ($data['selector'] === Constant::SCHEDULE_DEFAULT) {
-            if ($this->repository->isWorkHourAlreadySet($clientId, Constant::SCHEDULE_DEFAULT)) {
+        if ($data['selector'] === WorkScheduleSelector::DEFAULT) {
+            if ($this->repository->isWorkHourAlreadySet($clientId, WorkScheduleSelector::DEFAULT)) {
                 throw new InvalidWorkHoursException(trans('validation.work_hours_default'));
             }
         }
 
-        if ($data['selector'] === Constant::SCHEDULE_DAY) {
-            if ($this->repository->isWorkHourAlreadySet($clientId, Constant::SCHEDULE_DAY)) {
+        if ($data['selector'] === WorkScheduleSelector::DAY) {
+            if ($this->repository->isWorkHourAlreadySet($clientId, WorkScheduleSelector::DAY)) {
                 throw new InvalidWorkHoursException(trans('validation.work_hours_day_based'));
             }
         }
 
         $data['client_id'] = $clientId;
-        if ($data['selector'] === Constant::SCHEDULE_HOLIDAY) {
+        if ($data['selector'] === WorkScheduleSelector::HOLIDAY) {
             return $this->repository->create($data);
         }
 
@@ -71,7 +71,7 @@ class ScheduleService
      */
     public function updateSchedule(WorkSchedule $schedule, array $data, int $clientId)
     {
-        if ($schedule->selector === Constant::SCHEDULE_DEFAULT && $schedule->selector !== $data['selector']) {
+        if ($schedule->selector === WorkScheduleSelector::DEFAULT && $schedule->selector !== $data['selector']) {
             throw new InvalidWorkHoursException(trans('validation.work_hours_default_change'));
         }
 

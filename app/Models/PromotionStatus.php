@@ -10,6 +10,11 @@ namespace App\Models;
  */
 class PromotionStatus extends AbstractModel
 {
+    public const SCHEDULED = 'SCHEDULED';
+    public const ONGOING = 'ONGOING';
+    public const COMPLETED = 'COMPLETED';
+    public const CANCELED = 'CANCELED';
+
     protected $fillable = ['code', 'name'];
 
     protected $primaryKey = 'code';
