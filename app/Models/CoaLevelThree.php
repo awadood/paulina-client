@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -11,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @package App\Models
  * @author Abdul Wadood
  */
-class CoaLevelThree extends Model
+class CoaLevelThree extends AbstractModel
 {
     protected $fillable = ['title', 'level_one_id', 'level_two_id'];
 

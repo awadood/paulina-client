@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -12,10 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @package App\Models
  * @author Abdul Wadood
  */
-class AppointmentPaymentStatus extends Model
+class AppointmentPaymentStatus extends AbstractModel
 {
-    use HasFactory;
-
     public const PAID_CASH = 'PAID_CASH';
     public const PAID_CREDIT_CARD = 'PAID_CREDIT_CARD';
     public const PAID_DEBIT_CARD = 'PAID_DEBIT_CARD';

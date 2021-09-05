@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -12,10 +10,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @package App\Models
  * @author Abdul Wadood
  */
-class DiscountType extends Model
+class DiscountType extends AbstractModel
 {
-    use HasFactory;
-
     protected $fillable = ['code', 'name'];
 
     protected $primaryKey = 'code';

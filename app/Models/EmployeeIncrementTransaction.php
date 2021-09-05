@@ -2,10 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-
-class EmployeeIncrementTransaction extends Model
+class EmployeeIncrementTransaction extends AbstractModel
 {
-    use HasFactory;
 }

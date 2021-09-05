@@ -3,34 +3,21 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Spatie\Activitylog\LogOptions;
-use Spatie\Activitylog\Traits\LogsActivity;
-
 /**
  * Class Package
  * @package App\Models
  * @author Abdul Wadood
  */
-class Package extends Model
+class Package extends AbstractLogModel
 {
-    use HasFactory;
-    use LogsActivity;
-
     protected $fillable = ['name', 'modified_by'];
 
     /**
-     * @return \Spatie\Activitylog\LogOptions
+     * @inheritDoc
      */
-    public function getActivitylogOptions(): LogOptions
+    public function descriptionForEvent(string $eventName): string
     {
-        return LogOptions::defaults()
-            ->logOnly($this->fillable)
-            ->logOnlyDirty()
-            ->dontSubmitEmptyLogs()
-            ->setDescriptionForEvent(fn (string $eventName) => $this->name . ' has been ' . $eventName)
-            ->useLogName(config('activitylog.default_log_name'));
+        return $this->name . ' has been ' . $eventName;
     }
 
     /**
