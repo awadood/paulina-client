@@ -352,6 +352,7 @@ return [
         'change-payment-status' => 'Change Payment Status',
         'change-specialist' => 'Change Specialist',
         'change-appointment-time' => 'Change Appointment Time',
+        'create-bill' => 'Create Bill',
 
     ],
 ];

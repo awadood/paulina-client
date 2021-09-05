@@ -9,9 +9,15 @@ return [
     |--------------------------------------------------------------------------
     |
     */
-    'female' => 'Female',
-    'male' => 'Male',
-    'neuter' => 'Neuter',
-    'undisclosed' => 'Undisclosed',
+    'gender' => [
+        'female' => 'Female',
+        'male' => 'Male',
+        'neuter' => 'Neuter',
+        'undisclosed' => 'Undisclosed',
+    ],
+
+    'bill' => [
+        'narration' => 'System generated bill'
+    ],
 
 ];

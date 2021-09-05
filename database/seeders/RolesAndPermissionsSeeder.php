@@ -273,6 +273,7 @@ class RolesAndPermissionsSeeder extends Seeder
                     config('permission.route.change-payment-status'),
                     config('permission.route.change-specialist'),
                     config('permission.route.change-appointment-time'),
+                    config('permission.route.create-bill'),
 
                 ],
             ],

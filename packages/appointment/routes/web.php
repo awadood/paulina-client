@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Paulina\Appointment\Http\Controllers\AppointmentController;
+use Paulina\Appointment\Http\Controllers\BillController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,4 +29,7 @@ Route::middleware(['web', 'auth'])->group(function () {
         ->name(config('permission.route.change-specialist'));
     Route::post('/appointments/service/time/{service}', [AppointmentController::class, 'changeAppointmentTime'])
         ->name(config('permission.route.change-appointment-time'));
+
+    Route::post('/appointments/create/bill/{appointment}', [BillController::class, 'createBill'])
+        ->name(config('permission.route.create-bill'));
 });

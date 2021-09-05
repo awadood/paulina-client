@@ -5,7 +5,9 @@ namespace Paulina\Appointment\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Paulina\Appointment\Repository\AppointmentRepository;
+use Paulina\Appointment\Repository\BillRepository;
 use Paulina\Appointment\Repository\Contracts\IAppointmentRepository;
+use Paulina\Appointment\Repository\Contracts\IBillRepository;
 
 /**
  * Class AppointmentServiceProvider
@@ -22,6 +24,7 @@ class AppointmentServiceProvider extends ServiceProvider
     public function register()
     {
         $this->app->bind(IAppointmentRepository::class, AppointmentRepository::class);
+        $this->app->bind(IBillRepository::class, BillRepository::class);
     }
 
     /**
