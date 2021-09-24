@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Http\Responses;
 
 use App\Models\User;
+use App\Transformers\UserTransformer;
 use Illuminate\Http\RedirectResponse;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,7 +31,7 @@ class LoginResponse implements LoginResponseContract
             session(['user_id' => $user->id]);
             session(['client_id' => $user->client?->id]);
             return response()->json([
-                'user' => $user,
+                'user' => fractal($user, UserTransformer::class)->toArray(),
                 'csrf_token' => csrf_token(),
             ]);
         }
