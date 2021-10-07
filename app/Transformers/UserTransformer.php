@@ -28,7 +28,7 @@ class UserTransformer extends TransformerAbstract
             'notification_viewed_at' => $user->notification_viewed_at,
             'status_code' => $user->user_status_code,
             'status_reason' => $user->user_status_reason,
-            'member_since' => (new Carbon($user->created_at))->toTimeString(),
+            'member_since' => (new Carbon($user->created_at))->toDateTimeString(),
 
             'client' => fractal($user->client, ClientTransformer::class)->toArray(),
 
