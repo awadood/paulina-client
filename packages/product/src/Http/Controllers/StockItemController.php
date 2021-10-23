@@ -93,7 +93,7 @@ class StockItemController extends Controller
         $rules = [
             'cost_price' => ['required', 'numeric', 'max:255'],
             'retail_price' => ['required', 'numeric', 'max:255'],
-            'sale_commission' => ['required', 'numeric', 'max:255'],
+            'sales_commission' => ['required', 'numeric', 'max:255'],
             'notes' => ['string', 'max:255'],
             'product_id' => ['required', 'integer'],
             'product_stock_id' => ['required', 'integer'],

@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class ProductStockItem extends AbstractLogModel
 {
-    protected $fillable = ['cost_price', 'retail_price', 'sale_commission', 'notes', 'product_id', 'product_stock_id'];
+    protected $fillable = ['cost_price', 'retail_price', 'sales_commission', 'notes', 'product_id', 'product_stock_id'];
 
     // Relationships
 

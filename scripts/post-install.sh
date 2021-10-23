@@ -10,15 +10,16 @@ sudo chmod -R ug+rwx storage bootstrap/cache
 #ln -s ../../paulina-client-ui/build/static public/static
 #ln -s ../../paulina-client-ui/build/manifest.json public/manifest.json
 
-mv env.production .env
+cp env.production .env
 php artisan key:generate
 rm -rf vendor
-composer install
 php artisan cache:clear
 php artisan config:clear
-
+php artisan route:clear
+composer install --optimize-autoloader --no-dev
+php artisan config:cache
+php artisan route:cache
 rm phpunit.xml
-rm env.*
 rm appspec.yml
 rm readme.md
 

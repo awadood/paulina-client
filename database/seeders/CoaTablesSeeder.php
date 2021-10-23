@@ -138,7 +138,7 @@ class CoaTablesSeeder extends Seeder
             ['staff salaries and wages', 'Staff Salaries And Wages', 'expenditure', 'administrative_expenses'],
             ['uniforms', 'Uniforms', 'expenditure', 'administrative_expenses'],
 
-            ['product_sale_commission', 'Product Sale Commission', 'expenditure', 'commissions'],
+            ['product_sales_commission', 'Product Sale Commission', 'expenditure', 'commissions'],
             ['salon_service_commission', 'Salon Service Commission', 'expenditure', 'commissions'],
             ['spa_service_commission', 'Spa Service Commission', 'expenditure', 'commissions'],
 

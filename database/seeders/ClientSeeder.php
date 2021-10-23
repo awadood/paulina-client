@@ -5,6 +5,7 @@ namespace Database\Seeders;
 
 use App\Models\Client;
 use App\Models\ClientBranch;
+use App\Models\ProductStock;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 
@@ -24,6 +25,7 @@ class ClientSeeder extends Seeder
     {
         ClientBranch::truncate();
         Client::truncate();
+        ProductStock::truncate();
 
         Client::create([
             'name' => 'Client Dev',
@@ -54,5 +56,9 @@ class ClientSeeder extends Seeder
             'package_id' => 1,
             'user_id' => 5,
         ]);
+
+        ProductStock::create(['title' => 'Default', 'client_id' => 1]);
+        ProductStock::create(['title' => 'Default', 'client_id' => 2]);
+        ProductStock::create(['title' => 'Default', 'client_id' => 3]);
     }
 }
