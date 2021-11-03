@@ -97,19 +97,19 @@ class WorkScheduleSeeder extends Seeder
         WorkScheduleSelector::create([
             'code' => WorkScheduleSelector::HOLIDAY,
             'name' => 'Holiday',
-            'description' => 'the working hours will be applied to the selected day of every week.',
+            'description' => 'It represents the day off. No working hours.',
             'priority' => '1',
         ]);
         WorkScheduleSelector::create([
             'code' => WorkScheduleSelector::DATE,
-            'name' => 'Date Based Hours',
-            'description' => 'the working hours will be applied to the given dates range',
+            'name' => 'Date Based Working Hours',
+            'description' => 'The working hours will be applied to the given dates range',
             'priority' => '2',
         ]);
         WorkScheduleSelector::create([
             'code' => WorkScheduleSelector::DAY,
-            'name' => 'Day Based Hours',
-            'description' => 'the working hours will be applied to the selected day of every week.',
+            'name' => 'Day Based Working Hours',
+            'description' => 'The working hours will be applied to the selected day of every week.',
             'priority' => '3',
         ]);
         WorkScheduleSelector::create([

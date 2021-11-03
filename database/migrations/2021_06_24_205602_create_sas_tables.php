@@ -728,6 +728,7 @@ class CreateSasTables extends Migration
             $table->text('question');
             $table->boolean('active')->default(true);
             $table->string('question_type')->default(true);
+            $table->smallInteger('sequential_order')->default(1);
             $table->unsignedBigInteger('questionnaire_id');
             $table->timestamps();
 
