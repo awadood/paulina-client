@@ -59,6 +59,5 @@ class ClientSeeder extends Seeder
 
         ProductStock::create(['title' => 'Default', 'client_id' => 1]);
         ProductStock::create(['title' => 'Default', 'client_id' => 2]);
-        ProductStock::create(['title' => 'Default', 'client_id' => 3]);
     }
 }

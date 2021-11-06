@@ -24,7 +24,7 @@ class ScheduleTransformer extends TransformerAbstract
             'id' => $workSchedule->id,
             'title' => $workSchedule->title,
             'effective_from' => $workSchedule->effective_from,
-            'effective_to' => $workSchedule->effective_till,
+            'effective_to' => $workSchedule->effective_to,
             'day_name' => $workSchedule->day_name,
             'active' => $workSchedule->active,
             'selector' => $workSchedule->selector,
