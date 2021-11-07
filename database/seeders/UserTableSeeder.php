@@ -37,11 +37,14 @@ class UserTableSeeder extends Seeder
      */
     private function seedUserStatuses()
     {
-        // TODO i will consider status of clients. users will be either active or inactive.
+        /**
+         * TODO I will define the list of statuses depending upon the need.
+         * One or statuses will allow the user to login.
+         */
         UserStatus::create(['code' => UserStatus::ACTIVE, 'name' => 'Active and can login']);
         UserStatus::create(['code' => UserStatus::TERMINATED, 'name' => 'Account terminated']);
-        UserStatus::create(['code' => UserStatus::BLOCKED_BY_ADMIN, 'name' => 'blocked by admin']);
-        UserStatus::create(['code' => UserStatus::BLOCKED_BY_CLIENT, 'name' => 'blocked by client']);
+        UserStatus::create(['code' => UserStatus::BLOCKED_BY_ADMIN, 'name' => 'Blocked by admin']);
+        UserStatus::create(['code' => UserStatus::BLOCKED_BY_CLIENT, 'name' => 'Blocked by client']);
     }
 
     /**

@@ -14,7 +14,7 @@
         "lezhnev74/pasvl": "^1.0",
         "spatie/laravel-activitylog": "^4.0",
         "spatie/laravel-fractal": "^5.8",
-        "spatie/laravel-permission": "^4.2",
+        "spatie/laravel-permission": "^5.2",
         "wikimedia/composer-merge-plugin": "^2.0"
     },
     "require-dev": {

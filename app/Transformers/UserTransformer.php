@@ -32,7 +32,7 @@ class UserTransformer extends TransformerAbstract
 
             'client' => fractal($user->client, ClientTransformer::class)->toArray(),
 
-            'permissions' => fractal($user->permissions, PermissionTransformer::class)->toArray(),
+            'permissions' => fractal($user->getAllPermissions(), PermissionTransformer::class)->toArray(),
         ];
     }
 }

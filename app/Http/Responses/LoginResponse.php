@@ -30,6 +30,11 @@ class LoginResponse implements LoginResponseContract
             // set session values here if any.
             session(['user_id' => $user->id]);
             session(['client_id' => $user->client?->id]);
+
+            //as it is needed to load permissions in transformer therefore we are setting team id.
+            $teamId = $user->client ? $user->client->id : 0;
+            app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId($teamId);
+
             return response()->json([
                 'user' => fractal($user, UserTransformer::class)->toArray(),
                 'csrf_token' => csrf_token(),

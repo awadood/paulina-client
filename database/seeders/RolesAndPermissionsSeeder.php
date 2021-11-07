@@ -24,31 +24,43 @@ class RolesAndPermissionsSeeder extends Seeder
     public function run()
     {
         // Reset cached roles and permissions
-        app()[PermissionRegistrar::class]->forgetCachedPermissions();
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        Permission::truncate();
         Role::truncate();
+        Permission::truncate();
 
         //create permissions
-        foreach (config('permission.route') as $permission) {
-            Permission::create(['name' => $permission]);
-        }
+        Permission::insert(collect(config('permission.route'))->map(function ($permission) {
+            return ['name' => $permission, 'guard_name' => 'web'];
+        })->toArray());
 
-        // create roles, and assign roles to users.
-        foreach ($this->userWithRolesAndPermissions() as $userEmail => $roles) {
-            foreach ($roles as $role => $permissions) {
-                /*
-                 * either role or permission is assigned then authorization is granted. So,
-                 * I will assign only permissions to a user. No permissions for any role.
-                 * Roles will act as only labels. No authorization through roles.
-                 */
-                Role::create(['name' => $role]);
-                /** @var \App\Models\User $user */
-                $user = User::firstWhere('email', $userEmail);
-                $user->assignRole($role);
-                $user->syncPermissions($permissions);
+        //create roles
+        Role::insert(collect($this->roles())->map(function ($role) {
+            return ['team_id' => $role['team_id'], 'name' => $role['name'], 'guard_name' => 'web'];
+        })->toArray());
+
+        // give permissions to roles and assign roles to users
+        foreach ($this->userWithRolesAndPermissions() as $data) {
+            app(PermissionRegistrar::class)->setPermissionsTeamId($data['team_id']);
+            $role = Role::firstWhere('name', $data['role']);
+            foreach ($data['permissions'] as $permission) {
+                $role->givePermissionTo($permission);
             }
+
+            /** @var \App\Models\User $user */
+            $user = User::firstWhere('email', $data['email']);
+            $user->assignRole($role);
         }
+    }
+
+    private function roles(): array
+    {
+        return [
+            ['team_id' => 0, 'name' => 'super-admin' ],
+            ['team_id' => 0, 'name' => 'Admin' ],
+            ['team_id' => 1, 'name' => 'Client' ],
+            ['team_id' => 1, 'name' => 'Employee' ],
+        ];
     }
 
     /**
@@ -59,11 +71,17 @@ class RolesAndPermissionsSeeder extends Seeder
     private function userWithRolesAndPermissions(): array
     {
         return [
-            'awadoodraj@gmail.com' => [
-                'super-admin' => [],
+            [
+                'email' => 'awadoodraj@gmail.com',
+                'role' => 'super-admin',
+                'team_id' => '0',
+                'permissions' => [],
             ],
-            'paulina.godlewska@gmail.com' => [
-                'admin' => [
+            [
+                'email' => 'paulina.godlewska@gmail.com',
+                'role' => 'Admin',
+                'team_id' => '0',
+                'permissions' => [
                     config('permission.route.update-currency'),
                     config('permission.route.update-fiscal-year-month'),
                     config('permission.route.update-month-closing-date'),
@@ -75,8 +93,11 @@ class RolesAndPermissionsSeeder extends Seeder
                     config('permission.route.create-client-user'),
                 ],
             ],
-            'client@gmail.com' => [
-                'client' => [
+            [
+                'email' => 'client@gmail.com',
+                'role' => 'Client',
+                'team_id' => '1',
+                'permissions' => [
                     config('permission.route.update-currency'),
                     config('permission.route.update-fiscal-year-month'),
                     config('permission.route.update-month-closing-date'),
@@ -277,9 +298,11 @@ class RolesAndPermissionsSeeder extends Seeder
 
                 ],
             ],
-            'employee@gmail.com' => [
-                'employee' => [
-                ],
+            [
+                'email' => 'employee@gmail.com',
+                'role' => 'Employee',
+                'team_id' => '1',
+                'permissions' => [],
             ],
         ];
     }
