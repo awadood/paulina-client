@@ -9,6 +9,7 @@ use App\Models\IncomeSource;
 use App\Models\Service;
 use Illuminate\Http\JsonResponse;
 use Paulina\Service\Repository\Contracts\IServiceRepository;
+use Paulina\Service\Transformers\ServiceTransformer;
 
 /**
  * Class ServiceController
@@ -31,7 +32,8 @@ class ServiceController extends Controller
      */
     public function index(): JsonResponse
     {
-        return response()->json($this->repository->list((int) session('client_id')));
+        $services = $this->repository->list((int) session('client_id'));
+        return response()->json(fractal()->collection($services)->transformWith(new ServiceTransformer())->toArray());
     }
 
     /**
@@ -43,10 +45,11 @@ class ServiceController extends Controller
     {
         $data = $this->validatedData();
         $data['client_id'] = session('client_id');
+        //$data['active'] = true;
 
         $service = $this->repository->create($data);
 
-        return response()->json($service, 201);
+        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer())->toArray(), 201);
     }
 
     /**
@@ -57,18 +60,18 @@ class ServiceController extends Controller
      */
     public function show(Service $service): JsonResponse
     {
-        return response()->json($service);
+        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer())->toArray());
     }
 
     /**
-     * @param int $id
+     * @param \App\Models\Service $service
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(int $id): JsonResponse
+    public function update(Service $service): JsonResponse
     {
         $data = $this->validatedData(true);
 
-        $this->repository->update($id, $data);
+        $this->repository->update($service, $data);
 
         return response()->json([], 204);
     }
@@ -76,12 +79,12 @@ class ServiceController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param \App\Models\Service $service
      * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy(int $id): JsonResponse
+    public function destroy(Service $service): JsonResponse
     {
-        $this->repository->destroy($id);
+        $this->repository->destroy($service->id);
 
         return response()->json([], 204);
     }
@@ -96,11 +99,10 @@ class ServiceController extends Controller
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'duration' => ['required', new ServiceDurationRule()],
-            'original_price' => ['required', 'numeric'],
-            'cost_price' => ['numeric'],
-            'cost_notes' => ['string', 'max:255'],
+            'retail_price' => ['required', 'numeric'],
+            'cost_price' => ['required', 'numeric'],
             'commission' => ['required', 'numeric'],
-            'additional_info' => ['string', 'max:255'],
+            'notes' => ['nullable', 'string', 'max:255'],
             'income_source_code' => ['required', 'in:'.IncomeSource::SALON.','.IncomeSource::SPA],
             'group_id' => ['required', 'integer'],
         ];

@@ -34,62 +34,64 @@ class DatesTitlesAndNamesSeeder extends Seeder
      */
     public function run()
     {
-        LegalDate::truncate();
-        MarketingDate::truncate();
-        ImportantDate::truncate();
+        if (env('APP_ENV') !== 'production') {
+            LegalDate::truncate();
+            MarketingDate::truncate();
+            ImportantDate::truncate();
 
-        Department::truncate();
-        EmployeeDesignation::truncate();
-        EmployeeEducationLevel::truncate();
-        Leave::truncate();
-        SalaryAllowance::truncate();
-        SalaryBonus::truncate();
-        SalaryDeduction::truncate();
-        SalaryIncrement::truncate();
-        CustomerGroup::truncate();
-        Discount::truncate();
-        Expense::truncate();
+            Department::truncate();
+            EmployeeDesignation::truncate();
+            EmployeeEducationLevel::truncate();
+            Leave::truncate();
+            SalaryAllowance::truncate();
+            SalaryBonus::truncate();
+            SalaryDeduction::truncate();
+            SalaryIncrement::truncate();
+            CustomerGroup::truncate();
+            Discount::truncate();
+            Expense::truncate();
 
-        ImportantDate::create(['title' => 'ABC Hearing Date', 'client_id' => 1]);
-        ImportantDate::create(['title' => 'Rent Date', 'client_id' => 1]);
-        ImportantDate::create(['title' => 'Vacation Start Date', 'client_id' => 1]);
-        ImportantDate::create(['title' => 'Vacation End Date', 'client_id' => 1]);
+            ImportantDate::create(['title' => 'ABC Hearing Date', 'client_id' => 1]);
+            ImportantDate::create(['title' => 'Rent Date', 'client_id' => 1]);
+            ImportantDate::create(['title' => 'Vacation Start Date', 'client_id' => 1]);
+            ImportantDate::create(['title' => 'Vacation End Date', 'client_id' => 1]);
 
-        LegalDate::create([
-            'date' => Carbon::now()->addDays(15),
-            'description' => 'description is here',
-            'notify_before_days' => 5,
-            'date_id' => 1,
-            'client_id' => 1,
-        ]);
-        MarketingDate::create([
-            'date' => Carbon::now()->addDays(15),
-            'description' => 'description is here',
-            'notify_before_days' => 5,
-            'date_id' => 1,
-            'client_id' => 1,
-        ]);
+            LegalDate::create([
+                'date' => Carbon::now()->addDays(15),
+                'description' => 'description is here',
+                'notify_before_days' => 5,
+                'date_id' => 1,
+                'client_id' => 1,
+            ]);
+            MarketingDate::create([
+                'date' => Carbon::now()->addDays(15),
+                'description' => 'description is here',
+                'notify_before_days' => 5,
+                'date_id' => 1,
+                'client_id' => 1,
+            ]);
 
-        // Titles
+            // Titles
 
-        Department::create(['title' => 'Department', 'client_id' => 1]);
-        EmployeeDesignation::create(['title' => 'EmployeeDesignation', 'client_id' => 1]);
-        EmployeeEducationLevel::create(['title' => 'EmployeeEducationLevel', 'client_id' => 1]);
-        Leave::create(['title' => 'Leave', 'allowed_leaves' => 3, 'client_id' => 1]);
-        SalaryAllowance::create(['title' => 'SalaryAllowance', 'client_id' => 1]);
-        SalaryBonus::create(['title' => 'SalaryBonus', 'client_id' => 1]);
-        SalaryDeduction::create(['title' => 'SalaryDeduction', 'gratuity' => false, 'client_id' => 1]);
-        SalaryIncrement::create(['title' => 'SalaryIncrement', 'client_id' => 1]);
-        Expense::create([
-            'name' => 'Maintenance Expense',
-            'description' => 'description goes here',
-            'client_id' => 1
-        ]);
-        Discount::create([
-            'name' => 'General Discount',
-            'amount' => 5,
-            'discount_type_code' => 'PERCENTAGE',
-            'client_id' => 1,
-        ]);
+            Department::create(['title' => 'Department', 'client_id' => 1]);
+            EmployeeDesignation::create(['title' => 'EmployeeDesignation', 'client_id' => 1]);
+            EmployeeEducationLevel::create(['title' => 'EmployeeEducationLevel', 'client_id' => 1]);
+            Leave::create(['title' => 'Leave', 'allowed_leaves' => 3, 'client_id' => 1]);
+            SalaryAllowance::create(['title' => 'SalaryAllowance', 'client_id' => 1]);
+            SalaryBonus::create(['title' => 'SalaryBonus', 'client_id' => 1]);
+            SalaryDeduction::create(['title' => 'SalaryDeduction', 'gratuity' => false, 'client_id' => 1]);
+            SalaryIncrement::create(['title' => 'SalaryIncrement', 'client_id' => 1]);
+            Expense::create([
+                'name' => 'Maintenance Expense',
+                'description' => 'description goes here',
+                'client_id' => 1
+            ]);
+            Discount::create([
+                'name' => 'General Discount',
+                'amount' => 5,
+                'discount_type_code' => 'PERCENTAGE',
+                'client_id' => 1,
+            ]);
+        }
     }
 }

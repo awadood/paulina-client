@@ -30,20 +30,23 @@ class CEPSSeeder extends Seeder
         CustomerGroup::truncate();
         Employee::truncate();
 
-        ServiceGroup::factory(5)->create();
-        Service::factory(100)->create();
-        CustomerGroup::create(['name' => 'General', 'client_id' => 1]);
-        Customer::factory(50)->create();
+        ServiceGroup::create(['name' => 'No Group Assigned', 'client_id' => 1]);
+        if (env('APP_ENV') !== 'production') {
+            ServiceGroup::factory(5)->create();
+            Service::factory(100)->create();
+            CustomerGroup::create(['name' => 'General', 'client_id' => 1]);
+            Customer::factory(50)->create();
 
-        //create employees along with their services
+            //create employees along with their services
 
-        $employees = Employee::factory(10)->create();
-        foreach ($employees as $key => $employee) {
-            $services = [];
-            for ($i = 2; $i < 9; $i++) {
-                $services[] = ($key + 1) * 6 + $i;
+            $employees = Employee::factory(10)->create();
+            foreach ($employees as $key => $employee) {
+                $services = [];
+                for ($i = 2; $i < 9; $i++) {
+                    $services[] = ($key + 1) * 6 + $i;
+                }
+                $employee->services()->sync($services);
             }
-            $employee->services()->sync($services);
         }
     }
 }

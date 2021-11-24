@@ -27,96 +27,122 @@ class WorkScheduleSeeder extends Seeder
         WorkSchedule::truncate();
         WorkScheduleSelector::truncate();
 
-        $this->createSelectors();
+        WorkScheduleSelector::insert($this->selectors());
 
-        WorkSchedule::create([
-            'title' => 'Special Days',
-            'effective_from' => '2021-01-10',
-            'effective_to' => '2021-01-18',
-            'day_name' => null,
-            'active' => true,
-            'selector' => WorkScheduleSelector::DATE,
-            'client_id' => 1,
-        ]);
-        WorkSchedule::create([
-            'title' => 'Tuesday Working Hours',
-            'effective_from' => null,
-            'effective_to' => null,
-            'day_name' => Constant::TUESDAY,
-            'active' => true,
-            'selector' => WorkScheduleSelector::DAY,
-            'client_id' => 1,
-        ]);
-        WorkSchedule::create([
-            'title' => 'Standard Working Hours',
-            'effective_from' => null,
-            'effective_to' => null,
-            'day_name' => null,
-            'active' => true,
-            'selector' => 'DEFAULT',
-            'client_id' => 1,
-        ]);
-        WorkSchedule::create([
-            'title' => 'National Holidays',
-            'effective_from' => '2021-01-01',
-            'effective_to' => '2021-01-15',
-            'day_name' => null,
-            'active' => true,
-            'selector' => WorkScheduleSelector::HOLIDAY,
-            'client_id' => 1,
-        ]);
-        WorkSchedule::create([
-            'title' => 'Thursday Working Hours',
-            'effective_from' => null,
-            'effective_to' => null,
-            'day_name' => Constant::THURSDAY,
-            'active' => true,
-            'selector' => WorkScheduleSelector::DAY,
-            'client_id' => 1,
-        ]);
-        WorkSchedule::create([
-            'title' => 'Easter Days',
-            'effective_from' => '2021-01-20',
-            'effective_to' => '2021-01-20',
-            'day_name' => null,
-            'active' => true,
-            'selector' => WorkScheduleSelector::DATE,
-            'client_id' => 1,
-        ]);
-        WorkHour::create(['work_schedule_id' => 1, 'start_time' => '08:00:00', 'end_time' => '13:59:59']);
-        WorkHour::create(['work_schedule_id' => 1, 'start_time' => '16:00:00', 'end_time' => '20:00:00']);
-        WorkHour::create(['work_schedule_id' => 2, 'start_time' => '08:00:00', 'end_time' => '16:59:59']);
-        WorkHour::create(['work_schedule_id' => 3, 'start_time' => '08:00:00', 'end_time' => '17:59:59']);
-        WorkHour::create(['work_schedule_id' => 4, 'start_time' => '08:00:00', 'end_time' => '18:59:59']);
-        WorkHour::create(['work_schedule_id' => 5, 'start_time' => '08:00:00', 'end_time' => '19:59:59']);
-        WorkHour::create(['work_schedule_id' => 6, 'start_time' => '08:00:00', 'end_time' => '20:59:59']);
+        if (env('APP_ENV') !== 'production') {
+            WorkSchedule::insert($this->schedules());
+            WorkHour::insert($this->workHours());
+        }
     }
 
-    private function createSelectors(): void
+    /**
+     * @return array
+     */
+    private function selectors(): array
     {
-        WorkScheduleSelector::create([
-            'code' => WorkScheduleSelector::HOLIDAY,
-            'name' => 'Holiday',
-            'description' => 'It represents the day off. No working hours.',
-            'priority' => '1',
-        ]);
-        WorkScheduleSelector::create([
-            'code' => WorkScheduleSelector::DATE,
-            'name' => 'Date Based Working Hours',
-            'description' => 'The working hours will be applied to the given dates range',
-            'priority' => '2',
-        ]);
-        WorkScheduleSelector::create([
-            'code' => WorkScheduleSelector::DAY,
-            'name' => 'Day Based Working Hours',
-            'description' => 'The working hours will be applied to the selected day of every week.',
-            'priority' => '3',
-        ]);
-        WorkScheduleSelector::create([
-            'code' => WorkScheduleSelector::DEFAULT,
-            'name' => 'Standard Work Hours',
-            'description' => 'The default working hours if no criteria matched.',
-            'priority' => '4',
-        ]);
+        return [
+            [
+                'code' => WorkScheduleSelector::HOLIDAY,
+                'name' => 'Holiday',
+                'description' => 'It represents the day off. No working hours.',
+                'priority' => '1',
+            ], [
+                'code' => WorkScheduleSelector::DATE,
+                'name' => 'Date Based Working Hours',
+                'description' => 'The working hours will be applied to the given dates range',
+                'priority' => '2',
+            ],
+            [
+                'code' => WorkScheduleSelector::DAY,
+                'name' => 'Day Based Working Hours',
+                'description' => 'The working hours will be applied to the selected day of every week.',
+                'priority' => '3',
+            ],
+            [
+                'code' => WorkScheduleSelector::DEFAULT,
+                'name' => 'Standard Work Hours',
+                'description' => 'The default working hours if no criteria matched.',
+                'priority' => '4',
+            ],
+        ];
+    }
+
+    /**
+     * @return array
+     */
+    private function schedules(): array
+    {
+        return [
+            [
+                'title' => 'Special Days',
+                'effective_from' => '2021-01-10',
+                'effective_to' => '2021-01-18',
+                'day_name' => null,
+                'active' => true,
+                'selector' => WorkScheduleSelector::DATE,
+                'client_id' => 1,
+            ],
+            [
+                'title' => 'Tuesday Working Hours',
+                'effective_from' => null,
+                'effective_to' => null,
+                'day_name' => Constant::TUESDAY,
+                'active' => true,
+                'selector' => WorkScheduleSelector::DAY,
+                'client_id' => 1,
+            ],
+            [
+                'title' => 'Standard Working Hours',
+                'effective_from' => null,
+                'effective_to' => null,
+                'day_name' => null,
+                'active' => true,
+                'selector' => 'DEFAULT',
+                'client_id' => 1,
+            ],
+            [
+                'title' => 'National Holidays',
+                'effective_from' => '2021-01-01',
+                'effective_to' => '2021-01-15',
+                'day_name' => null,
+                'active' => true,
+                'selector' => WorkScheduleSelector::HOLIDAY,
+                'client_id' => 1,
+            ],
+            [
+                'title' => 'Thursday Working Hours',
+                'effective_from' => null,
+                'effective_to' => null,
+                'day_name' => Constant::THURSDAY,
+                'active' => true,
+                'selector' => WorkScheduleSelector::DAY,
+                'client_id' => 1,
+            ],
+            [
+                'title' => 'Easter Days',
+                'effective_from' => '2021-01-20',
+                'effective_to' => '2021-01-20',
+                'day_name' => null,
+                'active' => true,
+                'selector' => WorkScheduleSelector::DATE,
+                'client_id' => 1,
+            ],
+        ];
+    }
+
+    /**
+     * @return array
+     */
+    private function workHours(): array
+    {
+        return [
+            ['work_schedule_id' => 1, 'start_time' => '08:00:00', 'end_time' => '13:59:59'],
+            ['work_schedule_id' => 1, 'start_time' => '16:00:00', 'end_time' => '20:00:00'],
+            ['work_schedule_id' => 2, 'start_time' => '08:00:00', 'end_time' => '16:59:59'],
+            ['work_schedule_id' => 3, 'start_time' => '08:00:00', 'end_time' => '17:59:59'],
+            ['work_schedule_id' => 4, 'start_time' => '08:00:00', 'end_time' => '18:59:59'],
+            ['work_schedule_id' => 5, 'start_time' => '08:00:00', 'end_time' => '19:59:59'],
+            ['work_schedule_id' => 6, 'start_time' => '08:00:00', 'end_time' => '20:59:59'],
+        ];
     }
 }

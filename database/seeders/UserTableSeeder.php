@@ -6,7 +6,6 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Models\UserStatus;
 use Carbon\Carbon;
-use Faker\Factory;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -29,11 +28,28 @@ class UserTableSeeder extends Seeder
         UserStatus::truncate();
 
         $this->seedUserStatuses();
-        $this->seedUsers();
+
+        $users = [
+            ['name' => 'Abdul Wadood', 'email' => 'awadoodraj@gmail.com'],
+            ['name' => 'Paulina Godlewska', 'email' => 'paulina.godlewska@gmail.com'],
+        ];
+        $this->seedUsers($users);
+
+        if (env('APP_ENV') !== 'production') {
+            $users = [
+                ['name' => 'Client Dev', 'email' => 'client@gmail.com'],
+                ['name' => 'Employee Dev', 'email' => 'employee@gmail.com'],
+                ['name' => 'Client Dev2', 'email' => 'client2@gmail.com'],
+                ['name' => 'Employee Dev2', 'email' => 'employee2@gmail.com'],
+            ];
+            $this->seedUsers($users);
+
+            User::factory(4)->create();
+        }
     }
 
     /**
-     * seed users
+     * seed user statuses
      */
     private function seedUserStatuses()
     {
@@ -50,18 +66,9 @@ class UserTableSeeder extends Seeder
     /**
      * seed users
      */
-    private function seedUsers()
+    private function seedUsers($users)
     {
-        $faker = Factory::create();
         $password = Hash::make('password');
-        $users = [
-            ['name' => 'Abdul Wadood', 'email' => 'awadoodraj@gmail.com'],
-            ['name' => 'Paulina Godlewska', 'email' => 'paulina.godlewska@gmail.com'],
-            ['name' => 'Client Dev', 'email' => 'client@gmail.com'],
-            ['name' => 'Employee Dev', 'email' => 'employee@gmail.com'],
-            ['name' => 'Client Dev2', 'email' => 'client2@gmail.com'],
-            ['name' => 'Employee Dev2', 'email' => 'employee2@gmail.com'],
-        ];
         foreach ($users as $user) {
             User::create([
                 'name' => $user['name'],
@@ -73,7 +80,5 @@ class UserTableSeeder extends Seeder
                 'user_status_reason' => 'dummy users for development purpose',
             ]);
         }
-
-        User::factory(4)->create();
     }
 }

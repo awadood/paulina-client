@@ -174,9 +174,8 @@ class CreateSasTables extends Migration
             $table->smallInteger('duration');
             $table->decimal('retail_price');
             $table->decimal('cost_price')->nullable();
-            $table->text('cost_notes')->nullable();
             $table->decimal('commission');
-            $table->text('additional_info')->nullable();
+            $table->text('notes')->nullable();
             $table->boolean('active')->default(true);
             $table->string('income_source_code');
             $table->unsignedBigInteger('group_id');

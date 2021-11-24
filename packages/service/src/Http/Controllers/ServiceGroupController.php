@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ServiceGroup;
 use Illuminate\Http\JsonResponse;
 use Paulina\Service\Repository\Contracts\IServiceGroupRepository;
+use Paulina\Service\Transformers\ServiceGroupTransformer;
 
 /**
  * Class ServiceGroupController
@@ -29,7 +30,10 @@ class ServiceGroupController extends Controller
      */
     public function index(): JsonResponse
     {
-        return response()->json($this->repository->list((int) session('client_id')));
+        $serviceGroups = $this->repository->list((int)session('client_id'));
+        return response()->json(
+            fractal()->collection($serviceGroups)->transformWith(new ServiceGroupTransformer())->toArray()
+        );
     }
 
     /**
@@ -44,7 +48,10 @@ class ServiceGroupController extends Controller
 
         $serviceGroup = $this->repository->create($data);
 
-        return response()->json($serviceGroup, 201);
+        return response()->json(
+            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer())->toArray(),
+            201
+        );
     }
 
     /**
@@ -55,18 +62,20 @@ class ServiceGroupController extends Controller
      */
     public function show(ServiceGroup $serviceGroup): JsonResponse
     {
-        return response()->json($serviceGroup);
+        return response()->json(
+            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer())->toArray()
+        );
     }
 
     /**
-     * @param int $id
+     * @param \App\Models\ServiceGroup $serviceGroup
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(int $id): JsonResponse
+    public function update(ServiceGroup $serviceGroup): JsonResponse
     {
         $data = $this->validatedData(true);
 
-        $this->repository->update($id, $data);
+        $this->repository->update($serviceGroup, $data);
 
         return response()->json([], 204);
     }
@@ -74,12 +83,12 @@ class ServiceGroupController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param \App\Models\ServiceGroup $serviceGroup
      * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy(int $id): JsonResponse
+    public function destroy(ServiceGroup $serviceGroup): JsonResponse
     {
-        $this->repository->destroy($id);
+        $this->repository->destroy($serviceGroup->id);
 
         return response()->json([], 204);
     }

@@ -18,7 +18,7 @@ class Constant
     public const FRIDAY = 'Friday';
     public const SATURDAY = 'Saturday';
 
-    public const ROLE_ADMIN = 'admin';
-    public const ROLE_CLIENT = 'client';
-    public const ROLE_EMPLOYEE = 'employee';
+    public const ROLE_ADMIN = 'Admin';
+    public const ROLE_CLIENT = 'Client';
+    public const ROLE_EMPLOYEE = 'Employee';
 }

@@ -39,8 +39,19 @@ class RolesAndPermissionsSeeder extends Seeder
             return ['team_id' => $role['team_id'], 'name' => $role['name'], 'guard_name' => 'web'];
         })->toArray());
 
-        // give permissions to roles and assign roles to users
-        foreach ($this->userWithRolesAndPermissions() as $data) {
+        $this->assignPermissionsToRolesAndUsers($this->superAdminUsers());
+
+        if (env('APP_ENV') !== 'production') {
+            $this->assignPermissionsToRolesAndUsers($this->dummyUsers());
+        }
+    }
+
+    /**
+     * @param $usersData
+     */
+    private function assignPermissionsToRolesAndUsers($usersData)
+    {
+        foreach ($usersData as $data) {
             app(PermissionRegistrar::class)->setPermissionsTeamId($data['team_id']);
             $role = Role::firstWhere('name', $data['role']);
             foreach ($data['permissions'] as $permission) {
@@ -64,11 +75,11 @@ class RolesAndPermissionsSeeder extends Seeder
     }
 
     /**
-     * It must return all the permissions for each role.
+     * It must return all the permissions for super administrators
      *
      * @return array
      */
-    private function userWithRolesAndPermissions(): array
+    private function superAdminUsers(): array
     {
         return [
             [
@@ -93,7 +104,18 @@ class RolesAndPermissionsSeeder extends Seeder
                     config('permission.route.create-client-user'),
                 ],
             ],
-            [
+        ];
+    }
+
+    /**
+     * It must return all the permissions for clients and emails.
+     *
+     * @return array
+     */
+    private function dummyUsers(): array
+    {
+        return [
+            10 => [
                 'email' => 'client@gmail.com',
                 'role' => 'Client',
                 'team_id' => '1',
@@ -298,7 +320,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
                 ],
             ],
-            [
+            11 => [
                 'email' => 'employee@gmail.com',
                 'role' => 'Employee',
                 'team_id' => '1',

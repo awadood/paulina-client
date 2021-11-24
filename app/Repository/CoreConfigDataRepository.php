@@ -25,25 +25,25 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
     /**
      * @inheritDoc
      */
-    public function getFiscalYearMonth(int $clientId): string
+    public function getFiscalYearMonth(int $clientId): int
     {
-        return $this->getConfigValue($clientId, CoreConfig::FY_START_MONTH);
+        return (int) $this->getConfigValue($clientId, CoreConfig::FY_START_MONTH);
     }
 
     /**
      * @inheritDoc
      */
-    public function getMonthClosingDate(int $clientId): string
+    public function getMonthClosingDate(int $clientId): int
     {
-        return $this->getConfigValue($clientId, CoreConfig::MONTH_CLOSING_DATE);
+        return (int) $this->getConfigValue($clientId, CoreConfig::MONTH_CLOSING_DATE);
     }
 
     /**
      * @inheritDoc
      */
-    public function getTimeSlotLength(int $clientId): string
+    public function getTimeSlotLength(int $clientId): int
     {
-        return $this->getConfigValue($clientId, CoreConfig::TIME_SLOT_LENGTH);
+        return (int) $this->getConfigValue($clientId, CoreConfig::TIME_SLOT_LENGTH);
     }
 
     /**
@@ -65,33 +65,33 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
     /**
      * @inheritDoc
      */
-    public function getCreditCardRate(int $clientId): string
+    public function getCreditCardRate(int $clientId): float
     {
-        return $this->getConfigValue($clientId, CoreConfig::SPAN_RATE_CC);
+        return (float) $this->getConfigValue($clientId, CoreConfig::SPAN_RATE_CC);
     }
 
     /**
      * @inheritDoc
      */
-    public function getDebitCardRate(int $clientId): string
+    public function getDebitCardRate(int $clientId): float
     {
-        return $this->getConfigValue($clientId, CoreConfig::SPAN_RATE_DC);
+        return (float) $this->getConfigValue($clientId, CoreConfig::SPAN_RATE_DC);
     }
 
     /**
      * @inheritDoc
      */
-    public function getGstRate(int $clientId): string
+    public function getGstRate(int $clientId): float
     {
-        return $this->getConfigValue($clientId, CoreConfig::GST_RATE);
+        return (float) $this->getConfigValue($clientId, CoreConfig::GST_RATE);
     }
 
     /**
      * @inheritDoc
      */
-    public function getVatRate(int $clientId): string
+    public function getVatRate(int $clientId): float
     {
-        return $this->getConfigValue($clientId, CoreConfig::VAT_RATE);
+        return (float) $this->getConfigValue($clientId, CoreConfig::VAT_RATE);
     }
 
     /**
@@ -186,7 +186,7 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
     {
         $configValue = CoreConfigData::where('core_config_code', $configCode)->where('client_id', $clientId)->first();
         if (!$configValue) {
-            return CoreConfig::where('code', CoreConfig::COLOR_CODE)->first()->default_value;
+            return CoreConfig::where('code', $configCode)->first()->default_value;
         }
         return $configValue->config_value;
     }

@@ -39,6 +39,10 @@ abstract class BaseRepository
      */
     public function create(array $attributes): Model
     {
+        if (!array_key_exists('active', $attributes)) {
+            $attributes['active'] = true;
+        }
+
         return call_user_func($this->model . '::create', $attributes);
     }
 

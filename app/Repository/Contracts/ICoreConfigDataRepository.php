@@ -21,19 +21,19 @@ interface ICoreConfigDataRepository
      * if set by the client otherwise returns the default value.
      * @param int $clientId
      */
-    public function getFiscalYearMonth(int $clientId): string;
+    public function getFiscalYearMonth(int $clientId): int;
     /**
      * It fetches the config value of the configuration CONFIG_MONTH_CLOSING_DATE
      * if set by the client otherwise returns the default value.
      * @param int $clientId
      */
-    public function getMonthClosingDate(int $clientId): string;
+    public function getMonthClosingDate(int $clientId): int;
     /**
      * It fetches the config value of the configuration CONFIG_TIME_SLOT_LENGTH
      * if set by the client otherwise returns the default value.
      * @param int $clientId
      */
-    public function getTimeSlotLength(int $clientId): string;
+    public function getTimeSlotLength(int $clientId): int;
     /**
      * It fetches the config value of the configuration CONFIG_TIME_ZONE
      * if set by the client otherwise returns the default value.
@@ -52,26 +52,26 @@ interface ICoreConfigDataRepository
      * is a deduction rate defined by the bank.
      * @param int $clientId
      */
-    public function getCreditCardRate(int $clientId): string;
+    public function getCreditCardRate(int $clientId): float;
     /**
      * It fetches the config value of the configuration CONFIG_SPAN_RATE_DC
      * if set by the client otherwise returns the default value. A span rate
      * is a deduction rate defined by the bank.
      * @param int $clientId
      */
-    public function getDebitCardRate(int $clientId): string;
+    public function getDebitCardRate(int $clientId): float;
     /**
      * It fetches the config value of the configuration CONFIG_GST_RATE
      * if set by the client otherwise returns the default value.
      * @param int $clientId
      */
-    public function getGstRate(int $clientId): string;
+    public function getGstRate(int $clientId): float;
     /**
      * It fetches the config value of the configuration CONFIG_VAT_RATE
      * if set by the client otherwise returns the default value.
      * @param int $clientId
      */
-    public function getVatRate(int $clientId): string;
+    public function getVatRate(int $clientId): float;
     /**
      * It updates or creates the value for the configuration CURRENCY
      * @param string $configValue

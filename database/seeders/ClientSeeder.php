@@ -23,41 +23,43 @@ class ClientSeeder extends Seeder
      */
     public function run()
     {
-        ClientBranch::truncate();
-        Client::truncate();
-        ProductStock::truncate();
+        if (env('APP_ENV') !== 'production') {
+            ClientBranch::truncate();
+            Client::truncate();
+            ProductStock::truncate();
 
-        Client::create([
-            'name' => 'Client Dev',
-            'contact_person' => 'Client',
-            'contact_number' => '923001234567',
-            'package_expiry' => Carbon::now(),
-            'package_id' => 1,
-            'user_id' => 3,
-        ]);
+            Client::create([
+                'name' => 'Client Dev',
+                'contact_person' => 'Client',
+                'contact_number' => '923001234567',
+                'package_expiry' => Carbon::now(),
+                'package_id' => 1,
+                'user_id' => 3,
+            ]);
 
-        ClientBranch::create([
-            'name' => 'Client Breanch Dev',
-            'office' => 'Client',
-            'street' => 'street',
-            'postcode' => '10016',
-            'city' => 'New York',
-            'country_code' => 'US',
-            'phone_number' => '923001234567',
-            'active' => 1,
-            'client_id' => 1,
-        ]);
+            ClientBranch::create([
+                'name' => 'Client Breanch Dev',
+                'office' => 'Client',
+                'street' => 'street',
+                'postcode' => '10016',
+                'city' => 'New York',
+                'country_code' => 'US',
+                'phone_number' => '923001234567',
+                'active' => 1,
+                'client_id' => 1,
+            ]);
 
-        Client::create([
-            'name' => 'Client Dev2',
-            'contact_person' => 'Client',
-            'contact_number' => '923001234567',
-            'package_expiry' => Carbon::now(),
-            'package_id' => 1,
-            'user_id' => 5,
-        ]);
+            Client::create([
+                'name' => 'Client Dev2',
+                'contact_person' => 'Client',
+                'contact_number' => '923001234567',
+                'package_expiry' => Carbon::now(),
+                'package_id' => 1,
+                'user_id' => 5,
+            ]);
 
-        ProductStock::create(['title' => 'Default', 'client_id' => 1]);
-        ProductStock::create(['title' => 'Default', 'client_id' => 2]);
+            ProductStock::create(['title' => 'Default', 'client_id' => 1]);
+            ProductStock::create(['title' => 'Default', 'client_id' => 2]);
+        }
     }
 }

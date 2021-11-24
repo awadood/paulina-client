@@ -28,9 +28,8 @@ class ServiceGroupRepository extends BaseRepository implements IServiceGroupRepo
     /**
      * @inheritDoc
      */
-    public function update(int $serviceGroupId, array $data): void
+    public function update(ServiceGroup $serviceGroup, array $data): void
     {
-        $serviceGroup = ServiceGroup::findOrFail($serviceGroupId);
         $serviceGroup->update($data);
     }
 }

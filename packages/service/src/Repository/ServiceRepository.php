@@ -28,9 +28,8 @@ class ServiceRepository extends BaseRepository implements IServiceRepository
     /**
      * @inheritDoc
      */
-    public function update(int $serviceId, array $data): void
+    public function update(Service $service, array $data): void
     {
-        $service = Service::findOrFail($serviceId);
         $service->update($data);
     }
 }
