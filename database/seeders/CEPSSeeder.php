@@ -30,8 +30,8 @@ class CEPSSeeder extends Seeder
         CustomerGroup::truncate();
         Employee::truncate();
 
-        ServiceGroup::create(['name' => 'No Group', 'client_id' => 1]);
         if (env('APP_ENV') !== 'production') {
+            ServiceGroup::create(['name' => 'No Group', 'client_id' => 1]);
             ServiceGroup::factory(5)->create();
             Service::factory(100)->create();
             CustomerGroup::create(['name' => 'General', 'client_id' => 1]);
