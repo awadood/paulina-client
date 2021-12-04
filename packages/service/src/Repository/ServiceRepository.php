@@ -22,7 +22,7 @@ class ServiceRepository extends BaseRepository implements IServiceRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Service::where('client_id', $clientId)->get();
+        return Service::where('client_id', $clientId)->orderBy('name')->get();
     }
 
     /**

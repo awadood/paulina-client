@@ -45,7 +45,6 @@ class ServiceController extends Controller
     {
         $data = $this->validatedData();
         $data['client_id'] = session('client_id');
-        //$data['active'] = true;
 
         $service = $this->repository->create($data);
 
@@ -73,7 +72,7 @@ class ServiceController extends Controller
 
         $this->repository->update($service, $data);
 
-        return response()->json([], 204);
+        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer())->toArray());
     }
 
     /**
@@ -84,7 +83,7 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service): JsonResponse
     {
-        $this->repository->destroy($service->id);
+        $this->repository->disableIfNotDestroy($service);
 
         return response()->json([], 204);
     }

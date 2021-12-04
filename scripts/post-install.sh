@@ -20,8 +20,7 @@ composer install --optimize-autoloader --no-dev
 php artisan config:cache
 php artisan route:cache
 rm phpunit.xml
-rm appspec.yml
-rm readme.md
+rm README.md
 
 # This variable is inserted by AWS code deploy
 #if [ "$DEPLOYMENT_GROUP_NAME" == "staging" ]

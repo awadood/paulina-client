@@ -27,7 +27,10 @@ class LogSuccessfulLogout
         $tz = CoreConfigData::where('core_config_code', CoreConfig::TIME_ZONE)
             ->where('client_id', session('client_id'))->pluck('config_value')->first();
 
-        $lastLogin = Login::where('user_id', $event->user->id)->latest('login_at')->first();
-        $lastLogin->update(['logout_at' => Carbon::now($tz)]);
+        //when session is expired and user wants to logout, so event must have user.
+        if ($event->user) {
+            $lastLogin = Login::where('user_id', $event->user->id)->latest('login_at')->first();
+            $lastLogin->update(['logout_at' => Carbon::now($tz)]);
+        }
     }
 }

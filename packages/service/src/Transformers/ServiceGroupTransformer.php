@@ -13,8 +13,6 @@ use League\Fractal\TransformerAbstract;
  */
 class ServiceGroupTransformer extends TransformerAbstract
 {
-    private int $sequence = 0;
-
     /**
      * @param \App\Models\ServiceGroup $service
      * @return array
@@ -22,7 +20,6 @@ class ServiceGroupTransformer extends TransformerAbstract
     public function transform(ServiceGroup $service): array
     {
         return [
-            'serial' => ++$this->sequence,
             'id' => $service->id,
             'name' => $service->name,
             'active' => $service->active,

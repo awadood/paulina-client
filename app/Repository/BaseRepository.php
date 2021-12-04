@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Repository;
 
+use App\Repository\Contracts\IBaseRepository;
+use Exception;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,13 +13,14 @@ use Illuminate\Database\Eloquent\Model;
  * @package App\Repository
  * @author Abdul Wadood
  */
-abstract class BaseRepository
+abstract class BaseRepository implements IBaseRepository
 {
+    private const FOREIGN_KEY_VIOLATION = 23503;
+
     protected string $model;
 
     /**
-     * @param string[] $columns
-     * @return \Illuminate\Database\Eloquent\Collection|static[]
+     * @inheritDoc
      */
     public function all(array $columns = ['*']): Collection|static
     {
@@ -25,8 +28,7 @@ abstract class BaseRepository
     }
 
     /**
-     * @param $id
-     * @return \Illuminate\Database\Eloquent\Model|null
+     * @inheritDoc
      */
     public function find($id): ?Model
     {
@@ -34,8 +36,7 @@ abstract class BaseRepository
     }
 
     /**
-     * @param array $attributes
-     * @return \Illuminate\Database\Eloquent\Model
+     * @inheritDoc
      */
     public function create(array $attributes): Model
     {
@@ -47,11 +48,29 @@ abstract class BaseRepository
     }
 
     /**
-     * @param $ids
-     * @return int
+     * @inheritDoc
      */
     public function destroy($ids): int
     {
         return call_user_func($this->model . '::destroy', $ids);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function disableIfNotDestroy($entity): int
+    {
+        try {
+            return call_user_func($this->model . '::destroy', $entity->id);
+        } catch (Exception $exception) {
+            if ($exception->getCode() == self::FOREIGN_KEY_VIOLATION) {
+                $entity->update(['active' => false]);
+                return 1;
+            }
+
+            throw $exception;
+        }
+
+        return 0;
     }
 }
