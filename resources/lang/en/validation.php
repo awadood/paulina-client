@@ -175,6 +175,8 @@ return [
 
     'attributes' => [
         'config_value' => 'configuration value',
+        'income_source_code' => 'department',
+        'group_id' => 'group',
     ],
 
 ];

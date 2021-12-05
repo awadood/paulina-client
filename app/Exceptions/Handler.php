@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Exceptions;
 
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
@@ -48,12 +51,23 @@ class Handler extends ExceptionHandler
         $this->renderable(function (Throwable $e, $request) {
             if ($request->wantsJson()) {
                 //ModelNotFoundException is never rendered because it is already mapped.
-                if ($e instanceof NotFoundHttpException) {
-                    return response()->json(['error' => 'Message from lang'], 404);
+                switch ($e) {
+                    case $e instanceof NotFoundHttpException:
+                        return response()->json(['error' => 'Message from lang'], 404);
+                    case $e instanceof AuthenticationException:
+                        return response()->json(['error' => 'aaaaaaaaaaaaa'], $e->getCode());
+                    case $e instanceof AuthorizationException:
+                        return response()->json(['error' => 'bbbbbbbbb'], $e->getCode());
+                    case $e instanceof ValidationException:
+                        $validationMessages['message'] = $e->getMessage();
+                        foreach ($e->errors() as $field => $messages) {
+                            $validationMessages['errors'][$field] = $messages[0];
+                        }
+                        return response()->json($validationMessages, $e->status);
+                    default:
+                        //return response()->json(['error' => $e->getMessage()], 500);
+                        return null;
                 }
-
-                //in case of product, avoid the full stack trace
-                //return response()->json(['error' => $e->getMessage()], 500);
             }
         });
     }
