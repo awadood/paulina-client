@@ -5,6 +5,7 @@ namespace App\Exceptions;
 
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -17,6 +18,7 @@ use Throwable;
  */
 class Handler extends ExceptionHandler
 {
+    private const UNIQUE_VIOLATION = 23505;
     /**
      * A list of the exception types that are not reported.
      *
@@ -55,9 +57,15 @@ class Handler extends ExceptionHandler
                     case $e instanceof NotFoundHttpException:
                         return response()->json(['error' => 'Message from lang'], 404);
                     case $e instanceof AuthenticationException:
-                        return response()->json(['error' => 'aaaaaaaaaaaaa'], $e->getCode());
+                        return response()->json(['error' => 'aaaaaaaaaaaaa'], 401);
                     case $e instanceof AuthorizationException:
-                        return response()->json(['error' => 'bbbbbbbbb'], $e->getCode());
+                        return response()->json(['error' => 'bbbbbbbbb'], 401);
+                    case $e instanceof QueryException:
+                        $messages['message'] = $e->getMessage();
+                        if ($e->getCode() === self::UNIQUE_VIOLATION) {
+                            //$messages
+                        }
+                        return response()->json($messages, 422);
                     case $e instanceof ValidationException:
                         $validationMessages['message'] = $e->getMessage();
                         foreach ($e->errors() as $field => $messages) {

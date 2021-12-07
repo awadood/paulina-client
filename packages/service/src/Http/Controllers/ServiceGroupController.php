@@ -6,6 +6,7 @@ namespace Paulina\Service\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\ServiceGroup;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Validation\Rule;
 use Paulina\Service\Repository\Contracts\IServiceGroupRepository;
 use Paulina\Service\Transformers\ServiceGroupTransformer;
 
@@ -77,7 +78,9 @@ class ServiceGroupController extends Controller
 
         $this->repository->update($serviceGroup, $data);
 
-        return response()->json([], 204);
+        return response()->json(
+            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer())->toArray()
+        );
     }
 
     /**
@@ -88,7 +91,7 @@ class ServiceGroupController extends Controller
      */
     public function destroy(ServiceGroup $serviceGroup): JsonResponse
     {
-        $this->repository->destroy($serviceGroup->id);
+        $this->repository->disableIfNotDestroy($serviceGroup);
 
         return response()->json([], 204);
     }
@@ -101,10 +104,15 @@ class ServiceGroupController extends Controller
     private function validatedData(bool $update = false): array
     {
         $rules = ['name' => ['required', 'string', 'max:255']];
+        $uniqueRule = Rule::unique(ServiceGroup::class)->where(function ($query) {
+            return $query->where('client_id', session('client_id'));
+        });
         if ($update) {
-            $rules['id'] = ['required', 'integer'];
+            $rules['id'] = ['required'];
             $rules['active'] = ['required'];
+            $uniqueRule = $uniqueRule->ignore(request('id'));
         }
+        $rules['name'][] = $uniqueRule;
         return request()->validate($rules);
     }
 }

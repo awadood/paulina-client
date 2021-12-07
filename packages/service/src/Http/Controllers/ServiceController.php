@@ -106,7 +106,6 @@ class ServiceController extends Controller
             'group_id' => ['required', 'integer'],
         ];
         if ($update) {
-            $rules['id'] = ['required', 'integer'];
             $rules['active'] = ['required'];
         }
         return request()->validate($rules);

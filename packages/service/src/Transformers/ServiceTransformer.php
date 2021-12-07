@@ -31,6 +31,7 @@ class ServiceTransformer extends TransformerAbstract
             'income_source_code' => $service->income_source_code,
             'group_id' => $service->group->id,
             'group_name' => $service->group->name,
+            'group_active' => $service->group->active,
         ];
     }
 }
