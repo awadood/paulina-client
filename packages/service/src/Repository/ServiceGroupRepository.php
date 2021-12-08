@@ -22,8 +22,7 @@ class ServiceGroupRepository extends BaseRepository implements IServiceGroupRepo
      */
     public function list(int $clientId): Collection|static
     {
-        return ServiceGroup::with('services')
-            ->where('client_id', $clientId)
+        return ServiceGroup::where('client_id', $clientId)
             ->where('active', true)
             ->orderBy('name')
             ->get();

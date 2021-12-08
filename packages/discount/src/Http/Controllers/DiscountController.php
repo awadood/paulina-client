@@ -9,6 +9,7 @@ use App\Models\Discount;
 use App\Models\DiscountType;
 use Illuminate\Http\JsonResponse;
 use Paulina\Discount\Repository\Contracts\IDiscountRepository;
+use Paulina\Discount\Transformers\DiscountTransformer;
 
 /**
  * Class DiscountController
@@ -31,7 +32,8 @@ class DiscountController extends Controller
      */
     public function index(): JsonResponse
     {
-        return response()->json($this->repository->list((int) session('client_id')));
+        $discounts = $this->repository->list((int) session('client_id'));
+        return response()->json(fractal()->collection($discounts)->transformWith(new DiscountTransformer())->toArray());
     }
 
     /**
@@ -46,7 +48,7 @@ class DiscountController extends Controller
 
         $discount = $this->repository->create($data);
 
-        return response()->json($discount, 201);
+        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer())->toArray(), 201);
     }
 
     /**
@@ -57,31 +59,32 @@ class DiscountController extends Controller
      */
     public function show(Discount $discount): JsonResponse
     {
-        return response()->json($discount);
+        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer())->toArray());
     }
 
     /**
-     * @param int $id
+     * @param \App\Models\Discount $discount
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(int $id): JsonResponse
+    public function update(Discount $discount): JsonResponse
     {
         $data = $this->validatedData(true);
 
-        $this->repository->update($id, $data);
+        $this->repository->update($discount, $data);
 
-        return response()->json([], 204);
+        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer())->toArray());
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param int $id
+     * @param \App\Models\Discount $discount
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
      */
-    public function destroy(int $id): JsonResponse
+    public function destroy(Discount $discount): JsonResponse
     {
-        $this->repository->destroy($id);
+        $this->repository->disableIfNotDestroy($discount);
 
         return response()->json([], 204);
     }
@@ -98,7 +101,7 @@ class DiscountController extends Controller
             'name' => ['required', new LetterSpaceNumRule()],
             'amount' => ['required', 'numeric'],
             'discount_type_code' => ['required', 'in:' . $discountTypes],
-            'customer_group_id' => ['integer', 'exists:App\Models\CustomerGroup,id'],
+            'customer_group_id' => ['nullable', 'integer', 'exists:App\Models\CustomerGroup,id'],
         ];
         if ($update) {
             $rules['id'] = ['required', 'integer'];

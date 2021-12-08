@@ -28,9 +28,8 @@ class DiscountRepository extends BaseRepository implements IDiscountRepository
     /**
      * @inheritDoc
      */
-    public function update(int $discountId, array $data): void
+    public function update(Discount $discount, array $data): void
     {
-        $discount = Discount::findOrFail($discountId);
         $discount->update($data);
     }
 }

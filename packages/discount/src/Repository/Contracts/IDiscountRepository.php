@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Paulina\Discount\Repository\Contracts;
 
+use App\Models\Discount;
 use App\Repository\Contracts\IBaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -17,9 +18,10 @@ interface IDiscountRepository extends IBaseRepository
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
     public function list(int $clientId): Collection|static;
+
     /**
-     * @param int $discountId
+     * @param \App\Models\Discount $discount
      * @param array $data
      */
-    public function update(int $discountId, array $data): void;
+    public function update(Discount $discount, array $data): void;
 }
