@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Expense extends AbstractLogModel
 {
 
-    protected $fillable = ['name', 'description', 'client_id'];
+    protected $fillable = ['name', 'description', 'active', 'client_id'];
 
     // Relationships
 

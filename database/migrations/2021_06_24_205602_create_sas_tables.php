@@ -998,6 +998,7 @@ class CreateSasTables extends Migration
             $table->bigIncrements('id');
             $table->string('name');
             $table->string('description');
+            $table->boolean('active')->default(true);
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 

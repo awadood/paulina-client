@@ -8,7 +8,7 @@ use League\Fractal\TransformerAbstract;
 
 /**
  * Class ServiceGroupTransformer
- * @package Paulina\Schedule\Transformers
+ * @package Paulina\Service\Transformers
  * @author Abdul Wadood
  */
 class ServiceGroupTransformer extends TransformerAbstract

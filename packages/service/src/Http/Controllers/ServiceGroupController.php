@@ -88,6 +88,7 @@ class ServiceGroupController extends Controller
      *
      * @param \App\Models\ServiceGroup $serviceGroup
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
      */
     public function destroy(ServiceGroup $serviceGroup): JsonResponse
     {
@@ -108,7 +109,7 @@ class ServiceGroupController extends Controller
             return $query->where('client_id', session('client_id'));
         });
         if ($update) {
-            $rules['id'] = ['required'];
+            $rules['id'] = ['required', 'integer'];
             $rules['active'] = ['required'];
             $uniqueRule = $uniqueRule->ignore(request('id'));
         }
