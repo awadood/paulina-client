@@ -136,7 +136,7 @@ class CreateSasTables extends Migration
 
             $table->foreign('client_id')->references('id')->on('clients');
         });
-        Schema::create('important_dates', function (Blueprint $table) {
+        Schema::create('date_types', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('title');
             $table->boolean('active')->default(true);
@@ -573,14 +573,14 @@ class CreateSasTables extends Migration
             $table->bigIncrements('id');
             $table->date('date');
             $table->smallInteger('notify_before_days')->default(0);
-            $table->unsignedBigInteger('date_id');
+            $table->unsignedBigInteger('date_type_id');
             $table->unsignedBigInteger('employee_id');
             $table->timestamps();
 
-            $table->unique(['employee_id', 'date_id']);
+            $table->unique(['employee_id', 'date_type_id']);
 
             $table->foreign('employee_id')->references('id')->on('employees');
-            $table->foreign('date_id')->references('id')->on('important_dates');
+            $table->foreign('date_type_id')->references('id')->on('date_types');
         });
         Schema::create('employee_documents', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -1034,11 +1034,11 @@ class CreateSasTables extends Migration
             $table->date('date');
             $table->string('description');
             $table->smallInteger('notify_before_days')->default(0);
-            $table->unsignedBigInteger('date_id');
+            $table->unsignedBigInteger('date_type_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
-            $table->foreign('date_id')->references('id')->on('important_dates');
+            $table->foreign('date_type_id')->references('id')->on('date_types');
             $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('marketing_projects', function (Blueprint $table) {
@@ -1059,11 +1059,11 @@ class CreateSasTables extends Migration
             $table->date('date');
             $table->string('description');
             $table->smallInteger('notify_before_days')->default(0);
-            $table->unsignedBigInteger('date_id');
+            $table->unsignedBigInteger('date_type_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
-            $table->foreign('date_id')->references('id')->on('important_dates');
+            $table->foreign('date_type_id')->references('id')->on('date_types');
             $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('work_schedule_selectors', function (Blueprint $table) {
@@ -1194,7 +1194,7 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('salary_allowances');
         Schema::dropIfExists('departments');
         Schema::dropIfExists('leaves');
-        Schema::dropIfExists('important_dates');
+        Schema::dropIfExists('date_types');
         Schema::dropIfExists('document_types');
         Schema::dropIfExists('client_branches');
         Schema::dropIfExists('services');

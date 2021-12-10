@@ -4,12 +4,12 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\CustomerGroup;
+use App\Models\DateType;
 use App\Models\Department;
 use App\Models\Discount;
 use App\Models\EmployeeDesignation;
 use App\Models\EmployeeEducationLevel;
 use App\Models\Expense;
-use App\Models\ImportantDate;
 use App\Models\Leave;
 use App\Models\LegalDate;
 use App\Models\MarketingDate;
@@ -37,7 +37,7 @@ class DatesTitlesAndNamesSeeder extends Seeder
         if (env('APP_ENV') !== 'production') {
             LegalDate::truncate();
             MarketingDate::truncate();
-            ImportantDate::truncate();
+            DateType::truncate();
 
             Department::truncate();
             EmployeeDesignation::truncate();
@@ -51,23 +51,23 @@ class DatesTitlesAndNamesSeeder extends Seeder
             Discount::truncate();
             Expense::truncate();
 
-            ImportantDate::create(['title' => 'ABC Hearing Date', 'client_id' => 1]);
-            ImportantDate::create(['title' => 'Rent Date', 'client_id' => 1]);
-            ImportantDate::create(['title' => 'Vacation Start Date', 'client_id' => 1]);
-            ImportantDate::create(['title' => 'Vacation End Date', 'client_id' => 1]);
+            DateType::create(['title' => 'ABC Hearing Date', 'client_id' => 1]);
+            DateType::create(['title' => 'Rent Date', 'client_id' => 1]);
+            DateType::create(['title' => 'Vacation Start Date', 'client_id' => 1]);
+            DateType::create(['title' => 'Vacation End Date', 'client_id' => 1]);
 
             LegalDate::create([
                 'date' => Carbon::now()->addDays(15),
                 'description' => 'description is here',
                 'notify_before_days' => 5,
-                'date_id' => 1,
+                'date_type_id' => 1,
                 'client_id' => 1,
             ]);
             MarketingDate::create([
                 'date' => Carbon::now()->addDays(15),
                 'description' => 'description is here',
                 'notify_before_days' => 5,
-                'date_id' => 1,
+                'date_type_id' => 1,
                 'client_id' => 1,
             ]);
 

@@ -181,6 +181,7 @@ return [
         Paulina\Appointment\Providers\AppointmentServiceProvider::class,
         Paulina\Coa\Providers\CoaServiceProvider::class,
         Paulina\Customer\Providers\CustomerServiceProvider::class,
+        Paulina\Dates\Providers\DatesServiceProvider::class,
         Paulina\Discount\Providers\DiscountServiceProvider::class,
         Paulina\Ems\Providers\EmsServiceProvider::class,
         Paulina\Expense\Providers\ExpenseServiceProvider::class,

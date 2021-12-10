@@ -19,9 +19,9 @@ class EmployeeDate extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function importantDate(): BelongsTo
+    public function dateType(): BelongsTo
     {
-        return $this->belongsTo(ImportantDate::class, 'date_id');
+        return $this->belongsTo(DateType::class, 'date_id');
     }
 
     /**

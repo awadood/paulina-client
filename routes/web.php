@@ -4,7 +4,6 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CoreConfigDataController;
 use App\Http\Controllers\ClientController;
-use App\Http\Controllers\ImportantDateController;
 use App\Http\Controllers\LegalDateController;
 
 /*
@@ -56,17 +55,6 @@ Route::middleware(['web', 'auth', 'role:super-admin|client'])->group(function ()
         ->name(config('permission.route.client-branch-update'));
     Route::delete('/client/branches/{clientBranch}', [ClientController::class, 'destroy'])
         ->name(config('permission.route.client-branch-destroy'));
-
-    Route::get('/important/dates', [ImportantDateController::class, 'index'])
-        ->name(config('permission.route.important-date-index'));
-    Route::post('/important/dates', [ImportantDateController::class, 'store'])
-        ->name(config('permission.route.important-date-store'));
-    Route::get('/important/dates/{importantDate}', [ImportantDateController::class, 'show'])
-        ->name(config('permission.route.important-date-show'));
-    Route::put('/important/dates/{importantDate}', [ImportantDateController::class, 'update'])
-        ->name(config('permission.route.important-date-update'));
-    Route::delete('/important/dates/{importantDate}', [ImportantDateController::class, 'destroy'])
-        ->name(config('permission.route.important-date-destroy'));
 
     Route::get('/legal/dates', [LegalDateController::class, 'index'])
         ->name(config('permission.route.legal-date-index'));

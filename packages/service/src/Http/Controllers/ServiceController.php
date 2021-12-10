@@ -80,6 +80,7 @@ class ServiceController extends Controller
      *
      * @param \App\Models\Service $service
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
      */
     public function destroy(Service $service): JsonResponse
     {

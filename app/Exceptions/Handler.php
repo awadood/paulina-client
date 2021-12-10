@@ -8,6 +8,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Exceptions\UnauthorizedException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
 
@@ -60,6 +61,8 @@ class Handler extends ExceptionHandler
                         return response()->json(['error' => 'aaaaaaaaaaaaa'], 401);
                     case $e instanceof AuthorizationException:
                         return response()->json(['error' => 'bbbbbbbbb'], 401);
+                    case $e instanceof UnauthorizedException:
+                        return response()->json(['error' => 'ccccccccc'], 401);
                     case $e instanceof QueryException:
                         $messages['message'] = $e->getMessage();
                         if ($e->getCode() === self::UNIQUE_VIOLATION) {

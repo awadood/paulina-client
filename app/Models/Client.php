@@ -83,9 +83,9 @@ class Client extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function importantDates(): HasMany
+    public function dateTypes(): HasMany
     {
-        return $this->hasMany(ImportantDate::class);
+        return $this->hasMany(DateType::class);
     }
 
     /**

@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class ImportantDate
+ * Class DateType
  * @package App\Models
  * @author Abdul Wadood
  */
-class ImportantDate extends AbstractLogModel
+class DateType extends AbstractLogModel
 {
     protected $fillable = ['title', 'active', 'client_id'];
 
