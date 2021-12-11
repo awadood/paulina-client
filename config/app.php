@@ -183,6 +183,7 @@ return [
         Paulina\Customer\Providers\CustomerServiceProvider::class,
         Paulina\Dates\Providers\DatesServiceProvider::class,
         Paulina\Discount\Providers\DiscountServiceProvider::class,
+        Paulina\Dcs\Providers\DcsServiceProvider::class,
         Paulina\Ems\Providers\EmsServiceProvider::class,
         Paulina\Expense\Providers\ExpenseServiceProvider::class,
         Paulina\Marketing\Providers\MarketingServiceProvider::class,

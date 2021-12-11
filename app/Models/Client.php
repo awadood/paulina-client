@@ -91,6 +91,14 @@ class Client extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
+    public function documentTypes(): HasMany
+    {
+        return $this->hasMany(DocumentType::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
     public function legalDates(): HasMany
     {
         return $this->hasMany(LegalDate::class);

@@ -132,6 +132,7 @@ class CreateSasTables extends Migration
         Schema::create('document_types', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('title')->comment('possible types are Agreements, Contracts, Goals, Policies, Violations');
+            $table->boolean('active')->default(true);
             $table->unsignedBigInteger('client_id');
 
             $table->foreign('client_id')->references('id')->on('clients');
