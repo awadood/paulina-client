@@ -22,7 +22,7 @@ class ProductRepository extends BaseRepository implements IProductRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Product::where('client_id', $clientId)->orderBy('name')->get();
+        return Product::where('client_id', $clientId)->orderBy('active', 'desc')->orderBy('name')->get();
     }
 
     /**

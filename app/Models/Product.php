@@ -13,7 +13,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Product extends AbstractLogModel
 {
-    protected $fillable = ['name', 'barcode', 'size', 'color', 'usage', 'company', 'company_contact', 'client_id'];
+    protected $fillable = [
+        'name',
+        'barcode',
+        'size',
+        'color',
+        'usage',
+        'company',
+        'company_contact',
+        'group_id',
+        'client_id',
+    ];
 
     // Relationships
 

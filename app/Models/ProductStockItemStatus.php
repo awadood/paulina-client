@@ -12,6 +12,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class ProductStockItemStatus extends AbstractLogModel
 {
+
+    public const IN_STOCK = 'IN_STOCK';
+    public const LOW_STOCK = 'LOW_STOCK';
+    public const OUT_OF_STOCK = 'OUT_OF_STOCK';
+
     protected $fillable = [
         'in_stock',
         'low_stock',

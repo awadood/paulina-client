@@ -342,6 +342,11 @@ return [
         'leave-update' => 'Update Leave',
         'leave-destroy' => 'Delete Leave',
 
+        'product-group-index' => 'List Product Groups',
+        'product-group-store' => 'Create Product Group',
+        'product-group-show' => 'View Product Group',
+        'product-group-update' => 'Update Product Group',
+        'product-group-destroy' => 'Delete Product Group',
         'product-index' => 'List Products',
         'product-store' => 'Create Product',
         'product-show' => 'View Product',

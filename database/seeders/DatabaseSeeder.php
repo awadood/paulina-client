@@ -28,6 +28,7 @@ class DatabaseSeeder extends Seeder
         $this->call(ClientSeeder::class);
         $this->call(DatesTitlesAndNamesSeeder::class);
         $this->call(WorkScheduleSeeder::class);
+        $this->call(ProductSeeder::class);
         $this->call(CEPSSeeder::class); //it does not work if it is not invoked in the last.
     }
 }

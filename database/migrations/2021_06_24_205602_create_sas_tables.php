@@ -809,12 +809,13 @@ class CreateSasTables extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            $table->string('barcode');
+            $table->string('barcode')->nullable();
             $table->string('size')->nullable();
             $table->string('color')->nullable();
             $table->string('usage')->nullable();
             $table->string('company')->nullable();
             $table->string('company_contact')->nullable();
+            $table->boolean('active')->default(true);
             $table->unsignedBigInteger('group_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();

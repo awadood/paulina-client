@@ -8,6 +8,7 @@ use App\Http\Rules\PhoneNumberRule;
 use App\Models\Product;
 use Illuminate\Http\JsonResponse;
 use Paulina\Product\Repository\Contracts\IProductRepository;
+use Paulina\Product\Transformers\ProductTransformer;
 
 /**
  * Class ProductController
@@ -30,7 +31,8 @@ class ProductController extends Controller
      */
     public function index(): JsonResponse
     {
-        return response()->json($this->repository->list((int) session('client_id')));
+        $products = $this->repository->list((int)session('client_id'));
+        return response()->json(fractal()->collection($products)->transformWith(new ProductTransformer())->toArray());
     }
 
     /**
@@ -45,7 +47,7 @@ class ProductController extends Controller
 
         $product = $this->repository->create($data);
 
-        return response()->json($product, 201);
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray(), 201);
     }
 
     /**
@@ -56,7 +58,7 @@ class ProductController extends Controller
      */
     public function show(Product $product): JsonResponse
     {
-        return response()->json($product);
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray());
     }
 
     /**
@@ -65,11 +67,11 @@ class ProductController extends Controller
      */
     public function update(Product $product): JsonResponse
     {
-        $data = $this->validatedData();
+        $data = $this->validatedData(true);
 
         $this->repository->update($product, $data);
 
-        return response()->json([], 204);
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray());
     }
 
     /**
@@ -77,10 +79,11 @@ class ProductController extends Controller
      *
      * @param \App\Models\Product $product
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
      */
     public function destroy(Product $product): JsonResponse
     {
-        $this->repository->destroy($product->id);
+        $this->repository->disableIfNotDestroy($product);
 
         return response()->json([], 204);
     }
@@ -93,12 +96,13 @@ class ProductController extends Controller
     {
         $rules = [
             'name' => ['required', 'string', 'max:255'],
-            'barcode' => ['required', 'string', 'max:255'],
-            'size' => ['string', 'max:255'],
-            'color' => ['string', 'max:255'],
-            'usage' => ['string', 'max:255'],
-            'company' => ['string', 'max:255'],
-            'company_contact' => [new PhoneNumberRule()],
+            'barcode' => ['nullable', 'string', 'max:255'],
+            'size' => ['nullable', 'string', 'max:255'],
+            'color' => ['nullable', 'string', 'max:255'],
+            'usage' => ['nullable', 'string', 'max:255'],
+            'company' => ['nullable', 'string', 'max:255'],
+            'company_contact' => ['nullable', new PhoneNumberRule()],
+            'group_id' => ['required', 'integer']
         ];
         return request()->validate($rules);
     }

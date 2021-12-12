@@ -14,15 +14,15 @@ use League\Fractal\TransformerAbstract;
 class ServiceGroupTransformer extends TransformerAbstract
 {
     /**
-     * @param \App\Models\ServiceGroup $service
+     * @param \App\Models\ServiceGroup $serviceGroup
      * @return array
      */
-    public function transform(ServiceGroup $service): array
+    public function transform(ServiceGroup $serviceGroup): array
     {
         return [
-            'id' => $service->id,
-            'name' => $service->name,
-            'active' => $service->active,
+            'id' => $serviceGroup->id,
+            'name' => $serviceGroup->name,
+            'active' => $serviceGroup->active,
         ];
     }
 }

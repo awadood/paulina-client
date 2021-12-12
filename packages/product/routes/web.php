@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
 use Paulina\Product\Http\Controllers\ProductController;
+use Paulina\Product\Http\Controllers\ProductGroupController;
 use Paulina\Product\Http\Controllers\StockController;
 use Paulina\Product\Http\Controllers\StockItemController;
 
@@ -18,6 +19,17 @@ use Paulina\Product\Http\Controllers\StockItemController;
 */
 
 Route::middleware(['web', 'auth'])->group(function () {
+    Route::get('/product/groups', [ProductGroupController::class, 'index'])
+        ->name(config('permission.route.product-group-index'));
+    Route::post('/product/groups', [ProductGroupController::class, 'store'])
+        ->name(config('permission.route.product-group-store'));
+    Route::get('/product/groups/{productGroup}', [ProductGroupController::class, 'show'])
+        ->name(config('permission.route.product-group-show'));
+    Route::put('/product/groups/{productGroup}', [ProductGroupController::class, 'update'])
+        ->name(config('permission.route.product-group-update'));
+    Route::delete('/product/groups/{productGroup}', [ProductGroupController::class, 'destroy'])
+        ->name(config('permission.route.product-group-destroy'));
+
     Route::get('/products', [ProductController::class, 'index'])
         ->name(config('permission.route.product-index'));
     Route::post('/products', [ProductController::class, 'store'])
