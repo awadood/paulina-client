@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 use App\Actions\CreateAdminUser;
 use App\Actions\CreateClientUser;
 use App\Actions\CreateEmployeeUser;
+use App\Transformers\UserTransformer;
 use App\Util\Constant;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
@@ -63,5 +64,13 @@ class UserController extends Controller
         }
 
         throw new AuthorizationException();
+    }
+
+    /**
+     * @return \Illuminate\Http\JsonResponse
+     */
+    final public function profile(): JsonResponse
+    {
+        return response()->json(['user' => fractal(auth()->user(), UserTransformer::class)->toArray()]);
     }
 }

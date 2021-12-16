@@ -19,11 +19,25 @@ Route::post('/register/user', [\App\Http\Controllers\UserController::class, 'reg
 
 /*
 |--------------------------------------------------------------------------
+| Authenticated User Routes
+|--------------------------------------------------------------------------
+|
+*/
+
+Route::middleware(['web', 'auth'])->group(function () {
+    Route::get('/user/profile', [\App\Http\Controllers\UserController::class, 'profile']);
+});
+
+/*
+|--------------------------------------------------------------------------
 | System Settings Routes
 |--------------------------------------------------------------------------
 |
 */
-Route::middleware(['web', 'auth', 'role:super-admin|client'])->group(function () {
+
+Route::middleware(['web', 'auth', 'role:Super Admin|Business Owner'])->group(function () {
+    Route::get('/get/config', [CoreConfigDataController::class, 'index'])
+        ->name(config('permission.route.core-config-data-index'));
     Route::post('/update/currency', [CoreConfigDataController::class, 'updateCurrency'])
         ->name(config('permission.route.update-currency'));
     Route::post('/update/fiscal/year/month', [CoreConfigDataController::class, 'updateFiscalYearMonth'])

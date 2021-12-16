@@ -6,6 +6,7 @@ namespace App\Repository;
 use App\Models\CoreConfig;
 use App\Models\CoreConfigData;
 use App\Repository\Contracts\ICoreConfigDataRepository;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class CoreConfigDataRepository
@@ -14,6 +15,27 @@ use App\Repository\Contracts\ICoreConfigDataRepository;
  */
 class CoreConfigDataRepository implements ICoreConfigDataRepository
 {
+    /**
+     * @inheritDoc
+     */
+    public function getCoreConfigData(int $clientId): array
+    {
+        $result = DB::select(
+            DB::raw("
+                select cc.code, cc.label, cc.default_value, ccd.config_value
+                from core_config cc
+                left join core_config_data ccd on cc.code = ccd.core_config_code and ccd.client_id = $clientId
+            ")->getValue()
+        );
+
+        $coreConfigData = [];
+        foreach ($result as $coreConfig) {
+            $coreConfigData[$coreConfig->code] = $coreConfig->config_value ?? $coreConfig->default_value;
+        }
+
+        return $coreConfigData;
+    }
+
     /**
      * @inheritDoc
      */

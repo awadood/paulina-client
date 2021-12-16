@@ -11,6 +11,12 @@ namespace App\Repository\Contracts;
 interface ICoreConfigDataRepository
 {
     /**
+     * It fetches the all the core config data. If no data then the default
+     * config values are returned.
+     * @param int $clientId
+     */
+    public function getCoreConfigData(int $clientId): array;
+    /**
      * It fetches the config value of the configuration CURRENCY if set by the
      * client otherwise returns the default value.
      * @param int $clientId

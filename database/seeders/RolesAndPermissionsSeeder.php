@@ -67,10 +67,11 @@ class RolesAndPermissionsSeeder extends Seeder
     private function roles(): array
     {
         return [
-            ['team_id' => 0, 'name' => 'super-admin' ],
-            ['team_id' => 0, 'name' => 'Admin' ],
-            ['team_id' => 1, 'name' => 'Client' ],
-            ['team_id' => 1, 'name' => 'Employee' ],
+            ['team_id' => 0, 'name' => 'Super Admin' ],
+            ['team_id' => 0, 'name' => 'Administrator' ],
+            ['team_id' => 1, 'name' => 'Business Owner' ],
+            ['team_id' => 1, 'name' => 'Manager' ],
+            ['team_id' => 1, 'name' => 'Supervisor' ],
         ];
     }
 
@@ -84,13 +85,13 @@ class RolesAndPermissionsSeeder extends Seeder
         return [
             [
                 'email' => 'awadoodraj@gmail.com',
-                'role' => 'super-admin',
+                'role' => 'Super Admin',
                 'team_id' => '0',
                 'permissions' => [],
             ],
             [
                 'email' => 'paulina.godlewska@gmail.com',
-                'role' => 'Admin',
+                'role' => 'Administrator',
                 'team_id' => '0',
                 'permissions' => [
                     config('permission.route.update-currency'),
@@ -117,7 +118,7 @@ class RolesAndPermissionsSeeder extends Seeder
         return [
             10 => [
                 'email' => 'client@gmail.com',
-                'role' => 'Client',
+                'role' => 'Business Owner',
                 'team_id' => '1',
                 'permissions' => [
                     config('permission.route.update-currency'),
@@ -332,7 +333,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ],
             11 => [
                 'email' => 'employee@gmail.com',
-                'role' => 'Employee',
+                'role' => 'Manager',
                 'team_id' => '1',
                 'permissions' => [],
             ],

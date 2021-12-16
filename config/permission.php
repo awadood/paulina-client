@@ -167,7 +167,8 @@ return [
      */
 
     'route' => [
-        // admin permissions
+        // business owner permissions
+        'core-config-data-index' => 'Read Configuration',
         'update-currency' => 'Change Currency',
         'update-fiscal-year-month' => 'Change Fiscal Year Month',
         'update-month-closing-date' => 'Change Month Closing Date',

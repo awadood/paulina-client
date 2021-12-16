@@ -23,6 +23,16 @@ class CoreConfigDataController extends Controller
     }
 
     /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function index(): JsonResponse
+    {
+        return response()->json($this->repository->getCoreConfigData((int) session('client_id')));
+    }
+
+    /**
      * updates the currency code for the client.
      * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\JsonResponse
@@ -115,7 +125,7 @@ class CoreConfigDataController extends Controller
     {
         $data = $this->validatedData(CoreConfig::SPAN_RATE_CC);
 
-        $this->repository->updateCreditCardRate($data['config_value'], session('client_id'));
+        $this->repository->updateCreditCardRate((string) $data['config_value'], session('client_id'));
 
         return response()->json([], 204);
     }
@@ -129,7 +139,7 @@ class CoreConfigDataController extends Controller
     {
         $data = $this->validatedData(CoreConfig::SPAN_RATE_DC);
 
-        $this->repository->updateDebitCardRate($data['config_value'], session('client_id'));
+        $this->repository->updateDebitCardRate((string) $data['config_value'], session('client_id'));
 
         return response()->json([], 204);
     }
@@ -143,7 +153,7 @@ class CoreConfigDataController extends Controller
     {
         $data = $this->validatedData(CoreConfig::GST_RATE);
 
-        $this->repository->updateGstRate($data['config_value'], session('client_id'));
+        $this->repository->updateGstRate((string) $data['config_value'], session('client_id'));
 
         return response()->json([], 204);
     }
@@ -157,7 +167,7 @@ class CoreConfigDataController extends Controller
     {
         $data = $this->validatedData(CoreConfig::VAT_RATE);
 
-        $this->repository->updateVatRate($data['config_value'], session('client_id'));
+        $this->repository->updateVatRate((string) $data['config_value'], session('client_id'));
 
         return response()->json([], 204);
     }
@@ -169,10 +179,10 @@ class CoreConfigDataController extends Controller
      */
     private function validatedData(string $configCode): array
     {
-        $rules = ['required', 'string', 'max:255'];
+        $rules = ['required', 'max:255'];
         switch ($configCode) {
             case CoreConfig::CURRENCY:
-                $rules[] = 'max:3';
+                $rules[] = 'string|max:3';
                 break;
             case CoreConfig::FY_START_MONTH:
             case CoreConfig::MONTH_CLOSING_DATE:
@@ -185,8 +195,13 @@ class CoreConfigDataController extends Controller
             case CoreConfig::TIME_ZONE:
                 $rules[] = 'timezone';
                 break;
+            case CoreConfig::COLOR_CODE:
+                $rules[] = 'regex:/^#([A-Fa-f0-9]{6})$/i';
+                break;
             case CoreConfig::SPAN_RATE_CC:
             case CoreConfig::SPAN_RATE_DC:
+            case CoreConfig::GST_RATE:
+            case CoreConfig::VAT_RATE:
                 $rules[] = 'numeric';
                 break;
         }
