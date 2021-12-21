@@ -51,7 +51,8 @@ interface IWorkScheduleRepository extends IBaseRepository
      * check if the standard working hours for the client are already set.
      * @param int $clientId
      * @param string $selector
+     * @param array $criteria
      * @return bool
      */
-    public function isWorkHourAlreadySet(int $clientId, string $selector): bool;
+    public function isWorkHourAlreadySet(int $clientId, string $selector, array $criteria): bool;
 }

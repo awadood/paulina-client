@@ -8,6 +8,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
+use Paulina\Schedule\Exceptions\InvalidWorkHoursException;
 use Spatie\Permission\Exceptions\UnauthorizedException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Throwable;
@@ -69,6 +70,8 @@ class Handler extends ExceptionHandler
                             //$messages
                         }
                         return response()->json($messages, 422);
+                    case $e instanceof InvalidWorkHoursException:
+                        return response()->json(['message' => $e->getMessage()], $e->getCode());
                     case $e instanceof ValidationException:
                         $validationMessages['message'] = $e->getMessage();
                         foreach ($e->errors() as $field => $messages) {
@@ -76,8 +79,8 @@ class Handler extends ExceptionHandler
                         }
                         return response()->json($validationMessages, $e->status);
                     default:
-                        //return response()->json(['error' => $e->getMessage()], 500);
-                        return null;
+                        return response()->json($e, $e->getCode());
+                        //return null;
                 }
             }
         });

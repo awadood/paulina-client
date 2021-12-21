@@ -27,8 +27,6 @@ Route::middleware(['web', 'auth'])->group(function () {
             ->name(config('permission.route.schedule-update'));
         Route::delete('/schedules/{schedule}', [WorkScheduleController::class, 'destroySchedule'])
             ->name(config('permission.route.schedule-destroy'));
-        Route::delete('/schedules/hours/{workHour}', [WorkScheduleController::class, 'destroyWorkHour'])
-            ->name(config('permission.route.schedule-hour-destroy'));
 
         Route::get('/schedules/hours/timeline', [WorkScheduleController::class, 'timeline'])
             ->name(config('permission.route.schedule-hour-timeline'));

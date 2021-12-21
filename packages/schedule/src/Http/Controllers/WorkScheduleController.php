@@ -50,7 +50,7 @@ class WorkScheduleController extends Controller
      */
     public function store(ScheduleRequest $request): JsonResponse
     {
-        $workSchedule = $this->scheduleService->addNewSchedule($request->all(), (int)session('client_id'));
+        $workSchedule = $this->scheduleService->addNewSchedule($request->validated(), (int)session('client_id'));
 
         $schedule = fractal()->item($workSchedule)->transformWith(new ScheduleTransformer())->toArray();
         return response()->json($schedule, 201);
@@ -88,26 +88,13 @@ class WorkScheduleController extends Controller
      *
      * @param \App\Models\WorkSchedule $schedule
      * @return \Illuminate\Http\JsonResponse
-     */
-    public function destroySchedule(WorkSchedule $schedule): JsonResponse
-    {
-        $schedule->delete();
-
-        return response()->json([], 204);
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param \App\Models\WorkHour $workHour
-     * @return \Illuminate\Http\JsonResponse
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function destroyWorkHour(WorkHour $workHour): JsonResponse
+    public function destroySchedule(ScheduleRequest $request, WorkSchedule $schedule): JsonResponse
     {
-        parent::isIllegalAttempt([$workHour->workSchedule]);
+        parent::isIllegalAttempt([$schedule]);
 
-        $workHour->delete();
+        $schedule->delete();
 
         return response()->json([], 204);
     }

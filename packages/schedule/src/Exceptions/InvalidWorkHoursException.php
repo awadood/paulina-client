@@ -13,4 +13,5 @@ use Throwable;
  */
 class InvalidWorkHoursException extends Exception
 {
+    protected $code = 423;
 }

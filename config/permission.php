@@ -252,7 +252,6 @@ return [
         'schedule-show' => 'View Schedule',
         'schedule-update' => 'Update Schedule',
         'schedule-destroy' => 'Delete Schedule',
-        'schedule-hour-destroy' => 'Delete Schedule Hour',
         'schedule-hour-timeline' => 'View Timeline',
 
         'salary-allowance-index' => 'List Salary Allowances',

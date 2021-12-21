@@ -140,9 +140,9 @@ return [
     'phone_number' => 'The number must contain 9 to 10 digits. No spaces allowed.',
     'duration' => 'The duration of service must be multiple of time slot value configured in settings.',
     'work_hours' => 'The end time must be greater than start time',
-    'work_hours_shift' => 'The start time of a shift must be greater than the end time of previous shift',
+    'work_hours_shift' => 'The start time of a shift must be later than the end time of previous shift',
     'work_hours_default' => 'Standard working hours are set only once. Consider updating them!',
-    'work_hours_day_based' => 'Day based working hours are set only once. Consider updating them!',
+    'work_hours_day_based' => 'Working hours for the selected day are already set. Consider updating them!',
     'work_hours_default_change' => 'You can only change name and work hours for the default working hours.',
 
     /*

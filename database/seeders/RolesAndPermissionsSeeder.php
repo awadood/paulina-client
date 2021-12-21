@@ -202,7 +202,6 @@ class RolesAndPermissionsSeeder extends Seeder
                     config('permission.route.schedule-show'),
                     config('permission.route.schedule-update'),
                     config('permission.route.schedule-destroy'),
-                    config('permission.route.schedule-hour-destroy'),
                     config('permission.route.schedule-hour-timeline'),
                     config('permission.route.salary-allowance-index'),
                     config('permission.route.salary-allowance-store'),

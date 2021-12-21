@@ -9,6 +9,7 @@ use App\Repository\Contracts\ICoreConfigDataRepository;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Paulina\Schedule\Exceptions\InvalidWorkHoursException;
 use Paulina\Schedule\Repository\Contracts\IWorkScheduleRepository;
 
@@ -40,13 +41,17 @@ class ScheduleService
     public function addNewSchedule(array $data, int $clientId): Model
     {
         if ($data['selector'] === WorkScheduleSelector::DEFAULT) {
-            if ($this->repository->isWorkHourAlreadySet($clientId, WorkScheduleSelector::DEFAULT)) {
+            $criteria = collect($data)->filter(function ($value, $key) {
+                return Str::startsWith($key, 'effective_');
+            })->toArray();
+            if ($this->repository->isWorkHourAlreadySet($clientId, WorkScheduleSelector::DEFAULT, $criteria)) {
                 throw new InvalidWorkHoursException(trans('validation.work_hours_default'));
             }
         }
 
         if ($data['selector'] === WorkScheduleSelector::DAY) {
-            if ($this->repository->isWorkHourAlreadySet($clientId, WorkScheduleSelector::DAY)) {
+            $criteria = ['day_name' => $data['day_name']];
+            if ($this->repository->isWorkHourAlreadySet($clientId, WorkScheduleSelector::DAY, $criteria)) {
                 throw new InvalidWorkHoursException(trans('validation.work_hours_day_based'));
             }
         }

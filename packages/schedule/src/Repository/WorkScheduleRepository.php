@@ -28,7 +28,7 @@ class WorkScheduleRepository extends BaseRepository implements IWorkScheduleRepo
             ->join('work_schedule_selectors', 'work_schedules.selector', '=', 'work_schedule_selectors.code')
             ->where('work_schedules.client_id', $clientId)
             ->orderBy('work_schedules.active', 'desc')
-            ->orderBy('work_schedule_selectors.priority')
+            ->orderBy('work_schedule_selectors.priority', 'desc')
             ->get();
     }
 
@@ -61,6 +61,7 @@ class WorkScheduleRepository extends BaseRepository implements IWorkScheduleRepo
     public function createSchedule(int $clientId, array $data): WorkSchedule
     {
         DB::beginTransaction();
+        $data['active'] = true;
         $workSchedule = WorkSchedule::create($data);
         $workSchedule->workHours()->createMany($data['work_hours']);
         DB::commit();
@@ -71,8 +72,12 @@ class WorkScheduleRepository extends BaseRepository implements IWorkScheduleRepo
     /**
      * @inheritDoc
      */
-    public function isWorkHourAlreadySet(int $clientId, string $selector): bool
+    public function isWorkHourAlreadySet(int $clientId, string $selector, array $criteria): bool
     {
-        return WorkSchedule::where('client_id', $clientId)->where('selector', $selector)->count() > 0;
+        $builder = WorkSchedule::where('client_id', $clientId)->where('selector', $selector);
+        foreach ($criteria as $column => $value) {
+            $builder->where($column, $value);
+        }
+        return $builder->count() > 0;
     }
 }

@@ -51,32 +51,28 @@ class ScheduleRequest extends FormRequest
             'title' => ['required', new LetterSpaceNumRule()],
             'selector' => ['required', 'in:' . implode(',', $selectors)],
             'effective_from' => [
-                'exclude_if:selector,'.WorkScheduleSelector::DEFAULT,
-                'exclude_if:selector,'.WorkScheduleSelector::DAY,
+                'exclude_if:selector,' . WorkScheduleSelector::DEFAULT,
+                'exclude_if:selector,' . WorkScheduleSelector::DAY,
                 'required',
                 'date_format:Y-m-d'
             ],
             'effective_to' => [
-                'exclude_if:selector,'.WorkScheduleSelector::DEFAULT,
-                'exclude_if:selector,'.WorkScheduleSelector::DAY,
+                'exclude_if:selector,' . WorkScheduleSelector::DEFAULT,
+                'exclude_if:selector,' . WorkScheduleSelector::DAY,
                 'required',
                 'date_format:Y-m-d'
             ],
             'day_name' => [
-                'exclude_if:selector,'.WorkScheduleSelector::DEFAULT,
-                'exclude_if:selector,'.WorkScheduleSelector::DATE,
-                'exclude_if:selector,'.WorkScheduleSelector::HOLIDAY,
+                'exclude_if:selector,' . WorkScheduleSelector::DEFAULT,
+                'exclude_if:selector,' . WorkScheduleSelector::DATE,
+                'exclude_if:selector,' . WorkScheduleSelector::HOLIDAY,
                 'required',
                 'in:' . implode(',', $days)
             ],
-            'work_hours' => ['exclude_if:selector,'.WorkScheduleSelector::HOLIDAY, 'array'],
+            'work_hours' => ['exclude_if:selector,' . WorkScheduleSelector::HOLIDAY, 'array', 'required'],
             'work_hours.*.start_time' => ['required', 'date_format:H:i:s'],
             'work_hours.*.end_time' => ['required', 'date_format:H:i:s'],
         ];
-
-        if ($this->method() === 'PUT') {
-            $rules['active'] = ['required', 'boolean'];
-        }
 
         return $rules;
     }
