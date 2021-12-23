@@ -90,7 +90,7 @@ class WorkScheduleController extends Controller
      * @return \Illuminate\Http\JsonResponse
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function destroySchedule(ScheduleRequest $request, WorkSchedule $schedule): JsonResponse
+    public function destroySchedule(WorkSchedule $schedule): JsonResponse
     {
         parent::isIllegalAttempt([$schedule]);
 
