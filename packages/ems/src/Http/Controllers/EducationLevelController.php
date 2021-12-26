@@ -5,7 +5,7 @@ namespace Paulina\Ems\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Rules\LetterSpaceNumRule;
-use App\Models\EmployeeEducationLevel;
+use App\Models\EducationLevel;
 use Illuminate\Http\JsonResponse;
 use Paulina\Ems\Repository\Contracts\IEducationLevelRepository;
 
@@ -51,19 +51,19 @@ class EducationLevelController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param \App\Models\EmployeeEducationLevel $educationLevel
+     * @param \App\Models\EducationLevel $educationLevel
      * @return \Illuminate\Http\JsonResponse
      */
-    public function show(EmployeeEducationLevel $educationLevel): JsonResponse
+    public function show(EducationLevel $educationLevel): JsonResponse
     {
         return response()->json($educationLevel);
     }
 
     /**
-     * @param EmployeeEducationLevel $educationLevel
+     * @param EducationLevel $educationLevel
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(EmployeeEducationLevel $educationLevel): JsonResponse
+    public function update(EducationLevel $educationLevel): JsonResponse
     {
         $data = $this->validatedData();
 
@@ -75,10 +75,10 @@ class EducationLevelController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param EmployeeEducationLevel $educationLevel
+     * @param EducationLevel $educationLevel
      * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy(EmployeeEducationLevel $educationLevel): JsonResponse
+    public function destroy(EducationLevel $educationLevel): JsonResponse
     {
         $this->repository->destroy($educationLevel->id);
 

@@ -289,36 +289,34 @@ class CreateSasTables extends Migration
 
             $table->foreign('client_id')->references('id')->on('clients');
         });
-        Schema::create('employee_education_levels', function (Blueprint $table) {
+        Schema::create('education_levels', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('title');
-            $table->unsignedBigInteger('client_id');
-
-            $table->foreign('client_id')->references('id')->on('clients');
+            $table->smallInteger('priority');
         });
         Schema::create('employees', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('resident_id');
             $table->string('legal_name');
-            $table->string('calling_name');
-            $table->string('legal_designation');
-            $table->date('dob');
+            $table->string('calling_name')->nullable();
+            $table->string('legal_designation')->nullable();
+            $table->date('dob')->nullable();
             $table->string('nationality');
             $table->string('contact_number');
             $table->boolean('has_dependants')->default(false);
             $table->string('employee_number')->nullable();
-            $table->date('joining_date');
+            $table->date('joining_date')->nullable();
             $table->date('termination_date')->nullable();
             $table->string('termination_reason')->nullable();
             $table->string('email')->nullable();
-            $table->string('address');
-            $table->string('emergency_contact_person');
-            $table->string('emergency_contact_number');
+            $table->string('address')->nullable();
+            $table->string('emergency_contact_person')->nullable();
+            $table->string('emergency_contact_number')->nullable();
             $table->string('additional_info')->nullable();
             $table->string('photo')->nullable();
             $table->boolean('specialist')->default(true);
-            $table->boolean('active')->default(true);
             $table->string('gender');
+            $table->boolean('active')->default(true);
             $table->unsignedBigInteger('department_id');
             $table->unsignedBigInteger('education_level_id');
             $table->unsignedBigInteger('designation_id');
@@ -331,7 +329,7 @@ class CreateSasTables extends Migration
             $table->index('client_id');
 
             $table->foreign('department_id')->references('id')->on('departments');
-            $table->foreign('education_level_id')->references('id')->on('employee_education_levels');
+            $table->foreign('education_level_id')->references('id')->on('education_levels');
             $table->foreign('designation_id')->references('id')->on('employee_designations');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('registered_by')->references('id')->on('users');
@@ -1188,7 +1186,7 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('employee_dependants');
         Schema::dropIfExists('employee_service');
         Schema::dropIfExists('employees');
-        Schema::dropIfExists('employee_education_levels');
+        Schema::dropIfExists('education_levels');
         Schema::dropIfExists('employee_designations');
         Schema::dropIfExists('salary_bonuses');
         Schema::dropIfExists('salary_increments');

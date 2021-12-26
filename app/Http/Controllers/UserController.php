@@ -6,12 +6,12 @@ namespace App\Http\Controllers;
 use App\Actions\CreateAdminUser;
 use App\Actions\CreateClientUser;
 use App\Actions\CreateEmployeeUser;
-use App\Transformers\UserTransformer;
 use App\Util\Constant;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Paulina\User\Transformers\UserTransformer;
 
 /**
  * Class UserController

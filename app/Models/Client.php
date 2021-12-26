@@ -181,7 +181,7 @@ class Client extends AbstractLogModel
      */
     public function employeeEducationLevels(): HasMany
     {
-        return $this->hasMany(EmployeeEducationLevel::class);
+        return $this->hasMany(EducationLevel::class);
     }
 
     /**

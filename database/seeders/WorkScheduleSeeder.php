@@ -42,26 +42,24 @@ class WorkScheduleSeeder extends Seeder
     {
         return [
             [
-                'code' => WorkScheduleSelector::HOLIDAY,
-                'name' => 'Holiday',
-                'description' => 'It represents the day off. No working hours.',
+                'code' => WorkScheduleSelector::DEFAULT,
+                'name' => 'Standard Work Hours',
+                'description' => 'The default working hours if no criteria matched.',
                 'priority' => '1',
+            ], [
+                'code' => WorkScheduleSelector::DAY,
+                'name' => 'Day Based Working Hours',
+                'description' => 'The working hours will be applied to the selected day of every week.',
+                'priority' => '2',
             ], [
                 'code' => WorkScheduleSelector::DATE,
                 'name' => 'Date Based Working Hours',
                 'description' => 'The working hours will be applied to the given dates range',
-                'priority' => '2',
-            ],
-            [
-                'code' => WorkScheduleSelector::DAY,
-                'name' => 'Day Based Working Hours',
-                'description' => 'The working hours will be applied to the selected day of every week.',
                 'priority' => '3',
-            ],
-            [
-                'code' => WorkScheduleSelector::DEFAULT,
-                'name' => 'Standard Work Hours',
-                'description' => 'The default working hours if no criteria matched.',
+            ], [
+                'code' => WorkScheduleSelector::HOLIDAY,
+                'name' => 'Holiday',
+                'description' => 'It represents the day off. No working hours.',
                 'priority' => '4',
             ],
         ];

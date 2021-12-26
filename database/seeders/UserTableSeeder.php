@@ -57,10 +57,9 @@ class UserTableSeeder extends Seeder
          * TODO I will define the list of statuses depending upon the need.
          * One or statuses will allow the user to login.
          */
-        UserStatus::create(['code' => UserStatus::ACTIVE, 'name' => 'Active and can login']);
+        UserStatus::create(['code' => UserStatus::SYSTEM_USER, 'name' => 'Can login']);
         UserStatus::create(['code' => UserStatus::TERMINATED, 'name' => 'Account terminated']);
-        UserStatus::create(['code' => UserStatus::BLOCKED_BY_ADMIN, 'name' => 'Blocked by admin']);
-        UserStatus::create(['code' => UserStatus::BLOCKED_BY_CLIENT, 'name' => 'Blocked by client']);
+        UserStatus::create(['code' => UserStatus::BLOCKED, 'name' => 'Blocked']);
     }
 
     /**
@@ -76,7 +75,7 @@ class UserTableSeeder extends Seeder
                 'password' => $password,
                 'email_verified_at' => Carbon::now(),
                 'remember_token' => Str::random(10),
-                'user_status_code' => UserStatus::ACTIVE,
+                'user_status_code' => UserStatus::SYSTEM_USER,
                 'user_status_reason' => 'dummy users for development purpose',
             ]);
         }

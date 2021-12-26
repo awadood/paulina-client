@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Paulina\Ems\Repository\Contracts;
 
-use App\Models\EmployeeEducationLevel;
+use App\Models\EducationLevel;
 use App\Repository\Contracts\IBaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -19,8 +19,8 @@ interface IEducationLevelRepository extends IBaseRepository
      */
     public function list(int $clientId): Collection|static;
     /**
-     * @param \App\Models\EmployeeEducationLevel $educationLevel
+     * @param \App\Models\EducationLevel $educationLevel
      * @param array $data
      */
-    public function update(EmployeeEducationLevel $educationLevel, array $data): void;
+    public function update(EducationLevel $educationLevel, array $data): void;
 }

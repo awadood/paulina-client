@@ -32,7 +32,7 @@ class UserFactory extends Factory
             'email_verified_at' => Carbon::now(),
             'remember_token' => Str::random(10),
             'user_status_reason' => 'dummy users for development purpose',
-            'user_status_code' => UserStatus::ACTIVE,
+            'user_status_code' => UserStatus::SYSTEM_USER,
         ];
     }
 

@@ -17,7 +17,7 @@ class ClientTransformer extends TransformerAbstract
     public function transform(Client $client): array
     {
         return [
-            'id' => $client->id,
+            // client_id should not be included because it is managed on server.
             'name' => $client->name,
             'contact_person' => $client->contact_person,
             'contact_number' => $client->contact_number,

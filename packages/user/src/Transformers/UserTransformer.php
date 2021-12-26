@@ -1,17 +1,21 @@
 <?php
 declare(strict_types=1);
 
-namespace App\Transformers;
+namespace Paulina\User\Transformers;
 
 use App\Models\User;
 use App\Repository\Contracts\ICoreConfigDataRepository;
+use App\Transformers\ClientTransformer;
+use App\Transformers\PermissionTransformer;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use League\Fractal\TransformerAbstract;
+use Paulina\Ems\Transformers\DepartmentTransformer;
+use Paulina\Ems\Transformers\DesignationTransformer;
 
 /**
  * Class UserTransformer
- * @package App\Transformers
+ * @package Paulina\User\Transformers
  * @author Abdul Wadood
  */
 class UserTransformer extends TransformerAbstract
@@ -47,6 +51,8 @@ class UserTransformer extends TransformerAbstract
             'client' => fractal($user->client, ClientTransformer::class)->toArray(),
             'config' => $coreConfigData,
             'permissions' => $permissions,
+            'departments' => fractal($user->client->departments, DepartmentTransformer::class)->toArray(),
+            'designations' => fractal($user->client->employeeDesignations, DesignationTransformer::class)->toArray(),
 
         ];
     }

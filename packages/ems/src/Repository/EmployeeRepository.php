@@ -22,7 +22,11 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Employee::where('client_id', $clientId)->orderBy('active', 'desc')->orderBy('calling_name')->get();
+        return Employee::with('user')
+            ->where('client_id', $clientId)
+            ->where('active', true)
+            ->orderBy('calling_name')
+            ->get();
     }
 
     /**
@@ -30,9 +34,10 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
      */
     public function listSpecialists(int $clientId): Collection|static
     {
-        return Employee::where('client_id', $clientId)
+        return Employee::with('user')
+            ->where('client_id', $clientId)
+            ->where('active', true)
             ->where('specialist', true)
-            ->orderBy('active', 'desc')
             ->orderBy('calling_name')
             ->get();
     }

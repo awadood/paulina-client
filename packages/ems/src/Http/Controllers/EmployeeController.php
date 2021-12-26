@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use Illuminate\Http\JsonResponse;
 use Paulina\Ems\Repository\Contracts\IEmployeeRepository;
+use Paulina\Ems\Transformers\EmployeeTransformer;
 
 /**
  * Class EmployeeController
@@ -29,7 +30,8 @@ class EmployeeController extends Controller
      */
     public function index(): JsonResponse
     {
-        return response()->json($this->repository->list((int) session('client_id')));
+        $employees = $this->repository->list((int) session('client_id'));
+        return response()->json(fractal()->collection($employees)->transformWith(new EmployeeTransformer())->toArray());
     }
 
     /**
@@ -39,7 +41,8 @@ class EmployeeController extends Controller
      */
     public function specialists(): JsonResponse
     {
-        return response()->json($this->repository->listSpecialists((int) session('client_id')));
+        $employees = $this->repository->listSpecialists((int) session('client_id'));
+        return response()->json(fractal()->collection($employees)->transformWith(new EmployeeTransformer())->toArray());
     }
 
     /**
@@ -51,10 +54,12 @@ class EmployeeController extends Controller
     {
         $data = $this->validatedData();
         $data['client_id'] = session('client_id');
+        $data['registered_by'] = session('user_id');
+        $data['modified_by'] = session('user_id');
 
         $employee = $this->repository->create($data);
 
-        return response()->json($employee, 201);
+        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer())->toArray(), 201);
     }
 
     /**
@@ -65,7 +70,7 @@ class EmployeeController extends Controller
      */
     public function show(Employee $employee): JsonResponse
     {
-        return response()->json($employee);
+        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer())->toArray());
     }
 
     /**
@@ -75,10 +80,11 @@ class EmployeeController extends Controller
     public function update(Employee $employee): JsonResponse
     {
         $data = $this->validatedData(true);
+        $data['modified_by'] = session('user_id');
 
         $this->repository->update($employee, $data);
 
-        return response()->json([], 204);
+        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer())->toArray());
     }
 
     /**
@@ -89,7 +95,7 @@ class EmployeeController extends Controller
      */
     public function destroy(Employee $employee): JsonResponse
     {
-        $this->repository->destroy($employee->id);
+        $this->repository->disableIfNotDestroy($employee);
 
         return response()->json([], 204);
     }
@@ -104,31 +110,30 @@ class EmployeeController extends Controller
         $rules = [
             'resident_id' => ['required', 'string', 'max:255'],
             'legal_name' => ['required', 'string', 'max:255'],
-            'calling_name' => ['required', 'string', 'max:255'],
-            'legal_designation' => ['required', 'string', 'max:255'],
-            'dob' => ['required', 'date', 'date_format:Y-m-d'],
+            'calling_name' => ['nullable', 'string', 'max:255'],
+            'legal_designation' => ['nullable', 'string', 'max:255'],
+            'dob' => ['nullable', 'date', 'date_format:Y-m-d'],
             'nationality' => ['required', 'string', 'max:255'],
             'contact_number' => ['required', 'string', 'max:255'],
             'has_dependants' => ['required', 'boolean'],
-            'employee_number' => ['string', 'max:255'],
-            'joining_date' => ['required', 'date', 'date_format:Y-m-d'],
-            'termination_date' => ['string', 'max:255'],
-            'termination_reason' => ['string', 'max:255'],
-            'email' => ['string', 'max:255'],
-            'address' => ['required', 'string', 'max:255'],
-            'emergency_contact_person' => ['required', 'string', 'max:255'],
-            'emergency_contact_number' => ['required', 'string', 'max:255'],
-            'additional_info' => ['string', 'max:255'],
-            'photo' => ['string', 'max:255'],
+            'employee_number' => ['nullable', 'string', 'max:255'],
+            'joining_date' => ['nullable', 'date', 'date_format:Y-m-d'],
+            'termination_date' => ['nullable', 'string', 'max:255'],
+            'termination_reason' => ['nullable', 'string', 'max:255'],
+            'email' => ['nullable', 'string', 'max:255'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'emergency_contact_person' => ['nullable', 'string', 'max:255'],
+            'emergency_contact_number' => ['nullable', 'string', 'max:255'],
+            'additional_info' => ['nullable', 'string', 'max:255'],
+            'photo' => ['nullable', 'string', 'max:255'],
             'specialist' => ['required', 'boolean'],
             'gender' => ['required', 'string', 'max:255'],
             'department_id' => ['required', 'integer'],
             'education_level_id' => ['required', 'integer'],
             'designation_id' => ['required', 'integer'],
-            'user_id' => ['required', 'integer'],
         ];
         if ($update) {
-            $rules['active'] = ['required', 'boolean'];
+            $rules['id'] = ['required', 'integer'];
         }
         return request()->validate($rules);
     }

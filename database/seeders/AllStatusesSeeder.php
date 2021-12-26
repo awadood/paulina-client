@@ -30,65 +30,85 @@ class AllStatusesSeeder extends Seeder
     public function run()
     {
         DiscountType::truncate();
-        DiscountType::create(['code' => DiscountType::FIXED, 'name' => 'Fixed']);
-        DiscountType::create(['code' => DiscountType::PERCENTAGE, 'name' => 'Percentage']);
-        DiscountType::create(['code' => DiscountType::NEW_PRICE, 'name' => 'New Price']);
+        DiscountType::insert([
+            ['code' => DiscountType::FIXED, 'name' => 'Fixed'],
+            ['code' => DiscountType::PERCENTAGE, 'name' => 'Percentage'],
+            ['code' => DiscountType::NEW_PRICE, 'name' => 'New Price'],
+        ]);
 
         IncomeSource::truncate();
-        IncomeSource::create(['code' => IncomeSource::SALON, 'name' => 'Salon']);
-        IncomeSource::create(['code' => IncomeSource::SPA, 'name' => 'Spa']);
-        IncomeSource::create(['code' => IncomeSource::PRODUCT, 'name' => 'Product']);
+        IncomeSource::insert([
+            ['code' => IncomeSource::SALON, 'name' => 'Salon'],
+            ['code' => IncomeSource::SPA, 'name' => 'Spa'],
+            ['code' => IncomeSource::PRODUCT, 'name' => 'Product'],
+        ]);
 
         MaritalStatus::truncate();
-        MaritalStatus::create(['code' => MaritalStatus::DIVORCED, 'name' => 'Divorced']);
-        MaritalStatus::create(['code' => MaritalStatus::MARRIED, 'name' => 'Married']);
-        MaritalStatus::create(['code' => MaritalStatus::SEPARATED, 'name' => 'Separated']);
-        MaritalStatus::create(['code' => MaritalStatus::SINGLE, 'name' => 'Single']);
-        MaritalStatus::create(['code' => MaritalStatus::UNDISCLOSED, 'name' => 'Undisclosed']);
+        MaritalStatus::insert([
+            ['code' => MaritalStatus::DIVORCED, 'name' => 'Divorced'],
+            ['code' => MaritalStatus::MARRIED, 'name' => 'Married'],
+            ['code' => MaritalStatus::SEPARATED, 'name' => 'Separated'],
+            ['code' => MaritalStatus::SINGLE, 'name' => 'Single'],
+            ['code' => MaritalStatus::UNDISCLOSED, 'name' => 'Undisclosed'],
+        ]);
 
         PromotionStatus::truncate();
-        PromotionStatus::create(['code' => PromotionStatus::SCHEDULED, 'name' => 'Scheduled']);
-        PromotionStatus::create(['code' => PromotionStatus::ONGOING, 'name' => 'Ongoing']);
-        PromotionStatus::create(['code' => PromotionStatus::COMPLETED, 'name' => 'Completed']);
-        PromotionStatus::create(['code' => PromotionStatus::CANCELED, 'name' => 'Canceled']);
+        PromotionStatus::insert([
+            ['code' => PromotionStatus::SCHEDULED, 'name' => 'Scheduled'],
+            ['code' => PromotionStatus::ONGOING, 'name' => 'Ongoing'],
+            ['code' => PromotionStatus::COMPLETED, 'name' => 'Completed'],
+            ['code' => PromotionStatus::CANCELED, 'name' => 'Canceled'],
+        ]);
 
         PaymentOption::truncate();
-        PaymentOption::create(['code' => PaymentOption::CASH, 'name' => 'Cash']);
-        PaymentOption::create(['code' => PaymentOption::CHEQUE, 'name' => 'Cheque']);
-        PaymentOption::create(['code' => PaymentOption::CREDIT_CARD, 'name' => 'Credit Card']);
-        PaymentOption::create(['code' => PaymentOption::DEBIT_CARD, 'name' => 'Debit Card']);
-        PaymentOption::create(['code' => PaymentOption::JV_TRANSACTION, 'name' => 'Journal Voucher']);
+        PaymentOption::insert([
+            ['code' => PaymentOption::CASH, 'name' => 'Cash'],
+            ['code' => PaymentOption::CHEQUE, 'name' => 'Cheque'],
+            ['code' => PaymentOption::CREDIT_CARD, 'name' => 'Credit Card'],
+            ['code' => PaymentOption::DEBIT_CARD, 'name' => 'Debit Card'],
+            ['code' => PaymentOption::JV_TRANSACTION, 'name' => 'Journal Voucher'],
+        ]);
 
         SurveyQuestionType::truncate();
-        SurveyQuestionType::create(['code' => SurveyQuestionType::MULTIPLE_CHOICE, 'name' => 'Multiple Choice']);
-        SurveyQuestionType::create(['code' => SurveyQuestionType::SINGLE_CHOICE, 'name' => 'Single Choice']);
-        SurveyQuestionType::create(['code' => SurveyQuestionType::TEXT, 'name' => 'Text']);
+        SurveyQuestionType::insert([
+            ['code' => SurveyQuestionType::MULTIPLE_CHOICE, 'name' => 'Multiple Choice'],
+            ['code' => SurveyQuestionType::SINGLE_CHOICE, 'name' => 'Single Choice'],
+            ['code' => SurveyQuestionType::TEXT, 'name' => 'Text'],
+        ]);
 
         SurveySummaryActionType::truncate();
-        SurveySummaryActionType::create(['code' => SurveySummaryActionType::COMPLAINT, 'name' => 'Complaint']);
-        SurveySummaryActionType::create(['code' => SurveySummaryActionType::SUGGESTION, 'name' => 'Suggestion']);
-        SurveySummaryActionType::create(['code' => SurveySummaryActionType::POSITIVE_COMMENT, 'name' => 'Positive Comment']);
+        SurveySummaryActionType::insert([
+            ['code' => SurveySummaryActionType::COMPLAINT, 'name' => 'Complaint'],
+            ['code' => SurveySummaryActionType::SUGGESTION, 'name' => 'Suggestion'],
+            ['code' => SurveySummaryActionType::POSITIVE_COMMENT, 'name' => 'Positive Comment'],
+        ]);
 
         AppointmentStatus::truncate();
-        AppointmentStatus::create(['code' => AppointmentStatus::SCHEDULED, 'name' => 'Scheduled']);
-        AppointmentStatus::create(['code' => AppointmentStatus::ONGOING, 'name' => 'Ongoing']);
-        AppointmentStatus::create(['code' => AppointmentStatus::CLIENT_NOT_APPEARED, 'name' => 'Client Not Appeared']);
-        AppointmentStatus::create(['code' => AppointmentStatus::COMPLETED, 'name' => 'Completed']);
-        AppointmentStatus::create(['code' => AppointmentStatus::CANCELED, 'name' => 'Canceled']);
+        AppointmentStatus::insert([
+            ['code' => AppointmentStatus::SCHEDULED, 'name' => 'Scheduled'],
+            ['code' => AppointmentStatus::ONGOING, 'name' => 'Ongoing'],
+            ['code' => AppointmentStatus::CLIENT_NOT_APPEARED, 'name' => 'Client Not Appeared'],
+            ['code' => AppointmentStatus::COMPLETED, 'name' => 'Completed'],
+            ['code' => AppointmentStatus::CANCELED, 'name' => 'Canceled'],
+        ]);
 
         AppointmentPaymentStatus::truncate();
-        AppointmentPaymentStatus::create(['code' => AppointmentPaymentStatus::PAID_CASH, 'name' => 'Paid Cash']);
-        AppointmentPaymentStatus::create(['code' => AppointmentPaymentStatus::PAID_CREDIT_CARD, 'name' => 'Paid Debit Card']);
-        AppointmentPaymentStatus::create(['code' => AppointmentPaymentStatus::PAID_DEBIT_CARD, 'name' => 'Paid Credit Card']);
-        AppointmentPaymentStatus::create(['code' => AppointmentPaymentStatus::UNPAID, 'name' => 'Not Paid Yet']);
-        AppointmentPaymentStatus::create(['code' => AppointmentPaymentStatus::REFUNDED, 'name' => 'Refunded']);
+        AppointmentPaymentStatus::insert([
+            ['code' => AppointmentPaymentStatus::PAID_CASH, 'name' => 'Paid Cash'],
+            ['code' => AppointmentPaymentStatus::PAID_CREDIT_CARD, 'name' => 'Paid Debit Card'],
+            ['code' => AppointmentPaymentStatus::PAID_DEBIT_CARD, 'name' => 'Paid Credit Card'],
+            ['code' => AppointmentPaymentStatus::UNPAID, 'name' => 'Not Paid Yet'],
+            ['code' => AppointmentPaymentStatus::REFUNDED, 'name' => 'Refunded'],
+        ]);
 
         Attribute::truncate();
-        Attribute::create(['code' => Attribute::TOTAL_APPOINTMENT_SERVICES, 'name' => 'Total Appointment Services']);
-        Attribute::create(['code' => Attribute::CANCELED_APPOINTMENT_SERVICES, 'name' => 'Canceled Appointment Services']);
-        Attribute::create(['code' => Attribute::REFUNDED_APPOINTMENT_SERVICES, 'name' => 'Refunded Appointment Services']);
-        Attribute::create(['code' => Attribute::TOTAL_PURCHASED_PRODUCTS, 'name' => 'Total Purchased Products']);
-        Attribute::create(['code' => Attribute::TOTAL_PAYMENT, 'name' => 'Total Payment']);
-        Attribute::create(['code' => Attribute::OUTSTANDING_BALANCE, 'name' => 'Outstanding Balance']);
+        Attribute::insert([
+            ['code' => Attribute::TOTAL_APPOINTMENT_SERVICES, 'name' => 'Total Appointment Services'],
+            ['code' => Attribute::CANCELED_APPOINTMENT_SERVICES, 'name' => 'Canceled Appointment Services'],
+            ['code' => Attribute::REFUNDED_APPOINTMENT_SERVICES, 'name' => 'Refunded Appointment Services'],
+            ['code' => Attribute::TOTAL_PURCHASED_PRODUCTS, 'name' => 'Total Purchased Products'],
+            ['code' => Attribute::TOTAL_PAYMENT, 'name' => 'Total Payment'],
+            ['code' => Attribute::OUTSTANDING_BALANCE, 'name' => 'Outstanding Balance'],
+        ]);
     }
 }

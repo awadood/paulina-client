@@ -7,25 +7,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class EmployeeEducationLevel
+ * Class EducationLevel
  * @package App\Models
  * @author Abdul Wadood
  */
-class EmployeeEducationLevel extends AbstractLogModel
+class EducationLevel extends AbstractLogModel
 {
-    protected $fillable = ['title', 'client_id'];
+    protected $fillable = ['title', 'priority'];
 
     public $timestamps = false;
 
     // Relationships
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function client(): BelongsTo
-    {
-        return $this->belongsTo(Client::class);
-    }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany

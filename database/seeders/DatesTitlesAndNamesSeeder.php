@@ -3,12 +3,11 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\CustomerGroup;
 use App\Models\DateType;
 use App\Models\Department;
 use App\Models\Discount;
+use App\Models\EducationLevel;
 use App\Models\EmployeeDesignation;
-use App\Models\EmployeeEducationLevel;
 use App\Models\Expense;
 use App\Models\Leave;
 use App\Models\LegalDate;
@@ -41,20 +40,21 @@ class DatesTitlesAndNamesSeeder extends Seeder
 
             Department::truncate();
             EmployeeDesignation::truncate();
-            EmployeeEducationLevel::truncate();
+            EducationLevel::truncate();
             Leave::truncate();
             SalaryAllowance::truncate();
             SalaryBonus::truncate();
             SalaryDeduction::truncate();
             SalaryIncrement::truncate();
-            CustomerGroup::truncate();
             Discount::truncate();
             Expense::truncate();
 
-            DateType::create(['title' => 'ABC Hearing Date', 'client_id' => 1]);
-            DateType::create(['title' => 'Rent Date', 'client_id' => 1]);
-            DateType::create(['title' => 'Vacation Start Date', 'client_id' => 1]);
-            DateType::create(['title' => 'Vacation End Date', 'client_id' => 1]);
+            DateType::insert([
+                ['title' => 'ABC Hearing Date', 'client_id' => 1],
+                ['title' => 'Rent Date', 'client_id' => 1],
+                ['title' => 'Vacation Start Date', 'client_id' => 1],
+                ['title' => 'Vacation End Date', 'client_id' => 1],
+            ]);
 
             LegalDate::create([
                 'date' => Carbon::now()->addDays(15),
@@ -73,9 +73,21 @@ class DatesTitlesAndNamesSeeder extends Seeder
 
             // Titles
 
-            Department::create(['title' => 'Department', 'client_id' => 1]);
-            EmployeeDesignation::create(['title' => 'EmployeeDesignation', 'client_id' => 1]);
-            EmployeeEducationLevel::create(['title' => 'EmployeeEducationLevel', 'client_id' => 1]);
+            Department::insert([
+                ['title' => 'Salon', 'client_id' => 1],
+                ['title' => 'Spa', 'client_id' => 1]
+            ]);
+            EducationLevel::insert([
+                ['title' => 'Secondary', 'priority' => 1],
+                ['title' => 'High School', 'priority' => 2],
+                ['title' => 'Diploma', 'priority' => 3],
+                ['title' => 'Graduate', 'priority' => 4],
+                ['title' => 'Post Graduate', 'priority' => 5]
+            ]);
+            EmployeeDesignation::insert(
+                ['title' => 'Hair Stylist', 'client_id' => 1],
+                ['title' => 'Makeup Artist', 'client_id' => 1]
+            );
             Leave::create(['title' => 'Leave', 'allowed_leaves' => 3, 'client_id' => 1]);
             SalaryAllowance::create(['title' => 'SalaryAllowance', 'client_id' => 1]);
             SalaryBonus::create(['title' => 'SalaryBonus', 'client_id' => 1]);

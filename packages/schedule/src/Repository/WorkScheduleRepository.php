@@ -28,7 +28,7 @@ class WorkScheduleRepository extends BaseRepository implements IWorkScheduleRepo
             ->join('work_schedule_selectors', 'work_schedules.selector', '=', 'work_schedule_selectors.code')
             ->where('work_schedules.client_id', $clientId)
             ->orderBy('work_schedules.active', 'desc')
-            ->orderBy('work_schedule_selectors.priority', 'desc')
+            ->orderBy('work_schedule_selectors.priority')
             ->get();
     }
 

@@ -10,10 +10,9 @@ namespace App\Models;
  */
 class UserStatus extends AbstractModel
 {
-    public const ACTIVE = 'ACTIVE';
+    public const SYSTEM_USER = 'SYSTEM_USER';
     public const TERMINATED = 'TERMINATED';
-    public const BLOCKED_BY_ADMIN = 'BLOCKED_BY_ADMIN';
-    public const BLOCKED_BY_CLIENT = 'BLOCKED_BY_CLIENT';
+    public const BLOCKED = 'BLOCKED';
 
     protected $fillable = ['code', 'name'];
 

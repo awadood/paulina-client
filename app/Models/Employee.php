@@ -92,7 +92,7 @@ class Employee extends AbstractLogModel
      */
     public function educationLevel(): BelongsTo
     {
-        return $this->belongsTo(EmployeeEducationLevel::class, 'education_level_id');
+        return $this->belongsTo(EducationLevel::class, 'education_level_id');
     }
 
     /**
