@@ -6,6 +6,7 @@ namespace Paulina\Ems\Repository;
 use App\Models\Employee;
 use App\Repository\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 use Paulina\Ems\Repository\Contracts\IEmployeeRepository;
 
 /**
@@ -52,6 +53,19 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
             ->where('specialist', '=', true)
             ->where('active', '=', true)
             ->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function create(array $data): Employee
+    {
+        DB::beginTransaction();
+        $employee = Employee::create($data);
+        $employee->services()->sync($data['services']);
+        DB::commit();
+
+        return $employee;
     }
 
     /**

@@ -34,7 +34,7 @@ class EmployeeFactory extends Factory
             'calling_name' => $this->faker->firstName,
             'legal_designation' => Str::random(15),
             'dob' => '2022-01-01',
-            'nationality' => 'Pakistani',
+            'nationality' => 'Pakistan',
             'contact_number' => $this->faker->phoneNumber,
             'has_dependants' => false,
             'employee_number' => Str::random(5),

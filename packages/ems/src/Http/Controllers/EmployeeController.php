@@ -131,6 +131,7 @@ class EmployeeController extends Controller
             'department_id' => ['required', 'integer'],
             'education_level_id' => ['required', 'integer'],
             'designation_id' => ['required', 'integer'],
+            'services' => ['required_if:specialist,true', 'array'],
         ];
         if ($update) {
             $rules['id'] = ['required', 'integer'];
