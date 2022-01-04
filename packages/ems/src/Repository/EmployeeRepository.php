@@ -36,6 +36,7 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
     public function listSpecialists(int $clientId): Collection|static
     {
         return Employee::with('user')
+            ->with('services')
             ->where('client_id', $clientId)
             ->where('active', true)
             ->where('specialist', true)

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
+use Paulina\User\Http\Controllers\RoleController;
 use Paulina\User\Http\Controllers\UserController;
 
 /*
@@ -16,6 +17,17 @@ use Paulina\User\Http\Controllers\UserController;
 */
 
 Route::middleware(['web', 'auth'])->group(function () {
+    Route::get('/user/roles', [RoleController::class, 'index'])
+        ->name(config('permission.route.user-role-index'));
+    Route::post('/user/roles', [RoleController::class, 'store'])
+        ->name(config('permission.route.user-role-store'));
+    Route::get('/user/roles/{userRole}', [RoleController::class, 'show'])
+        ->name(config('permission.route.user-role-show'));
+    Route::put('/user/roles/{userRole}', [RoleController::class, 'update'])
+        ->name(config('permission.route.user-role-update'));
+    Route::delete('/user/roles/{userRole}', [RoleController::class, 'destroy'])
+        ->name(config('permission.route.user-role-destroy'));
+
     Route::get('/users', [UserController::class, 'index'])
         ->name(config('permission.route.user-index'));
     Route::post('/users', [UserController::class, 'store'])

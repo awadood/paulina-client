@@ -4,7 +4,9 @@ declare(strict_types=1);
 namespace Paulina\User\Providers;
 
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
+use Paulina\User\Repository\Contracts\IRoleRepository;
 use Paulina\User\Repository\Contracts\IUserRepository;
+use Paulina\User\Repository\RoleRepository;
 use Paulina\User\Repository\UserRepository;
 
 /**
@@ -22,6 +24,7 @@ class UserProvider extends BaseServiceProvider
     public function register()
     {
         $this->app->bind(IUserRepository::class, UserRepository::class);
+        $this->app->bind(IRoleRepository::class, RoleRepository::class);
     }
 
     /**

@@ -167,7 +167,7 @@ return [
      */
 
     'route' => [
-        // business owner permissions
+        // Client's permissions
         'core-config-data-index' => 'Read Configuration',
         'update-currency' => 'Change Currency',
         'update-fiscal-year-month' => 'Change Fiscal Year Month',
@@ -190,6 +190,11 @@ return [
         'client-branch-update' => 'Update Branch',
         'client-branch-destroy' => 'Delete Branch',
 
+        'user-role-index' => 'List User Roles',
+        'user-role-store' => 'Create User Role',
+        'user-role-show' => 'View User Role',
+        'user-role-update' => 'Update User Role',
+        'user-role-destroy' => 'Delete User Role',
         'service-group-index' => 'List Service Groups',
         'service-group-store' => 'Create Service Group',
         'service-group-show' => 'View Service Group',
