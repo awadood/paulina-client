@@ -54,9 +54,7 @@ class RolesAndPermissionsSeeder extends Seeder
         foreach ($usersData as $data) {
             app(PermissionRegistrar::class)->setPermissionsTeamId($data['team_id']);
             $role = Role::firstWhere('name', $data['role']);
-            foreach ($data['permissions'] as $permission) {
-                $role->givePermissionTo($permission);
-            }
+            $role->syncPermissions($data['permissions']);
 
             /** @var \App\Models\User $user */
             $user = User::firstWhere('email', $data['email']);
@@ -69,8 +67,11 @@ class RolesAndPermissionsSeeder extends Seeder
         return [
             ['team_id' => 0, 'name' => 'Super Admin' ],
             ['team_id' => 0, 'name' => 'Administrator' ],
-            ['team_id' => 1, 'name' => 'Business Owner' ],
+            ['team_id' => 0, 'name' => 'Accountant' ],
+            ['team_id' => 0, 'name' => 'Client' ],
+            ['team_id' => 1, 'name' => 'Consultant' ],
             ['team_id' => 1, 'name' => 'Manager' ],
+            ['team_id' => 1, 'name' => 'Owner' ],
             ['team_id' => 1, 'name' => 'Supervisor' ],
         ];
     }
@@ -116,10 +117,10 @@ class RolesAndPermissionsSeeder extends Seeder
     private function dummyUsers(): array
     {
         return [
-            10 => [
+            [
                 'email' => 'client@gmail.com',
-                'role' => 'Business Owner',
-                'team_id' => '1',
+                'role' => 'Client',
+                'team_id' => 0,
                 'permissions' => [
                     config('permission.route.update-currency'),
                     config('permission.route.update-fiscal-year-month'),
@@ -330,7 +331,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
                 ],
             ],
-            11 => [
+            [
                 'email' => 'employee@gmail.com',
                 'role' => 'Manager',
                 'team_id' => '1',

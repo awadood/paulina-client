@@ -62,29 +62,6 @@ class CreateSasTables extends Migration
             $table->boolean('active')->default(true);
             $table->text('notes')->nullable();
         });
-        Schema::create('packages', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('name');
-            $table->smallInteger('duration');
-            $table->unsignedBigInteger('modified_by');
-            $table->timestamps();
-
-            $table->foreign('modified_by')->references('id')->on('users');
-        });
-        Schema::create('clients', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('name');
-            $table->string('contact_person');
-            $table->string('contact_number');
-            $table->timestamp('package_expiry')->useCurrent();
-            $table->text('notes')->nullable();
-            $table->unsignedBigInteger('package_id');
-            $table->unsignedBigInteger('user_id');
-            $table->timestamps();
-
-            $table->foreign('package_id')->references('id')->on('packages');
-            $table->foreign('user_id')->references('id')->on('users');
-        });
         Schema::create('logins', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->timestamp('login_at');
@@ -94,30 +71,6 @@ class CreateSasTables extends Migration
             $table->index('user_id');
 
             $table->foreign('user_id')->references('id')->on('users');
-        });
-        Schema::create('client_branches', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('name');
-            $table->string('office');
-            $table->string('street');
-            $table->string('postcode');
-            $table->string('city');
-            $table->string('country_code');
-            $table->string('phone_number');
-            $table->boolean('active')->default(true);
-            $table->unsignedBigInteger('client_id');
-            $table->timestamps();
-
-            $table->foreign('client_id')->references('id')->on('clients');
-        });
-        Schema::create('client_renewals', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->date('from_date');
-            $table->date('to_date');
-            $table->unsignedBigInteger('client_id');
-            $table->timestamps();
-
-            $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('core_config_data', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -1165,7 +1118,6 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('customers');
         Schema::dropIfExists('customer_groups');
         Schema::dropIfExists('countries');
-        Schema::dropIfExists('client_renewals');
         Schema::dropIfExists('logins');
         Schema::dropIfExists('employee_documents');
         Schema::dropIfExists('employee_dates');
@@ -1196,15 +1148,12 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('leaves');
         Schema::dropIfExists('date_types');
         Schema::dropIfExists('document_types');
-        Schema::dropIfExists('client_branches');
         Schema::dropIfExists('services');
         Schema::dropIfExists('income_sources');
         Schema::dropIfExists('service_groups');
         Schema::dropIfExists('notifications');
         Schema::dropIfExists('core_config_data');
         Schema::dropIfExists('core_config');
-        Schema::dropIfExists('clients');
-        Schema::dropIfExists('packages');
         Schema::dropIfExists('attributes');
         Schema::dropIfExists('payment_options');
         Schema::dropIfExists('promotion_statuses');

@@ -10,7 +10,7 @@ namespace App\Models;
  */
 class Package extends AbstractLogModel
 {
-    protected $fillable = ['name', 'modified_by'];
+    protected $fillable = ['name'];
 
     /**
      * @inheritDoc

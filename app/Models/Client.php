@@ -19,7 +19,6 @@ class Client extends AbstractLogModel
         'contact_number',
         'package_expiry',
         'package_id',
-        'user_id',
     ];
 
     // Relationships
@@ -33,11 +32,11 @@ class Client extends AbstractLogModel
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function user(): BelongsTo
+    public function users(): HasMany
     {
-        return $this->belongsTo(User::class);
+        return $this->hasMany(User::class);
     }
 
     /**

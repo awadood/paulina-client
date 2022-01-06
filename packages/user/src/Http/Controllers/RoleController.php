@@ -8,6 +8,7 @@ use App\Models\IncomeSource;
 use Illuminate\Http\JsonResponse;
 use Paulina\User\Repository\Contracts\IRoleRepository;
 use Paulina\User\Transformers\RoleTransformer;
+use Spatie\Permission\Models\Role;
 
 /**
  * Class RoleController
@@ -52,7 +53,7 @@ class RoleController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param \App\Models\Role $role
+     * @param \Spatie\Permission\Models\Role $role
      * @return \Illuminate\Http\JsonResponse
      */
     public function show(Role $role): JsonResponse
@@ -61,7 +62,7 @@ class RoleController extends Controller
     }
 
     /**
-     * @param \App\Models\Role $role
+     * @param \Spatie\Permission\Models\Role $role
      * @return \Illuminate\Http\JsonResponse
      */
     public function update(Role $role): JsonResponse
@@ -76,7 +77,7 @@ class RoleController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param \App\Models\Role $role
+     * @param \Spatie\Permission\Models\Role $role
      * @return \Illuminate\Http\JsonResponse
      * @throws \Exception
      */

@@ -7,7 +7,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Class CreateUsersTable
+ * Class CreateUsersTables
  * @author Abdul Wadood
  */
 class CreateUsersTable extends Migration
@@ -37,11 +37,14 @@ class CreateUsersTable extends Migration
             $table->timestamp('notification_viewed_at')->default(Carbon::now()->subDays(2));
             $table->string('user_status_reason')->nullable();
             $table->string('user_status_code');
+            $table->boolean('is_client')->default(false);
+            $table->unsignedBigInteger('client_id')->nullable();
             $table->timestamps();
 
             $table->unique('email');
 
             $table->foreign('user_status_code')->references('code')->on('user_statuses');
+            $table->foreign('client_id')->references('id')->on('clients');
         });
 
         Schema::create('password_resets', function (Blueprint $table) {
@@ -58,8 +61,8 @@ class CreateUsersTable extends Migration
      */
     public function down()
     {
+        Schema::dropIfExists('password_resets');
         Schema::dropIfExists('users');
         Schema::dropIfExists('user_statuses');
-        Schema::dropIfExists('password_resets');
     }
 }

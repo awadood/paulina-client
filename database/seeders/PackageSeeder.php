@@ -25,7 +25,6 @@ class PackageSeeder extends Seeder
         Package::create([
             'name' => 'Trial Version',
             'duration' => 15,
-            'modified_by' => 1,
         ]);
     }
 }

@@ -32,7 +32,7 @@ class LoginResponse implements LoginResponseContract
             session(['client_id' => $user->client?->id]);
 
             //as it is needed to load permissions in transformer therefore we are setting team id.
-            $teamId = $user->client ? $user->client->id : 0;
+            $teamId = $user->is_client || !$user->client ? 0 : $user->client->id;
             app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId($teamId);
 
             return response()->json([

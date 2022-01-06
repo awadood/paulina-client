@@ -34,7 +34,6 @@ class ClientSeeder extends Seeder
                 'contact_number' => '923001234567',
                 'package_expiry' => Carbon::now(),
                 'package_id' => 1,
-                'user_id' => 3,
             ]);
 
             ClientBranch::create([
@@ -55,7 +54,6 @@ class ClientSeeder extends Seeder
                 'contact_number' => '923001234567',
                 'package_expiry' => Carbon::now(),
                 'package_id' => 1,
-                'user_id' => 5,
             ]);
 
             ProductStock::create(['title' => 'Default', 'client_id' => 1]);

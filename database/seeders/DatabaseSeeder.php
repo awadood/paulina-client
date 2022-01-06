@@ -19,13 +19,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call(UserTableSeeder::class);
-        $this->call(CoaTablesSeeder::class);
         $this->call(CoreConfigSeeder::class);
         $this->call(AllStatusesSeeder::class);
-        $this->call(RolesAndPermissionsSeeder::class);
         $this->call(PackageSeeder::class);
         $this->call(ClientSeeder::class);
+        $this->call(UserTableSeeder::class);
+        $this->call(CoaTablesSeeder::class);
+        $this->call(RolesAndPermissionsSeeder::class);
         $this->call(DatesTitlesAndNamesSeeder::class);
         $this->call(WorkScheduleSeeder::class);
         $this->call(ProductSeeder::class);

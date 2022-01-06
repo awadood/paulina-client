@@ -30,17 +30,17 @@ class UserTableSeeder extends Seeder
         $this->seedUserStatuses();
 
         $users = [
-            ['name' => 'Abdul Wadood', 'email' => 'awadoodraj@gmail.com'],
-            ['name' => 'Paulina Godlewska', 'email' => 'paulina.godlewska@gmail.com'],
+            ['name' => 'Abdul Wadood', 'email' => 'awadoodraj@gmail.com', 'client_id' => null],
+            ['name' => 'Paulina Godlewska', 'email' => 'paulina.godlewska@gmail.com', 'client_id' => null],
         ];
         $this->seedUsers($users);
 
         if (env('APP_ENV') !== 'production') {
             $users = [
-                ['name' => 'Client Dev', 'email' => 'client@gmail.com'],
-                ['name' => 'Employee Dev', 'email' => 'employee@gmail.com'],
-                ['name' => 'Client Dev2', 'email' => 'client2@gmail.com'],
-                ['name' => 'Employee Dev2', 'email' => 'employee2@gmail.com'],
+                ['name' => 'Client Dev', 'email' => 'client@gmail.com', 'is_client' => true, 'client_id' => 1],
+                ['name' => 'Employee Dev', 'email' => 'employee@gmail.com', 'client_id' => 1],
+                ['name' => 'Client Dev2', 'email' => 'client2@gmail.com', 'is_client' => true, 'client_id' => 2],
+                ['name' => 'Employee Dev2', 'email' => 'employee2@gmail.com', 'client_id' => 2],
             ];
             $this->seedUsers($users);
 
@@ -68,8 +68,9 @@ class UserTableSeeder extends Seeder
     private function seedUsers($users)
     {
         $password = Hash::make('password');
+        $data = [];
         foreach ($users as $user) {
-            User::create([
+            $data[] = [
                 'name' => $user['name'],
                 'email' => $user['email'],
                 'password' => $password,
@@ -77,7 +78,10 @@ class UserTableSeeder extends Seeder
                 'remember_token' => Str::random(10),
                 'user_status_code' => UserStatus::SYSTEM_USER,
                 'user_status_reason' => 'dummy users for development purpose',
-            ]);
+                'is_client' => $user['is_client'] ?? false,
+                'client_id' => $user['client_id'],
+            ];
         }
+        User::insert($data);
     }
 }

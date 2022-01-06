@@ -6,9 +6,7 @@ namespace Paulina\User\Transformers;
 use App\Models\User;
 use App\Repository\Contracts\ICoreConfigDataRepository;
 use App\Transformers\ClientTransformer;
-use App\Transformers\PermissionTransformer;
 use Carbon\Carbon;
-use Illuminate\Support\Arr;
 use League\Fractal\TransformerAbstract;
 use Paulina\Ems\Transformers\DepartmentTransformer;
 use Paulina\Ems\Transformers\DesignationTransformer;
@@ -33,10 +31,7 @@ class UserTransformer extends TransformerAbstract
      */
     public function transform(User $user): array
     {
-        $permissions = Arr::collapse(fractal($user->getAllPermissions(), PermissionTransformer::class)->toArray());
-        $coreConfigData = $this->repository->getCoreConfigData($user->client->id);
-
-        return [
+        $data = [
             'id' => $user->id,
             'name' => $user->name,
             'email' => $user->email,
@@ -46,14 +41,18 @@ class UserTransformer extends TransformerAbstract
             'status_reason' => $user->user_status_reason,
             'member_since' => (new Carbon($user->created_at))->toDateTimeString(),
             'role_name' => $user->roles->first()->name,
+            'permissions' => $user->getAllPermissions()->pluck('name'),
             'avatar' => '',
-
-            'client' => fractal($user->client, ClientTransformer::class)->toArray(),
-            'config' => $coreConfigData,
-            'permissions' => $permissions,
-            'departments' => fractal($user->client->departments, DepartmentTransformer::class)->toArray(),
-            'designations' => fractal($user->client->employeeDesignations, DesignationTransformer::class)->toArray(),
-
         ];
+
+        if ($user->client) {
+            $data['client'] = fractal($user->client, ClientTransformer::class)->toArray();
+            $data['config'] = $this->repository->getCoreConfigData($user->client->id);
+            $data['departments'] = fractal($user->client->departments, DepartmentTransformer::class)->toArray();
+            $data['designations'] =
+                fractal($user->client->employeeDesignations, DesignationTransformer::class)->toArray();
+        }
+
+        return $data;
     }
 }
