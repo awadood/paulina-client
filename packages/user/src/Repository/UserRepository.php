@@ -22,7 +22,10 @@ class UserRepository extends BaseRepository implements IUserRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return User::where('client_id', $clientId)->orderBy('name')->get();
+        return User::with('roles')
+            ->where('client_id', $clientId)
+            ->where('is_client', false)
+            ->orderBy('name')->get();
     }
 
     /**

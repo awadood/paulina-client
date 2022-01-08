@@ -31,7 +31,7 @@ class RoleController extends Controller
      */
     public function index(): JsonResponse
     {
-        $roles = $this->repository->list((int) session('client_id'));
+        $roles = $this->repository->list((int) session('client_id'), auth()->id());
         return response()->json(fractal()->collection($roles)->transformWith(new RoleTransformer())->toArray());
     }
 

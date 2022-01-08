@@ -72,7 +72,6 @@ class RolesAndPermissionsSeeder extends Seeder
             ['team_id' => 0, 'name' => 'Accountant' ],
             ['team_id' => null, 'name' => 'Client' ],
             ['team_id' => 1, 'name' => 'Manager' ],
-            ['team_id' => 1, 'name' => 'Owner' ],
             ['team_id' => 1, 'name' => 'Supervisor' ],
         ];
     }

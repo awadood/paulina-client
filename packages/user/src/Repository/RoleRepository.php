@@ -20,7 +20,7 @@ class RoleRepository extends BaseRepository implements IRoleRepository
     /**
      * @inheritDoc
      */
-    public function list(int $clientId): Collection|static
+    public function list(int $clientId, int $userId): Collection|static
     {
         return Role::where('team_id', $clientId)->orderBy('name')->get();
     }

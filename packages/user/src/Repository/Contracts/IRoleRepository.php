@@ -15,9 +15,11 @@ use Spatie\Permission\Models\Role;
 interface IRoleRepository extends IBaseRepository
 {
     /**
+     * @param int $clientId
+     * @param int $userId
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function list(int $clientId): Collection|static;
+    public function list(int $clientId, int $userId): Collection|static;
 
     /**
      * @param \Spatie\Permission\Models\Role $role

@@ -49,7 +49,6 @@ class User extends Authenticatable
         'remember_token',
         'audit_trail_viewed_at',
         'notification_viewed_at',
-        'active',
         'user_status_reason',
         'user_status_code',
         'client_id'
