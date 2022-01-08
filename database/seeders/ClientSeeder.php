@@ -28,12 +28,20 @@ class ClientSeeder extends Seeder
             Client::truncate();
             ProductStock::truncate();
 
-            Client::create([
-                'name' => 'Client Dev',
-                'contact_person' => 'Client',
-                'contact_number' => '923001234567',
-                'package_expiry' => Carbon::now(),
-                'package_id' => 1,
+            Client::insert([
+                [
+                    'name' => 'Client Dev 1',
+                    'contact_person' => 'Client1',
+                    'contact_number' => '923001234567',
+                    'package_expiry' => Carbon::now(),
+                    'package_id' => 1,
+                ], [
+                    'name' => 'Client Dev 2',
+                    'contact_person' => 'Client2',
+                    'contact_number' => '923001234567',
+                    'package_expiry' => Carbon::now(),
+                    'package_id' => 1,
+                ]
             ]);
 
             ClientBranch::create([
@@ -48,16 +56,10 @@ class ClientSeeder extends Seeder
                 'client_id' => 1,
             ]);
 
-            Client::create([
-                'name' => 'Client Dev2',
-                'contact_person' => 'Client',
-                'contact_number' => '923001234567',
-                'package_expiry' => Carbon::now(),
-                'package_id' => 1,
+            ProductStock::insert([
+                ['title' => 'Default', 'client_id' => 1],
+                ['title' => 'Default', 'client_id' => 2],
             ]);
-
-            ProductStock::create(['title' => 'Default', 'client_id' => 1]);
-            ProductStock::create(['title' => 'Default', 'client_id' => 2]);
         }
     }
 }

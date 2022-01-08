@@ -79,8 +79,8 @@ class Handler extends ExceptionHandler
                         }
                         return response()->json($validationMessages, $e->status);
                     default:
-                        return response()->json($e, 500);
-                        //return null;
+                        //return response()->json($e, 500);
+                        return null;
                 }
             }
         });

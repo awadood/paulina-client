@@ -35,7 +35,7 @@ Route::middleware(['web', 'auth'])->group(function () {
 |
 */
 
-Route::middleware(['web', 'auth', 'role:Super Admin|Client'])->group(function () {
+Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/get/config', [CoreConfigDataController::class, 'index'])
         ->name(config('permission.route.client.core-config-data-index'));
     Route::post('/update/currency', [CoreConfigDataController::class, 'updateCurrency'])

@@ -45,7 +45,7 @@ class UserTransformer extends TransformerAbstract
             'avatar' => '',
         ];
 
-        if ($user->client) {
+        if ($user->is_client) {
             $data['client'] = fractal($user->client, ClientTransformer::class)->toArray();
             $data['config'] = $this->repository->getCoreConfigData($user->client->id);
             $data['departments'] = fractal($user->client->departments, DepartmentTransformer::class)->toArray();

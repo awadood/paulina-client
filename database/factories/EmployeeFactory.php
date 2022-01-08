@@ -55,7 +55,7 @@ class EmployeeFactory extends Factory
             'user_id' => 4,
             'registered_by' => 3,
             'modified_by' => 3,
-            'client_id' => 1,
+            'client_id' => $this->faker->randomDigit() % 2 + 1,
         ];
     }
 }
