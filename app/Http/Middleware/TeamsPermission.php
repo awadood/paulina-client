@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use Spatie\Permission\PermissionRegistrar;
+
 /**
  * it sets the team id globally so the roles and permissions can be accessed.
  * @author Abdul Wadood
@@ -19,8 +21,7 @@ class TeamsPermission
         $user = auth()->user();
         if (!empty($user)) {
             // session value set on login
-            $teamId = $user->client ? $user->client->id : 0;
-            app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId($teamId);
+            app(PermissionRegistrar::class)->setPermissionsTeamId($user->client_id ?? 0);
         }
 
         // other custom ways to get team_id

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -30,7 +31,8 @@ class RolesAndPermissionsSeeder extends Seeder
         Permission::truncate();
 
         //create permissions
-        Permission::insert(collect(config('permission.route'))->map(function ($permission) {
+        $allPermissions = Arr::collapse(config('permission.route'));
+        Permission::insert(collect($allPermissions)->map(function ($permission) {
             return ['name' => $permission, 'guard_name' => 'web'];
         })->toArray());
 
@@ -68,7 +70,7 @@ class RolesAndPermissionsSeeder extends Seeder
             ['team_id' => 0, 'name' => 'Super Admin' ],
             ['team_id' => 0, 'name' => 'Administrator' ],
             ['team_id' => 0, 'name' => 'Accountant' ],
-            ['team_id' => 0, 'name' => 'Client' ],
+            ['team_id' => 1, 'name' => 'Client' ],
             ['team_id' => 1, 'name' => 'Consultant' ],
             ['team_id' => 1, 'name' => 'Manager' ],
             ['team_id' => 1, 'name' => 'Owner' ],
@@ -120,8 +122,9 @@ class RolesAndPermissionsSeeder extends Seeder
             [
                 'email' => 'client@gmail.com',
                 'role' => 'Client',
-                'team_id' => 0,
-                'permissions' => [
+                'team_id' => 1,
+                'permissions' => config('permission.route.client'),
+                'permissionss' => [
                     config('permission.route.update-currency'),
                     config('permission.route.update-fiscal-year-month'),
                     config('permission.route.update-month-closing-date'),
@@ -141,6 +144,16 @@ class RolesAndPermissionsSeeder extends Seeder
                     config('permission.route.client-branch-update'),
                     config('permission.route.client-branch-destroy'),
 
+                    config('permission.route.user-index'),
+                    config('permission.route.user-store'),
+                    config('permission.route.user-show'),
+                    config('permission.route.user-update'),
+                    config('permission.route.user-destroy'),
+                    config('permission.route.user-role-index'),
+                    config('permission.route.user-role-store'),
+                    config('permission.route.user-role-show'),
+                    config('permission.route.user-role-update'),
+                    config('permission.route.user-role-destroy'),
                     config('permission.route.service-group-index'),
                     config('permission.route.service-group-store'),
                     config('permission.route.service-group-show'),
@@ -335,7 +348,13 @@ class RolesAndPermissionsSeeder extends Seeder
                 'email' => 'employee@gmail.com',
                 'role' => 'Manager',
                 'team_id' => '1',
-                'permissions' => [],
+                'permissions' => [
+                    config('permission.route.update-currency'),
+                    config('permission.route.update-fiscal-year-month'),
+                    config('permission.route.update-month-closing-date'),
+                    config('permission.route.update-time-slot-length'),
+                    config('permission.route.update-time-zone'),
+                ],
             ],
         ];
     }

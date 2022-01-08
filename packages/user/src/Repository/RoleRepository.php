@@ -22,7 +22,7 @@ class RoleRepository extends BaseRepository implements IRoleRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Role::where('client_id', $clientId)->orderBy('name')->get();
+        return Role::where('team_id', $clientId)->orderBy('name')->get();
     }
 
     /**

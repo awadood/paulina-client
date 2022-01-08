@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Laravel\Fortify\Contracts\LoginResponse as LoginResponseContract;
 use Paulina\User\Transformers\UserTransformer;
+use Spatie\Permission\PermissionRegistrar;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -32,8 +33,7 @@ class LoginResponse implements LoginResponseContract
             session(['client_id' => $user->client?->id]);
 
             //as it is needed to load permissions in transformer therefore we are setting team id.
-            $teamId = $user->is_client || !$user->client ? 0 : $user->client->id;
-            app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId($teamId);
+            app(PermissionRegistrar::class)->setPermissionsTeamId($user->client_id ?? 0);
 
             return response()->json([
                 'user' => fractal($user, UserTransformer::class)->toArray(),
