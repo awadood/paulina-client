@@ -17,13 +17,13 @@ use Paulina\Dcs\Http\Controllers\DocTypeController;
 
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/document/types', [DocTypeController::class, 'index'])
-        ->name(config('permission.route.document-type-index'));
+        ->name(config('permission.route.client.document-type-index'));
     Route::post('/document/types', [DocTypeController::class, 'store'])
-        ->name(config('permission.route.document-type-store'));
+        ->name(config('permission.route.client.document-type-store'));
     Route::get('/document/types/{documentType}', [DocTypeController::class, 'show'])
-        ->name(config('permission.route.document-type-show'));
+        ->name(config('permission.route.client.document-type-show'));
     Route::put('/document/types/{documentType}', [DocTypeController::class, 'update'])
-        ->name(config('permission.route.document-type-update'));
+        ->name(config('permission.route.client.document-type-update'));
     Route::delete('/document/types/{documentType}', [DocTypeController::class, 'destroy'])
-        ->name(config('permission.route.document-type-destroy'));
+        ->name(config('permission.route.client.document-type-destroy'));
 });

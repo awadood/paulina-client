@@ -18,17 +18,17 @@ use Paulina\Schedule\Http\Controllers\WorkScheduleController;
 Route::middleware(['web', 'auth'])->group(function () {
     Route::middleware(['web', 'auth'])->group(function () {
         Route::get('/schedules', [WorkScheduleController::class, 'index'])
-            ->name(config('permission.route.schedule-index'));
+            ->name(config('permission.route.client.schedule-index'));
         Route::post('/schedules', [WorkScheduleController::class, 'store'])
-            ->name(config('permission.route.schedule-store'));
+            ->name(config('permission.route.client.schedule-store'));
         Route::get('/schedules/{schedule}', [WorkScheduleController::class, 'show'])
-            ->name(config('permission.route.schedule-show'));
+            ->name(config('permission.route.client.schedule-show'));
         Route::put('/schedules/{schedule}', [WorkScheduleController::class, 'update'])
-            ->name(config('permission.route.schedule-update'));
+            ->name(config('permission.route.client.schedule-update'));
         Route::delete('/schedules/{schedule}', [WorkScheduleController::class, 'destroySchedule'])
-            ->name(config('permission.route.schedule-destroy'));
+            ->name(config('permission.route.client.schedule-destroy'));
 
         Route::get('/schedules/hours/timeline', [WorkScheduleController::class, 'timeline'])
-            ->name(config('permission.route.schedule-hour-timeline'));
+            ->name(config('permission.route.client.schedule-hour-timeline'));
     });
 });

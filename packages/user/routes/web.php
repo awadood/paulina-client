@@ -18,24 +18,24 @@ use Paulina\User\Http\Controllers\UserController;
 
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/user/roles', [RoleController::class, 'index'])
-        ->name(config('permission.route.user-role-index'));
+        ->name(config('permission.route.client.user-role-index'));
     Route::post('/user/roles', [RoleController::class, 'store'])
-        ->name(config('permission.route.user-role-store'));
+        ->name(config('permission.route.client.user-role-store'));
     Route::get('/user/roles/{userRole}', [RoleController::class, 'show'])
-        ->name(config('permission.route.user-role-show'));
+        ->name(config('permission.route.client.user-role-show'));
     Route::put('/user/roles/{userRole}', [RoleController::class, 'update'])
-        ->name(config('permission.route.user-role-update'));
+        ->name(config('permission.route.client.user-role-update'));
     Route::delete('/user/roles/{userRole}', [RoleController::class, 'destroy'])
-        ->name(config('permission.route.user-role-destroy'));
+        ->name(config('permission.route.client.user-role-destroy'));
 
     Route::get('/users', [UserController::class, 'index'])
-        ->name(config('permission.route.user-index'));
+        ->name(config('permission.route.client.user-index'));
     Route::post('/users', [UserController::class, 'store'])
-        ->name(config('permission.route.user-store'));
+        ->name(config('permission.route.client.user-store'));
     Route::get('/users/{user}', [UserController::class, 'show'])
-        ->name(config('permission.route.user-show'));
+        ->name(config('permission.route.client.user-show'));
     Route::put('/users/{user}', [UserController::class, 'update'])
-        ->name(config('permission.route.user-update'));
+        ->name(config('permission.route.client.user-update'));
     Route::delete('/users/{user}', [UserController::class, 'destroy'])
-        ->name(config('permission.route.user-destroy'));
+        ->name(config('permission.route.client.user-destroy'));
 });

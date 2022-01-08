@@ -18,24 +18,24 @@ use Paulina\Promotion\Http\Controllers\PromotionController;
 
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/promotions', [PromotionController::class, 'index'])
-        ->name(config('permission.route.promotion-index'));
+        ->name(config('permission.route.client.promotion-index'));
     Route::post('/promotions', [PromotionController::class, 'store'])
-        ->name(config('permission.route.promotion-store'));
+        ->name(config('permission.route.client.promotion-store'));
     Route::get('/promotions/{promotion}', [PromotionController::class, 'show'])
-        ->name(config('permission.route.promotion-show'));
+        ->name(config('permission.route.client.promotion-show'));
     Route::put('/promotions/{promotion}', [PromotionController::class, 'update'])
-        ->name(config('permission.route.promotion-update'));
+        ->name(config('permission.route.client.promotion-update'));
     Route::delete('/promotions/{promotion}', [PromotionController::class, 'destroy'])
-        ->name(config('permission.route.promotion-destroy'));
+        ->name(config('permission.route.client.promotion-destroy'));
 
     Route::get('/coupons', [CouponController::class, 'index'])
-        ->name(config('permission.route.coupon-index'));
+        ->name(config('permission.route.client.coupon-index'));
     Route::post('/coupons', [CouponController::class, 'store'])
-        ->name(config('permission.route.coupon-store'));
+        ->name(config('permission.route.client.coupon-store'));
     Route::get('/coupons/{coupon}', [CouponController::class, 'show'])
-        ->name(config('permission.route.coupon-show'));
+        ->name(config('permission.route.client.coupon-show'));
     Route::put('/coupons/{coupon}', [CouponController::class, 'update'])
-        ->name(config('permission.route.coupon-update'));
+        ->name(config('permission.route.client.coupon-update'));
     Route::delete('/coupons/{coupon}', [CouponController::class, 'destroy'])
-        ->name(config('permission.route.coupon-destroy'));
+        ->name(config('permission.route.client.coupon-destroy'));
 });

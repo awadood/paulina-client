@@ -18,24 +18,24 @@ use Paulina\Service\Http\Controllers\ServiceGroupController;
 
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/service/groups', [ServiceGroupController::class, 'index'])
-        ->name(config('permission.route.service-group-index'));
+        ->name(config('permission.route.client.service-group-index'));
     Route::post('/service/groups', [ServiceGroupController::class, 'store'])
-        ->name(config('permission.route.service-group-store'));
+        ->name(config('permission.route.client.service-group-store'));
     Route::get('/service/groups/{serviceGroup}', [ServiceGroupController::class, 'show'])
-        ->name(config('permission.route.service-group-show'));
+        ->name(config('permission.route.client.service-group-show'));
     Route::put('/service/groups/{serviceGroup}', [ServiceGroupController::class, 'update'])
-        ->name(config('permission.route.service-group-update'));
+        ->name(config('permission.route.client.service-group-update'));
     Route::delete('/service/groups/{serviceGroup}', [ServiceGroupController::class, 'destroy'])
-        ->name(config('permission.route.service-group-destroy'));
+        ->name(config('permission.route.client.service-group-destroy'));
 
     Route::get('/services', [ServiceController::class, 'index'])
-        ->name(config('permission.route.service-index'));
+        ->name(config('permission.route.client.service-index'));
     Route::post('/services', [ServiceController::class, 'store'])
-        ->name(config('permission.route.service-store'));
+        ->name(config('permission.route.client.service-store'));
     Route::get('/services/{service}', [ServiceController::class, 'show'])
-        ->name(config('permission.route.service-show'));
+        ->name(config('permission.route.client.service-show'));
     Route::put('/services/{service}', [ServiceController::class, 'update'])
-        ->name(config('permission.route.service-update'));
+        ->name(config('permission.route.client.service-update'));
     Route::delete('/services/{service}', [ServiceController::class, 'destroy'])
-        ->name(config('permission.route.service-destroy'));
+        ->name(config('permission.route.client.service-destroy'));
 });

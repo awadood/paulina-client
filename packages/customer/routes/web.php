@@ -18,24 +18,24 @@ use Paulina\Customer\Http\Controllers\CustomerGroupController;
 
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/customer/groups', [CustomerGroupController::class, 'index'])
-        ->name(config('permission.route.customer-group-index'));
+        ->name(config('permission.route.client.customer-group-index'));
     Route::post('/customer/groups', [CustomerGroupController::class, 'store'])
-        ->name(config('permission.route.customer-group-store'));
+        ->name(config('permission.route.client.customer-group-store'));
     Route::get('/customer/groups/{customerGroup}', [CustomerGroupController::class, 'show'])
-        ->name(config('permission.route.customer-group-show'));
+        ->name(config('permission.route.client.customer-group-show'));
     Route::put('/customer/groups/{customerGroup}', [CustomerGroupController::class, 'update'])
-        ->name(config('permission.route.customer-group-update'));
+        ->name(config('permission.route.client.customer-group-update'));
     Route::delete('/customer/groups/{customerGroup}', [CustomerGroupController::class, 'destroy'])
-        ->name(config('permission.route.customer-group-destroy'));
+        ->name(config('permission.route.client.customer-group-destroy'));
 
     Route::get('/customers', [CustomerController::class, 'index'])
-        ->name(config('permission.route.customer-index'));
+        ->name(config('permission.route.client.customer-index'));
     Route::post('/customers', [CustomerController::class, 'store'])
-        ->name(config('permission.route.customer-store'));
+        ->name(config('permission.route.client.customer-store'));
     Route::get('/customers/{customer}', [CustomerController::class, 'show'])
-        ->name(config('permission.route.customer-show'));
+        ->name(config('permission.route.client.customer-show'));
     Route::put('/customers/{customer}', [CustomerController::class, 'update'])
-        ->name(config('permission.route.customer-update'));
+        ->name(config('permission.route.client.customer-update'));
     Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])
-        ->name(config('permission.route.customer-destroy'));
+        ->name(config('permission.route.client.customer-destroy'));
 });

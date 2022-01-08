@@ -17,13 +17,13 @@ use Paulina\Expense\Http\Controllers\ExpenseController;
 
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/expenses', [ExpenseController::class, 'index'])
-        ->name(config('permission.route.expense-index'));
+        ->name(config('permission.route.client.expense-index'));
     Route::post('/expenses', [ExpenseController::class, 'store'])
-        ->name(config('permission.route.expense-store'));
+        ->name(config('permission.route.client.expense-store'));
     Route::get('/expenses/{expense}', [ExpenseController::class, 'show'])
-        ->name(config('permission.route.expense-show'));
+        ->name(config('permission.route.client.expense-show'));
     Route::put('/expenses/{expense}', [ExpenseController::class, 'update'])
-        ->name(config('permission.route.expense-update'));
+        ->name(config('permission.route.client.expense-update'));
     Route::delete('/expenses/{expense}', [ExpenseController::class, 'destroy'])
-        ->name(config('permission.route.expense-destroy'));
+        ->name(config('permission.route.client.expense-destroy'));
 });
