@@ -25,7 +25,9 @@ class UserRepository extends BaseRepository implements IUserRepository
         return User::with('roles')
             ->where('client_id', $clientId)
             ->where('is_client', false)
-            ->orderBy('name')->get();
+            ->orderBy('user_status_code', 'desc')
+            ->orderBy('name')
+            ->get();
     }
 
     /**

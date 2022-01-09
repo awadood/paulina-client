@@ -21,11 +21,11 @@ Route::middleware(['web', 'auth'])->group(function () {
         ->name(config('permission.route.client.user-role-index'));
     Route::post('/user/roles', [RoleController::class, 'store'])
         ->name(config('permission.route.client.user-role-store'));
-    Route::get('/user/roles/{userRole}', [RoleController::class, 'show'])
+    Route::get('/user/roles/{role}', [RoleController::class, 'show'])
         ->name(config('permission.route.client.user-role-show'));
-    Route::put('/user/roles/{userRole}', [RoleController::class, 'update'])
+    Route::put('/user/roles/{role}', [RoleController::class, 'update'])
         ->name(config('permission.route.client.user-role-update'));
-    Route::delete('/user/roles/{userRole}', [RoleController::class, 'destroy'])
+    Route::delete('/user/roles/{role}', [RoleController::class, 'destroy'])
         ->name(config('permission.route.client.user-role-destroy'));
 
     Route::get('/users', [UserController::class, 'index'])

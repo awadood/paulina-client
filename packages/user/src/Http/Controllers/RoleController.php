@@ -43,9 +43,8 @@ class RoleController extends Controller
     public function store(): JsonResponse
     {
         $data = $this->validatedData();
-        $data['client_id'] = session('client_id');
 
-        $role = $this->repository->create($data);
+        $role = $this->repository->registerNewRole(session('client_id'), $data);
 
         return response()->json(fractal()->item($role)->transformWith(new RoleTransformer())->toArray(), 201);
     }
@@ -75,20 +74,6 @@ class RoleController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
-     *
-     * @param \Spatie\Permission\Models\Role $role
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \Exception
-     */
-    public function destroy(Role $role): JsonResponse
-    {
-        $this->repository->disableIfNotDestroy($role);
-
-        return response()->json([], 204);
-    }
-
-    /**
      * provides with the data after applying all validations.
      * @param bool $update if it is an update request.
      * @return array
@@ -97,15 +82,10 @@ class RoleController extends Controller
     {
         $rules = [
             'name' => ['required', 'string', 'max:255'],
-            'retail_price' => ['required', 'numeric'],
-            'cost_price' => ['required', 'numeric'],
-            'commission' => ['required', 'numeric'],
-            'notes' => ['nullable', 'string', 'max:255'],
-            'income_source_code' => ['required', 'in:'.IncomeSource::SALON.','.IncomeSource::SPA],
-            'group_id' => ['required', 'integer'],
+            'permissions' => ['array'],
         ];
         if ($update) {
-            $rules['active'] = ['required'];
+            $rules['id'] = ['required', 'integer'];
         }
         return request()->validate($rules);
     }

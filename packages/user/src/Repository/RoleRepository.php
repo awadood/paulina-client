@@ -3,8 +3,9 @@ declare(strict_types=1);
 
 namespace Paulina\User\Repository;
 
-use App\Repository\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Paulina\User\Repository\Contracts\IRoleRepository;
 use Spatie\Permission\Models\Role;
 
@@ -13,7 +14,7 @@ use Spatie\Permission\Models\Role;
  * @package Paulina\Role\Repository
  * @author Abdul Wadood
  */
-class RoleRepository extends BaseRepository implements IRoleRepository
+class RoleRepository implements IRoleRepository
 {
     protected string $model = Role::class;
 
@@ -23,6 +24,18 @@ class RoleRepository extends BaseRepository implements IRoleRepository
     public function list(int $clientId, int $userId): Collection|static
     {
         return Role::where('team_id', $clientId)->orderBy('name')->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function registerNewRole(int $clientId, array $data): Model
+    {
+        DB::beginTransaction();
+        $role = Role::create(['team_id' => $clientId, 'name' => $data['name'], 'guard_name' => 'web']);
+        $role->syncPermissions($data['permissions']);
+        DB::commit();
+        return $role;
     }
 
     /**

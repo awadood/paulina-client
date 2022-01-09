@@ -3,8 +3,8 @@ declare(strict_types=1);
 
 namespace Paulina\User\Repository\Contracts;
 
-use App\Repository\Contracts\IBaseRepository;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Models\Role;
 
 /**
@@ -12,7 +12,7 @@ use Spatie\Permission\Models\Role;
  * @package Paulina\User\Repository\Contracts
  * @author Abdul Wadood
  */
-interface IRoleRepository extends IBaseRepository
+interface IRoleRepository
 {
     /**
      * @param int $clientId
@@ -20,6 +20,13 @@ interface IRoleRepository extends IBaseRepository
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
     public function list(int $clientId, int $userId): Collection|static;
+
+    /**
+     * @param int $clientId
+     * @param array $data
+     * @return \Illuminate\Database\Eloquent\Model
+     */
+    public function registerNewRole(int $clientId, array $data): Model;
 
     /**
      * @param \Spatie\Permission\Models\Role $role
