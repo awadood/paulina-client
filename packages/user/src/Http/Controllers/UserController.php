@@ -4,11 +4,13 @@ declare(strict_types=1);
 namespace Paulina\User\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Employee;
 use App\Models\IncomeSource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Paulina\User\Repository\Contracts\IUserRepository;
 use Paulina\User\Transformers\UserTransformer;
+use Spatie\Permission\Models\Role;
 
 /**
  * Class UserController
@@ -40,12 +42,11 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\JsonResponse
      */
-    public function store(): JsonResponse
+    public function store(Employee $employee, Role $role): JsonResponse
     {
         $data = $this->validatedData();
-        $data['client_id'] = session('client_id');
 
-        $user = $this->repository->create($data);
+        $user = $this->repository->addNewUser((int) session('client_id'), $employee, $role, $data['password']);
 
         return response()->json(fractal()->item($user)->transformWith(new UserTransformer())->toArray(), 201);
     }
@@ -95,17 +96,13 @@ class UserController extends Controller
      */
     private function validatedData(bool $update = false): array
     {
-        $rules = [
-            'name' => ['required', 'string', 'max:255'],
-            'retail_price' => ['required', 'numeric'],
-            'cost_price' => ['required', 'numeric'],
-            'commission' => ['required', 'numeric'],
-            'notes' => ['nullable', 'string', 'max:255'],
-            'income_source_code' => ['required', 'in:'.IncomeSource::SALON.','.IncomeSource::SPA],
-            'group_id' => ['required', 'integer'],
-        ];
+        $rules = ['password' => ['required', 'string', 'max:255']];
         if ($update) {
-            $rules['active'] = ['required'];
+            $rules = [
+                'role_id' => ['required', 'integer'],
+                'user_status_code' => ['required', 'string'],
+                'password' => ['nullable', 'string', 'max:255'],
+            ];
         }
         return request()->validate($rules);
     }

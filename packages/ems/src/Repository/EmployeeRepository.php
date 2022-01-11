@@ -27,6 +27,7 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
             ->where('client_id', $clientId)
             ->where('active', true)
             ->orderBy('calling_name')
+            ->orderBy('legal_name')
             ->get();
     }
 

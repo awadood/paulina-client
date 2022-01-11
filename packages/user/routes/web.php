@@ -30,7 +30,7 @@ Route::middleware(['web', 'auth'])->group(function () {
 
     Route::get('/users', [UserController::class, 'index'])
         ->name(config('permission.route.client.user-index'));
-    Route::post('/users', [UserController::class, 'store'])
+    Route::post('/users/{employee}/{role}', [UserController::class, 'store'])
         ->name(config('permission.route.client.user-store'));
     Route::get('/users/{user}', [UserController::class, 'show'])
         ->name(config('permission.route.client.user-show'));

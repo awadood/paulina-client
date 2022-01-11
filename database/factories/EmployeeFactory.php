@@ -52,7 +52,7 @@ class EmployeeFactory extends Factory
             'department_id' => 1,
             'education_level_id' => 1,
             'designation_id' => 1,
-            'user_id' => 4,
+            //'user_id' => 4,
             'registered_by' => 3,
             'modified_by' => 3,
             'client_id' => $this->faker->randomDigit() % 2 + 1,
