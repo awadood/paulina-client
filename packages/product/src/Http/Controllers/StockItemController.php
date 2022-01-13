@@ -4,9 +4,11 @@ declare(strict_types=1);
 namespace Paulina\Product\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Product;
 use App\Models\ProductStockItem;
 use Illuminate\Http\JsonResponse;
 use Paulina\Product\Repository\Contracts\IStockItemRepository;
+use Paulina\Product\Transformers\ProductTransformer;
 
 /**
  * Class StockItemController
@@ -41,10 +43,12 @@ class StockItemController extends Controller
     {
         $data = $this->validatedData();
         $data['client_id'] = session('client_id');
+        $data['product_stock_id'] = auth()->user()->client->productStocks->first()->id;
 
-        $stockItem = $this->repository->create($data);
+        $this->repository->create($data);
 
-        return response()->json($stockItem, 201);
+        $product = Product::with(['stockItemStatus', 'group'])->find($data['product_id']);
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray(), 201);
     }
 
     /**
@@ -91,12 +95,13 @@ class StockItemController extends Controller
     private function validatedData(): array
     {
         $rules = [
+            'product_id' => ['required', 'integer'],
+            'quantity' => ['required', 'integer'],
+            'notify_stock_quantity' => ['required', 'integer'],
             'cost_price' => ['required', 'numeric', 'max:255'],
             'retail_price' => ['required', 'numeric', 'max:255'],
             'sales_commission' => ['required', 'numeric', 'max:255'],
-            'notes' => ['string', 'max:255'],
-            'product_id' => ['required', 'integer'],
-            'product_stock_id' => ['required', 'integer'],
+            'notes' => ['nullable', 'string', 'max:255'],
         ];
         return request()->validate($rules);
     }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Paulina\Product\Transformers;
 
 use App\Models\Product;
+use App\Models\ProductStockItemStatus;
 use League\Fractal\TransformerAbstract;
 
 /**
@@ -19,6 +20,12 @@ class ProductTransformer extends TransformerAbstract
      */
     public function transform(Product $product): array
     {
+        $status = ProductStockItemStatus::OUT_OF_STOCK;
+        if ($product->stockItemStatus?->in_stock) {
+            $status = $product->stockItemStatus?->low_stock ?
+                ProductStockItemStatus::LOW_STOCK : ProductStockItemStatus::IN_STOCK;
+        }
+
         return [
             'id' => $product->id,
             'name' => $product->name,
@@ -32,13 +39,13 @@ class ProductTransformer extends TransformerAbstract
             'group_id' => $product->group->id,
             'group_name' => $product->group->name,
             'group_active' => $product->group->active,
-            'quantity' => 15,//'from stock items',
-            'notify_stock_quantity' => 5,//'from stock items',
-            'stock_status' => 'LOW_STOCK',
-            'cost_price' => '3.3',
-            'retail_price' => '3.3',
-            'sales_commission' => '3.3',
-            'notes' => 'from stock items',
+            'quantity' => $product->stockItemStatus?->quantity ?? '',
+            'notify_stock_quantity' => $product->stockItemStatus?->notify_stock_quantity ?? '',
+            'stock_status' => $status,
+            'cost_price' => $product->stockItemStatus?->cost_price ?? '',
+            'retail_price' => $product->stockItemStatus?->retail_price ?? '',
+            'sales_commission' => $product->stockItemStatus?->sales_commission ?? '',
+            'notes' => $product->stockItemStatus?->notes ?? '',
         ];
     }
 }

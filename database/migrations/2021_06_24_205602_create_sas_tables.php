@@ -803,6 +803,7 @@ class CreateSasTables extends Migration
             $table->decimal('cost_price');
             $table->decimal('retail_price');
             $table->decimal('sales_commission')->default(0);
+            $table->text('notes')->nullable();
             $table->smallInteger('quantity');
             $table->smallInteger('notify_stock_quantity');
             $table->unsignedBigInteger('product_stock_id');

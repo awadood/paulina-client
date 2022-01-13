@@ -5,6 +5,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Class Product
@@ -52,10 +53,10 @@ class Product extends AbstractLogModel
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function stockItemStatuses(): HasMany
+    public function stockItemStatus(): HasOne
     {
-        return $this->hasMany(ProductStockItemStatus::class);
+        return $this->hasOne(ProductStockItemStatus::class, '', '');
     }
 }

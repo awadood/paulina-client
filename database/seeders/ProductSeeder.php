@@ -16,15 +16,16 @@ class ProductSeeder extends Seeder
      */
     public function run()
     {
-        if (env('APP_ENV') !== 'production') {
-            ProductGroup::truncate();
-            Product::truncate();
-            ProductStock::truncate();
+        ProductStock::truncate();
+        ProductGroup::truncate();
 
-            ProductStock::create(['title' => 'Default', 'client_id' => 1]);
+        ProductStock::create(['title' => 'Default', 'client_id' => 1]);
+        ProductGroup::create(['name' => 'General', 'client_id' => 1]);
+
+        if (env('APP_ENV') !== 'production') {
+            Product::truncate();
 
             ProductGroup::insert([
-                ['name' => 'General', 'client_id' => 1],
                 ['name' => 'Shampoo', 'client_id' => 1],
                 ['name' => 'Olivia', 'client_id' => 1],
                 ['name' => 'Lionel', 'client_id' => 1],

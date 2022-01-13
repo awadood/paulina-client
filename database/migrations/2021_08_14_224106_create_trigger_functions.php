@@ -16,8 +16,8 @@ class CreateTriggerFunctions extends Migration
         $this->down();
 
         $this->checkIfClosedMonth();
-
         $this->createTriggersOnAccountsCashbook();
+        $this->createTriggersOnProductStockItems();
     }
 
     /**
@@ -31,6 +31,9 @@ class CreateTriggerFunctions extends Migration
         DB::unprepared('drop trigger if exists tr_cashbooks_bi on cashbooks');
         DB::unprepared('drop trigger if exists tr_cashbooks_bd on cashbooks');
         DB::unprepared('drop function if exists check_if_tx_belongs_to_closed_month');
+
+        DB::unprepared('drop trigger if exists tr_product_stock_items_ai on product_stock_items');
+        DB::unprepared('drop function if exists update_stock_item_status');
     }
 
     private function checkIfClosedMonth()
@@ -80,5 +83,51 @@ class CreateTriggerFunctions extends Migration
         DB::unprepared($beforeDelete);
         DB::unprepared($beforeInsert);
         DB::unprepared($beforeUpdate);
+    }
+
+    private function createTriggersOnProductStockItems()
+    {
+        $afterInsert = '
+            CREATE TRIGGER tr_product_stock_items_ai AFTER INSERT ON public.product_stock_items
+            FOR EACH ROW EXECUTE PROCEDURE public.update_stock_item_status();
+        ';
+        $triggerFunction = '
+            CREATE OR REPLACE FUNCTION public.update_stock_item_status() RETURNS trigger
+                LANGUAGE plpgsql
+                AS $$
+
+                declare inStock boolean;
+                declare lowStock boolean;
+                begin
+					inStock := true;
+					lowStock := new.quantity <= new.notify_stock_quantity;
+
+					insert into product_stock_item_statuses (
+						in_stock, low_stock, cost_price, retail_price, sales_commission, notes,
+						quantity, notify_stock_quantity, product_id, product_stock_id
+					) values (
+						new.quantity > 0,
+						new.notify_stock_quantity >= new.quantity,
+						new.cost_price, new.retail_price, new.sales_commission, new.notes,
+						new.quantity, new.notify_stock_quantity, new.product_id, new.product_stock_id
+					) on conflict (product_id, product_stock_id)
+					do update set
+						in_stock = 0 < product_stock_item_statuses.quantity + new.quantity,
+						low_stock = product_stock_item_statuses.notify_stock_quantity >= product_stock_item_statuses.quantity + new.quantity,
+						cost_price = new.cost_price,
+						retail_price = new.retail_price,
+						sales_commission = new.sales_commission,
+						notes = new.notes,
+						quantity = product_stock_item_statuses.quantity + new.quantity,
+						notify_stock_quantity = new.notify_stock_quantity
+					;
+
+					return new;
+                end;
+            $$;
+        ';
+
+        DB::unprepared($triggerFunction);
+        DB::unprepared($afterInsert);
     }
 }

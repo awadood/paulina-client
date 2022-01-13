@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Paulina\Product\Repository;
 
 use App\Models\Product;
+use App\Models\ProductStock;
 use App\Repository\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 use Paulina\Product\Repository\Contracts\IProductRepository;
@@ -22,7 +23,16 @@ class ProductRepository extends BaseRepository implements IProductRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Product::where('client_id', $clientId)->orderBy('active', 'desc')->orderBy('name')->get();
+        $stock = ProductStock::where('client_id', 1)->first();
+        return Product::with('stockItemStatus')->with('group')
+            ->select('products.*')
+            ->leftJoin('product_stock_item_statuses', function ($join) use ($stock) {
+                $join->on('products.id', '=', 'product_stock_item_statuses.product_id')
+                    ->where('product_stock_item_statuses.product_stock_id', '=', $stock->id);
+            })
+            ->orderBy('active', 'desc')
+            ->orderBy('name')
+            ->get();
     }
 
     /**
