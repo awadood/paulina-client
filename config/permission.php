@@ -218,6 +218,7 @@ return [
             'customer-group-update' => 'Update Customer Group',
             'customer-group-destroy' => 'Delete Customer Group',
             'customer-index' => 'List Customers',
+            'customer-search' => 'Search Customers',
             'customer-store' => 'Create Customer',
             'customer-show' => 'View Customer',
             'customer-update' => 'Update Customer',

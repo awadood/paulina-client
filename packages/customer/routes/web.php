@@ -30,6 +30,8 @@ Route::middleware(['web', 'auth'])->group(function () {
 
     Route::get('/customers', [CustomerController::class, 'index'])
         ->name(config('permission.route.client.customer-index'));
+    Route::get('/customers/search', [CustomerController::class, 'search'])
+        ->name(config('permission.route.client.customer-search'));
     Route::post('/customers', [CustomerController::class, 'store'])
         ->name(config('permission.route.client.customer-store'));
     Route::get('/customers/{customer}', [CustomerController::class, 'show'])

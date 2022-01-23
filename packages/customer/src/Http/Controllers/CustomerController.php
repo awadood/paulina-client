@@ -8,6 +8,7 @@ use App\Http\Rules\PhoneNumberRule;
 use App\Models\Customer;
 use Illuminate\Http\JsonResponse;
 use Paulina\Customer\Repository\Contracts\ICustomerRepository;
+use Paulina\Customer\Transformers\CustomerTransformer;
 
 /**
  * Class CustomerController
@@ -30,7 +31,31 @@ class CustomerController extends Controller
      */
     public function index(): JsonResponse
     {
-        return response()->json($this->repository->list((int) session('client_id')));
+        $customers = $this->repository->list((int)session('client_id'));
+        return response()->json(fractal()->collection($customers)->transformWith(new CustomerTransformer())->toArray());
+    }
+
+    /**
+     * search customer.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function search(): JsonResponse
+    {
+        $data = request()->validate([
+            'name' => ['nullable', 'string', 'min:3'],
+            'contact_number' => ['nullable', 'string', 'min:3'],
+        ]);
+
+        if (count($data) === 0) {
+            return response()->json([]);
+        }
+
+        $criteria = [];
+        foreach ($data as $column => $query) {
+            $criteria[] = [ 'col' => $column, 'op' => 'like', 'value' => '%' . $query . '%' ];
+        }
+        return response()->json($this->repository->search((int) session('client_id'), $criteria));
     }
 
     /**
@@ -45,7 +70,7 @@ class CustomerController extends Controller
 
         $customer = $this->repository->create($data);
 
-        return response()->json($customer, 201);
+        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray(), 201);
     }
 
     /**
@@ -56,20 +81,20 @@ class CustomerController extends Controller
      */
     public function show(Customer $customer): JsonResponse
     {
-        return response()->json($customer);
+        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray());
     }
 
     /**
-     * @param int $id
+     * @param \App\Models\Customer $customer
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(int $id): JsonResponse
+    public function update(Customer $customer): JsonResponse
     {
         $data = $this->validatedData(true);
 
-        $this->repository->update($id, $data);
+        $this->repository->update($customer, $data);
 
-        return response()->json([], 204);
+        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray(), 204);
     }
 
     /**
@@ -78,9 +103,9 @@ class CustomerController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy(int $id): JsonResponse
+    public function destroy(Customer $customer): JsonResponse
     {
-        $this->repository->destroy($id);
+        $this->repository->disableIfNotDestroy($customer);
 
         return response()->json([], 204);
     }
@@ -104,6 +129,9 @@ class CustomerController extends Controller
             'notes' => ['string', 'max:255'],
             'group_id' => ['required', 'integer'],
         ];
+        if ($update) {
+            $rules[] = [ 'id' => ['required', 'integer']];
+        }
         return request()->validate($rules);
     }
 }
