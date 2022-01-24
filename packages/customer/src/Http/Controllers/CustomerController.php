@@ -55,7 +55,9 @@ class CustomerController extends Controller
         foreach ($data as $column => $query) {
             $criteria[] = [ 'col' => $column, 'op' => 'like', 'value' => '%' . $query . '%' ];
         }
-        return response()->json($this->repository->search((int) session('client_id'), $criteria));
+
+        $customers = $this->repository->search((int)session('client_id'), $criteria);
+        return response()->json(fractal()->collection($customers)->transformWith(new CustomerTransformer())->toArray());
     }
 
     /**

@@ -30,6 +30,8 @@ Route::middleware(['web', 'auth'])->group(function () {
 
     Route::get('/services', [ServiceController::class, 'index'])
         ->name(config('permission.route.client.service-index'));
+    Route::get('/services/search', [ServiceController::class, 'search'])
+        ->name(config('permission.route.client.service-search'));
     Route::post('/services', [ServiceController::class, 'store'])
         ->name(config('permission.route.client.service-store'));
     Route::get('/services/{service}', [ServiceController::class, 'show'])

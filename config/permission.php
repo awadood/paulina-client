@@ -207,6 +207,7 @@ return [
             'service-group-update' => 'Update Service Group',
             'service-group-destroy' => 'Delete Service Group',
             'service-index' => 'List Services',
+            'service-search' => 'Search Services',
             'service-store' => 'Create Service',
             'service-show' => 'View Service',
             'service-update' => 'Update Service',

@@ -156,10 +156,10 @@ class CreateSasTables extends Migration
             $table->string('name');
             $table->string('contact_number');
             $table->string('email')->nullable();
-            $table->string('title')->nullable();
+            $table->string('profession')->nullable();
             $table->date('dob')->nullable();
             $table->string('nationality')->nullable();
-            $table->text('skin_conditions')->nullable();
+            $table->text('conditions')->nullable()->comment('skin/hair condition');
             $table->boolean('can_make_appointment')->default(true);
             $table->text('notes')->nullable();
             $table->unsignedBigInteger('group_id');

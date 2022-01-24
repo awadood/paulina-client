@@ -37,6 +37,27 @@ class ServiceController extends Controller
     }
 
     /**
+     * search customer.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function search(): JsonResponse
+    {
+        $data = request()->validate([
+            'name' => ['nullable', 'string', 'min:3'],
+        ]);
+
+        if (count($data) === 0) {
+            return response()->json([]);
+        }
+
+        $criteria[] = [ 'col' => 'name', 'op' => 'ilike', 'value' => '%' . $data['name'] . '%' ];
+
+        $services = $this->repository->search((int)session('client_id'), $criteria);
+        return response()->json(fractal()->collection($services)->transformWith(new ServiceTransformer())->toArray());
+    }
+
+    /**
      * Store a newly created resource in storage.
      *
      * @return \Illuminate\Http\JsonResponse
