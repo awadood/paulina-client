@@ -6,11 +6,10 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Class CreateSasTables. It creates all the database
+ * Creates all the sas tables of the system
  * @author Abdul Wadood
  */
-class CreateSasTables extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -1163,4 +1162,4 @@ class CreateSasTables extends Migration
         Schema::dropIfExists('appointment_statuses');
         Schema::dropIfExists('appointment_payment_statuses');
     }
-}
+};

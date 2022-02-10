@@ -4,8 +4,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class CreateTriggerFunctions extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -130,4 +129,4 @@ class CreateTriggerFunctions extends Migration
         DB::unprepared($triggerFunction);
         DB::unprepared($afterInsert);
     }
-}
+};

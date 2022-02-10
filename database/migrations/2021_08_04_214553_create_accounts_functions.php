@@ -5,11 +5,10 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
 /**
- * creates all the funtions.
+ * creates all the functions.
  * @author Abdul Wadood
  */
-class CreateAccountsFunctions extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -990,4 +989,4 @@ class CreateAccountsFunctions extends Migration
 
         DB::unprepared($cashReport);
     }
-}
+};

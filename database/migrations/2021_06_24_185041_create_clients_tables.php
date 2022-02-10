@@ -6,11 +6,10 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Class CreateClientsTable
+ * Create clients and packages table
  * @author Abdul Wadood
  */
-class CreateClientsTables extends Migration
-{
+return new class extends Migration {
     /**
      * Run the migrations.
      *
@@ -79,4 +78,4 @@ class CreateClientsTables extends Migration
         Schema::dropIfExists('clients');
         Schema::dropIfExists('packages');
     }
-}
+};
