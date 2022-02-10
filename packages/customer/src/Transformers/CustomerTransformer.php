@@ -25,12 +25,15 @@ class CustomerTransformer extends TransformerAbstract
             'name' => $customer->name,
             'contact_number' => $customer->contact_number,
             'email' => $customer->email ?? '',
-            'title' => $customer->title ?? '',
+            'profession' => $customer->profession ?? '',
             'dob' => $customer->dob ?? '',
             'nationality' => $customer->nationality ?? '',
-            'skin_conditions' => $customer->skin_conditions ?? '',
+            'conditions' => $customer->conditions ?? '',
             'can_make_appointment' => $customer->can_make_appointment,
             'notes' => $customer->notes ?? '',
+            'group_id' => $customer->group->id,
+            'group_name' => $customer->group->name,
+            'group_active' => $customer->group->active,
         ];
     }
 }

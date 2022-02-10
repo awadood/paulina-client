@@ -177,7 +177,7 @@ class CreateSasTables extends Migration
             $table->boolean('walked_in');
             $table->string('customer_name');
             $table->string('contact_number');
-            $table->string('particular_products')->nullable();
+            $table->string('particular_products')->nullable();//TODO should be removed
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');

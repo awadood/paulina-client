@@ -22,7 +22,7 @@ class CustomerRepository extends BaseRepository implements ICustomerRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Customer::where('client_id', $clientId)->get();
+        return Customer::with('group')->where('client_id', $clientId)->get();
     }
 
     /**

@@ -207,8 +207,9 @@ class CoaTablesSeeder extends Seeder
 
             ['building_lease', 'Building Lease', 'current_liabilities', 'lease'],
 
-            ['gst_payable', 'GST Payable', 'current_liabilities', 'tax_payable'],
-            ['vat_payable', 'VAT Payable', 'current_liabilities', 'tax_payable'],
+//            ['gst_payable', 'GST Payable', 'current_liabilities', 'tax_payable'],
+//            ['vat_payable', 'VAT Payable', 'current_liabilities', 'tax_payable'],
+            ['tax_payable', 'Tax Payable', 'current_liabilities', 'tax_payable'],
         ];
     }
 }
