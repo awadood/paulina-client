@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 return [
@@ -137,7 +138,7 @@ return [
     'letters_spaces' => 'Invalid input! Use alphabets and spaces only.',
     'letters_spaces_num' => 'You can use letters, numbers and - . & only.',
     'digits_only' => 'You must use 0 to 9 digits only!',
-    'phone_number' => 'The number must contain 9 to 10 digits. No spaces allowed.',
+    'phone_number' => 'The number must contain 9 to 14 digits. No spaces allowed.',
     'duration' => 'The duration of service must be multiple of time slot value configured in settings.',
     'work_hours' => 'The end time must be greater than start time',
     'work_hours_shift' => 'The start time of a shift must be later than the end time of previous shift',

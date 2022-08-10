@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Service\Http\Controllers;
@@ -51,7 +52,7 @@ class ServiceController extends Controller
             return response()->json([]);
         }
 
-        $criteria[] = [ 'col' => 'name', 'op' => 'ilike', 'value' => '%' . $data['name'] . '%' ];
+        $criteria[] = ['col' => 'name', 'op' => 'ilike', 'value' => '%' . $data['name'] . '%'];
 
         $services = $this->repository->search((int)session('client_id'), $criteria);
         return response()->json(fractal()->collection($services)->transformWith(new ServiceTransformer())->toArray());
@@ -120,11 +121,11 @@ class ServiceController extends Controller
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'duration' => ['required', new ServiceDurationRule()],
-            'retail_price' => ['required', 'numeric'],
-            'cost_price' => ['required', 'numeric'],
+            'retail_price' => ['required', 'numeric', 'gt:0'],
+            'cost_price' => ['required', 'numeric', 'gt:0'],
             'commission' => ['required', 'numeric'],
             'notes' => ['nullable', 'string', 'max:255'],
-            'income_source_code' => ['required', 'in:'.IncomeSource::SALON.','.IncomeSource::SPA],
+            'income_source_code' => ['required', 'in:' . IncomeSource::SALON . ',' . IncomeSource::SPA],
             'group_id' => ['required', 'integer'],
         ];
         if ($update) {

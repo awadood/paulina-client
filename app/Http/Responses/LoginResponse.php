@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Http\Responses;
@@ -35,10 +36,7 @@ class LoginResponse implements LoginResponseContract
             //as it is needed to load permissions in transformer therefore we are setting team id.
             app(PermissionRegistrar::class)->setPermissionsTeamId($user->client_id ?? 0);
 
-            return response()->json([
-                'user' => fractal($user, UserTransformer::class)->toArray(),
-                'csrf_token' => csrf_token(),
-            ]);
+            return response()->json(['user' => fractal($user, UserTransformer::class)->toArray()]);
         }
 
         return redirect()->intended(config('fortify.home'));

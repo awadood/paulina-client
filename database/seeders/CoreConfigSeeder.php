@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Seeders;
@@ -66,7 +67,7 @@ class CoreConfigSeeder extends Seeder
             [
                 'code' => 'COLOR_CODE',
                 'label' => 'The main color of company of the client',
-                'default_value' => 'pink',
+                'default_value' => '#ff0099',
                 'required_by_client' => false,
                 'active' => true,
                 'notes' => 'Theme color of the application is customizable for every client',

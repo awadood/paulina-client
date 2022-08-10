@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Product\Http\Controllers;
@@ -98,9 +99,9 @@ class StockItemController extends Controller
             'product_id' => ['required', 'integer'],
             'quantity' => ['required', 'integer'],
             'notify_stock_quantity' => ['required', 'integer'],
-            'cost_price' => ['required', 'numeric', 'max:255'],
-            'retail_price' => ['required', 'numeric', 'max:255'],
-            'sales_commission' => ['required', 'numeric', 'max:255'],
+            'cost_price' => ['required', 'numeric', 'gt:0'],
+            'retail_price' => ['required', 'numeric', 'gt:0'],
+            'sales_commission' => ['required', 'numeric', 'gte:0'],
             'notes' => ['nullable', 'string', 'max:255'],
         ];
         return request()->validate($rules);

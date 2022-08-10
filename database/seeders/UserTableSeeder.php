@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Seeders;
@@ -59,7 +60,7 @@ class UserTableSeeder extends Seeder
          */
         UserStatus::create(['code' => UserStatus::SYSTEM_USER, 'name' => 'Can login']);
         UserStatus::create(['code' => UserStatus::TERMINATED, 'name' => 'Account terminated']);
-        UserStatus::create(['code' => UserStatus::BLOCKED, 'name' => 'Blocked']);
+        UserStatus::create(['code' => UserStatus::SUSPENDED, 'name' => 'Suspended']);
     }
 
     /**

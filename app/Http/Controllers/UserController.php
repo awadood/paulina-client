@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Http\Controllers;
@@ -35,6 +36,7 @@ class UserController extends Controller
         $types = implode(',', [Constant::ROLE_ADMIN, Constant::ROLE_CLIENT, Constant::ROLE_EMPLOYEE]);
         $request->validate(['user_type' => 'required|in:' . $types]);
 
+        /** @var \App\Models\User $user */
         $user = auth()->user();
         if ($user && $request['user_type'] === Constant::ROLE_ADMIN) {
             if ($user->can(config('permission.route.create-admin-user'))) {

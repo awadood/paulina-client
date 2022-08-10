@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -12,7 +13,7 @@ class UserStatus extends AbstractModel
 {
     public const SYSTEM_USER = 'SYSTEM_USER';
     public const TERMINATED = 'TERMINATED';
-    public const BLOCKED = 'BLOCKED';
+    public const SUSPENDED = 'SUSPENDED';
 
     protected $fillable = ['code', 'name'];
 

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Seeders;
@@ -30,5 +31,6 @@ class DatabaseSeeder extends Seeder
         $this->call(WorkScheduleSeeder::class);
         $this->call(ProductSeeder::class);
         $this->call(CEPSSeeder::class); //it does not work if it is not invoked in the last.
+        $this->call(DiscountSeeder::class);
     }
 }

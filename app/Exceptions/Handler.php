@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Exceptions;
@@ -21,6 +22,8 @@ use Throwable;
 class Handler extends ExceptionHandler
 {
     private const UNIQUE_VIOLATION = 23505;
+    private const CONNECTION_FAILURE = 7;   //Error class is 08
+
     /**
      * A list of the exception types that are not reported.
      *
@@ -68,6 +71,9 @@ class Handler extends ExceptionHandler
                         $messages['message'] = $e->getMessage();
                         if ($e->getCode() === self::UNIQUE_VIOLATION) {
                             //$messages
+                        }
+                        if ($e->getCode() === self::CONNECTION_FAILURE) {
+                            $messages['message'] = 'Database is currently unavailable.';
                         }
                         return response()->json($messages, 422);
                     case $e instanceof InvalidWorkHoursException:
