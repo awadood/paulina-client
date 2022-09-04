@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -7,11 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class AppointmentService
+ * Class BookingService
  * @package App\Models
  * @author Abdul Wadood
  */
-class AppointmentService extends AbstractLogModel
+class BookingService extends AbstractLogModel
 {
     protected $fillable = [
         'agenda_date',
@@ -22,7 +23,7 @@ class AppointmentService extends AbstractLogModel
         'duration_reserved',
         'payment_status',
         'employee_id',
-        'appointment_id',
+        'booking_id',
         'service_id',
         'client_id',
     ];
@@ -48,9 +49,9 @@ class AppointmentService extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function appointment(): BelongsTo
+    public function booking(): BelongsTo
     {
-        return $this->belongsTo(Appointment::class);
+        return $this->belongsTo(Booking::class);
     }
 
     /**
@@ -66,7 +67,7 @@ class AppointmentService extends AbstractLogModel
      */
     public function paymentStatus(): BelongsTo
     {
-        return $this->belongsTo(AppointmentPaymentStatus::class, 'payment_status');
+        return $this->belongsTo(BookingPaymentStatus::class, 'payment_status');
     }
 
     /**
@@ -74,6 +75,6 @@ class AppointmentService extends AbstractLogModel
      */
     public function serviceStatuses(): HasMany
     {
-        return $this->hasMany(AppointmentServiceStatus::class);
+        return $this->hasMany(BookingServiceStatus::class);
     }
 }

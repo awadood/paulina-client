@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -6,13 +7,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class AppointmentServiceStatus
+ * Class BookingServiceStatus
  * @package App\Models
  * @author Abdul Wadood
  */
-class AppointmentServiceStatus extends AbstractLogModel
+class BookingServiceStatus extends AbstractLogModel
 {
-    protected $fillable = ['notes', 'appointment_service_id', 'status', 'modified_by'];
+    protected $fillable = ['notes', 'booking_service_id', 'status', 'modified_by'];
 
     // Relationships
 
@@ -21,7 +22,7 @@ class AppointmentServiceStatus extends AbstractLogModel
      */
     public function service(): BelongsTo
     {
-        return $this->belongsTo(AppointmentService::class);
+        return $this->belongsTo(BookingService::class);
     }
 
     /**
@@ -29,7 +30,7 @@ class AppointmentServiceStatus extends AbstractLogModel
      */
     public function status(): BelongsTo
     {
-        return $this->belongsTo(AppointmentStatus::class, 'status');
+        return $this->belongsTo(BookingStatus::class, 'status');
     }
 
     /**

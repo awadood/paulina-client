@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -6,11 +7,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class AppointmentStatus
+ * Class BookingStatus
  * @package App\Models
  * @author Abdul Wadood
  */
-class AppointmentStatus extends AbstractModel
+class BookingStatus extends AbstractModel
 {
     public const SCHEDULED = 'SCHEDULED';
     public const ONGOING = 'ONGOING';
@@ -33,6 +34,6 @@ class AppointmentStatus extends AbstractModel
      */
     public function serviceStatuses(): HasMany
     {
-        return $this->hasMany(AppointmentServiceStatus::class);
+        return $this->hasMany(BookingServiceStatus::class);
     }
 }

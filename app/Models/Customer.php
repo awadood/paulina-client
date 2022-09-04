@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -23,7 +24,7 @@ class Customer extends AbstractLogModel
         'dob',
         'nationality',
         'skin_conditions',
-        'can_make_appointment',
+        'booking_allowed',
         'notes',
         'group_id',
         'client_id',
@@ -76,9 +77,9 @@ class Customer extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function appointments(): HasMany
+    public function bookings(): HasMany
     {
-        return $this->hasMany(Appointment::class);
+        return $this->hasMany(Booking::class);
     }
 
     /**

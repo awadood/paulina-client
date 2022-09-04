@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -7,14 +8,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class Appointment
+ * Class Booking
  * @package App\Models
  * @author Abdul Wadood
  */
-class Appointment extends AbstractLogModel
+class Booking extends AbstractLogModel
 {
     protected $fillable = [
-        'appointment_date',
+        'booking_date',
         'walked_in',
         'customer_name',
         'contact_number',
@@ -56,6 +57,6 @@ class Appointment extends AbstractLogModel
      */
     public function services(): HasMany
     {
-        return $this->hasMany(AppointmentService::class);
+        return $this->hasMany(BookingService::class);
     }
 }

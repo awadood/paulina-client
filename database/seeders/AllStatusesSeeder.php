@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\AppointmentPaymentStatus;
-use App\Models\AppointmentStatus;
+use App\Models\BookingPaymentStatus;
+use App\Models\BookingStatus;
 use App\Models\Attribute;
 use App\Models\DiscountType;
 use App\Models\IncomeSource;
@@ -84,29 +84,29 @@ class AllStatusesSeeder extends Seeder
             ['code' => SurveySummaryActionType::POSITIVE_COMMENT, 'name' => 'Positive Comment'],
         ]);
 
-        AppointmentStatus::truncate();
-        AppointmentStatus::insert([
-            ['code' => AppointmentStatus::SCHEDULED, 'name' => 'Scheduled'],
-            ['code' => AppointmentStatus::ONGOING, 'name' => 'Ongoing'],
-            ['code' => AppointmentStatus::CLIENT_NOT_APPEARED, 'name' => 'Client Not Appeared'],
-            ['code' => AppointmentStatus::COMPLETED, 'name' => 'Completed'],
-            ['code' => AppointmentStatus::CANCELED, 'name' => 'Canceled'],
+        BookingStatus::truncate();
+        BookingStatus::insert([
+            ['code' => BookingStatus::SCHEDULED, 'name' => 'Scheduled'],
+            ['code' => BookingStatus::ONGOING, 'name' => 'Ongoing'],
+            ['code' => BookingStatus::CLIENT_NOT_APPEARED, 'name' => 'Client Not Appeared'],
+            ['code' => BookingStatus::COMPLETED, 'name' => 'Completed'],
+            ['code' => BookingStatus::CANCELED, 'name' => 'Canceled'],
         ]);
 
-        AppointmentPaymentStatus::truncate();
-        AppointmentPaymentStatus::insert([
-            ['code' => AppointmentPaymentStatus::PAID_CASH, 'name' => 'Paid Cash'],
-            ['code' => AppointmentPaymentStatus::PAID_CREDIT_CARD, 'name' => 'Paid Debit Card'],
-            ['code' => AppointmentPaymentStatus::PAID_DEBIT_CARD, 'name' => 'Paid Credit Card'],
-            ['code' => AppointmentPaymentStatus::UNPAID, 'name' => 'Not Paid Yet'],
-            ['code' => AppointmentPaymentStatus::REFUNDED, 'name' => 'Refunded'],
+        BookingPaymentStatus::truncate();
+        BookingPaymentStatus::insert([
+            ['code' => BookingPaymentStatus::PAID_CASH, 'name' => 'Paid Cash'],
+            ['code' => BookingPaymentStatus::PAID_CREDIT_CARD, 'name' => 'Paid Debit Card'],
+            ['code' => BookingPaymentStatus::PAID_DEBIT_CARD, 'name' => 'Paid Credit Card'],
+            ['code' => BookingPaymentStatus::UNPAID, 'name' => 'Not Paid Yet'],
+            ['code' => BookingPaymentStatus::REFUNDED, 'name' => 'Refunded'],
         ]);
 
         Attribute::truncate();
         Attribute::insert([
-            ['code' => Attribute::TOTAL_APPOINTMENT_SERVICES, 'name' => 'Total Appointment Services'],
-            ['code' => Attribute::CANCELED_APPOINTMENT_SERVICES, 'name' => 'Canceled Appointment Services'],
-            ['code' => Attribute::REFUNDED_APPOINTMENT_SERVICES, 'name' => 'Refunded Appointment Services'],
+            ['code' => Attribute::TOTAL_BOOKING_SERVICES, 'name' => 'Total Booking Services'],
+            ['code' => Attribute::CANCELED_BOOKING_SERVICES, 'name' => 'Canceled Booking Services'],
+            ['code' => Attribute::REFUNDED_BOOKING_SERVICES, 'name' => 'Refunded Booking Services'],
             ['code' => Attribute::TOTAL_PURCHASED_PRODUCTS, 'name' => 'Total Purchased Products'],
             ['code' => Attribute::TOTAL_PAYMENT, 'name' => 'Total Payment'],
             ['code' => Attribute::OUTSTANDING_BALANCE, 'name' => 'Outstanding Balance'],

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -13,9 +14,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CustomerProfile extends AbstractLogModel
 {
     protected $fillable = [
-        'total_appointment_services',
-        'canceled_appointment_services',
-        'refunded_appointment_services',
+        'total_booking_services',
+        'canceled_booking_services',
+        'refunded_booking_services',
         'total_purchased_products',
         'total_payments',
         'outstanding_balance',
