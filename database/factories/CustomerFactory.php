@@ -30,7 +30,7 @@ class CustomerFactory extends Factory
     {
         return [
             'name' => $this->faker->name,
-            'contact_number' => $this->faker->phoneNumber,
+            'contact_number' => $this->faker->numerify('##########'),
             'email' => $this->faker->email,
             'profession' => $this->faker->title,
             'dob' => '2022-01-01',

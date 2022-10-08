@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Customer\Http\Controllers;
@@ -53,7 +54,7 @@ class CustomerController extends Controller
 
         $criteria = [];
         foreach ($data as $column => $query) {
-            $criteria[] = [ 'col' => $column, 'op' => 'like', 'value' => '%' . $query . '%' ];
+            $criteria[] = ['col' => $column, 'op' => 'like', 'value' => '%' . $query . '%'];
         }
 
         $customers = $this->repository->search((int)session('client_id'), $criteria);
@@ -122,17 +123,16 @@ class CustomerController extends Controller
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'contact_number' => ['required', new PhoneNumberRule()],
-            'email' => ['email:rfc,dns'],
-            'title' => ['string', 'max:255'],
-            'dob' => ['date'],
-            'nationality' => ['string', 'max:255'],
-            'skin_conditions' => ['string', 'max:255'],
-            'can_make_appointment' => ['boolean'],
-            'notes' => ['string', 'max:255'],
+            'email' => ['nullable', 'email:rfc,dns'],
+            'profession' => ['nullable', 'string', 'max:255'],
+            'dob' => ['nullable', 'date'],
+            'nationality' => ['nullable', 'string', 'max:255'],
+            'booking_allowed' => ['boolean'],
+            'notes' => ['nullable', 'string', 'max:255'],
             'group_id' => ['required', 'integer'],
         ];
         if ($update) {
-            $rules[] = [ 'id' => ['required', 'integer']];
+            $rules['id'] = ['required', 'integer'];
         }
         return request()->validate($rules);
     }

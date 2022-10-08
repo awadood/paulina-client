@@ -20,7 +20,7 @@ class Customer extends AbstractLogModel
         'name',
         'contact_number',
         'email',
-        'title',
+        'profession',
         'dob',
         'nationality',
         'booking_allowed',
