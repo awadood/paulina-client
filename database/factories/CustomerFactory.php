@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Factories;
@@ -34,8 +35,7 @@ class CustomerFactory extends Factory
             'profession' => $this->faker->title,
             'dob' => '2022-01-01',
             'nationality' => 'Pakistani',
-            'conditions' => $this->faker->text,
-            'notes' => 'so many notes',
+            'notes' => $this->faker->text,
             'group_id' => 1,
             'client_id' => 1,
         ];

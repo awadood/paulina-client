@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Customer\Repository;
@@ -22,15 +23,14 @@ class CustomerGroupRepository extends BaseRepository implements ICustomerGroupRe
      */
     public function list(int $clientId): Collection|static
     {
-        return CustomerGroup::where('client_id', $clientId)->orderBy('name')->get();
+        return CustomerGroup::where('client_id', $clientId)->where('active', true)->orderBy('name')->get();
     }
 
     /**
      * @inheritDoc
      */
-    public function update(int $customerGroupId, array $data): void
+    public function update(CustomerGroup $customerGroup, array $data): void
     {
-        $customerGroup = CustomerGroup::findOrFail($customerGroupId);
         $customerGroup->update($data);
     }
 }

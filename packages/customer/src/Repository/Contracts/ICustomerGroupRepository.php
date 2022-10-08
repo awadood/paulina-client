@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Customer\Repository\Contracts;
 
+use App\Models\CustomerGroup;
 use App\Repository\Contracts\IBaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -18,8 +20,8 @@ interface ICustomerGroupRepository extends IBaseRepository
      */
     public function list(int $clientId): Collection|static;
     /**
-     * @param int $customerGroupId
+     * @param \App\Models\CustomerGroup $customerGroup
      * @param array $data
      */
-    public function update(int $customerGroupId, array $data): void;
+    public function update(CustomerGroup $customerGroup, array $data): void;
 }

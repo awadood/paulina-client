@@ -23,9 +23,8 @@ class Customer extends AbstractLogModel
         'title',
         'dob',
         'nationality',
-        'skin_conditions',
         'booking_allowed',
-        'notes',
+        'notes',    //it may contain skin conditions and other notes
         'group_id',
         'client_id',
     ];

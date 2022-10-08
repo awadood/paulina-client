@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Customer\Http\Controllers;
@@ -7,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CustomerGroup;
 use Illuminate\Http\JsonResponse;
 use Paulina\Customer\Repository\Contracts\ICustomerGroupRepository;
+use Paulina\Customer\Transformers\CustomerGroupTransformer;
 
 /**
  * Class CustomerGroupController
@@ -29,7 +31,10 @@ class CustomerGroupController extends Controller
      */
     public function index(): JsonResponse
     {
-        return response()->json($this->repository->list((int) session('client_id')));
+        $customerGroups = $this->repository->list((int)session('client_id'));
+        return response()->json(
+            fractal()->collection($customerGroups)->transformWith(new CustomerGroupTransformer())->toArray()
+        );
     }
 
     /**
@@ -44,7 +49,10 @@ class CustomerGroupController extends Controller
 
         $customerGroup = $this->repository->create($data);
 
-        return response()->json($customerGroup, 201);
+        return response()->json(
+            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer())->toArray(),
+            201
+        );
     }
 
     /**
@@ -55,31 +63,36 @@ class CustomerGroupController extends Controller
      */
     public function show(CustomerGroup $customerGroup): JsonResponse
     {
-        return response()->json($customerGroup);
+        return response()->json(
+            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer())->toArray()
+        );
     }
 
     /**
-     * @param int $id
+     * @param \App\Models\CustomerGroup $customerGroup
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(int $id): JsonResponse
+    public function update(CustomerGroup $customerGroup): JsonResponse
     {
         $data = $this->validatedData(true);
 
-        $this->repository->update($id, $data);
+        $this->repository->update($customerGroup, $data);
 
-        return response()->json([], 204);
+        return response()->json(
+            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer())->toArray()
+        );
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int $id
+     * @param \App\Models\CustomerGroup $customerGroup
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Exception
      */
-    public function destroy(int $id): JsonResponse
+    public function destroy(CustomerGroup $customerGroup): JsonResponse
     {
-        $this->repository->destroy($id);
+        $this->repository->disableIfNotDestroy($customerGroup);
 
         return response()->json([], 204);
     }
