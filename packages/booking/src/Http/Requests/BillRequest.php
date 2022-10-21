@@ -1,15 +1,16 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Http\Requests;
+namespace Paulina\Booking\Http\Requests;
 
 use App\Http\Rules\IntegerArrayRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Paulina\Appointment\Http\Rules\BillItemsRule;
+use Paulina\Booking\Http\Rules\BillItemsRule;
 
 /**
  * Class BillRequest
- * @package Paulina\Appointment\Http\Requests
+ * @package Paulina\Booking\Http\Requests
  * @author Abdul Wadood
  */
 class BillRequest extends FormRequest
@@ -32,7 +33,7 @@ class BillRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'appointment_id' => ['required', 'integer'],
+            'booking_id' => ['required', 'integer'],
             'promotions' => ['required', new IntegerArrayRule()],
             'discounts' => ['required', new IntegerArrayRule()],
             'notes' => ['string', 'nullable'],

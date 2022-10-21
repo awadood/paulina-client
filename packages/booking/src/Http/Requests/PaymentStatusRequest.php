@@ -1,14 +1,15 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Http\Requests;
+namespace Paulina\Booking\Http\Requests;
 
-use App\Models\AppointmentPaymentStatus;
+use App\Models\BookingPaymentStatus;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class PaymentStatusRequest
- * @package Paulina\Appointment\Http\Requests
+ * @package Paulina\Booking\Http\Requests
  * @author Abdul Wadood
  */
 class PaymentStatusRequest extends FormRequest
@@ -31,11 +32,11 @@ class PaymentStatusRequest extends FormRequest
     public function rules(): array
     {
         $statuses = implode(',', [
-            AppointmentPaymentStatus::PAID_CASH,
-            AppointmentPaymentStatus::PAID_CREDIT_CARD,
-            AppointmentPaymentStatus::PAID_DEBIT_CARD,
-            AppointmentPaymentStatus::UNPAID,
-            AppointmentPaymentStatus::REFUNDED,
+            BookingPaymentStatus::PAID_CASH,
+            BookingPaymentStatus::PAID_CREDIT_CARD,
+            BookingPaymentStatus::PAID_DEBIT_CARD,
+            BookingPaymentStatus::UNPAID,
+            BookingPaymentStatus::REFUNDED,
         ]);
 
         return [

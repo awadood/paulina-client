@@ -1,13 +1,14 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Service;
+namespace Paulina\Booking\Service;
 
 use Paulina\Schedule\Repository\Contracts\IWorkScheduleRepository;
 
 /**
  * Class AgendaService
- * @package Paulina\Appointment\Service
+ * @package Paulina\Booking\Service
  * @author Abdul Wadood
  */
 class AgendaService

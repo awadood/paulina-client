@@ -181,7 +181,7 @@ return [
         Spatie\Permission\PermissionServiceProvider::class,
 
         Paulina\Accounts\Providers\AccountsServiceProvider::class,
-        Paulina\Appointment\Providers\AppointmentServiceProvider::class,
+        Paulina\Booking\Providers\BookingServiceProvider::class,
         Paulina\Coa\Providers\CoaServiceProvider::class,
         Paulina\Customer\Providers\CustomerServiceProvider::class,
         Paulina\Dates\Providers\DatesServiceProvider::class,

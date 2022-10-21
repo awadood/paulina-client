@@ -1,17 +1,18 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Http\Requests;
+namespace Paulina\Booking\Http\Requests;
 
 use App\Http\Rules\LetterSpaceNumRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Class AppointmentRequest
- * @package Paulina\Appointment\Http\Requests
+ * Class BookingRequest
+ * @package Paulina\Booking\Http\Requests
  * @author Abdul Wadood
  */
-class AppointmentRequest extends FormRequest
+class BookingRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -31,7 +32,7 @@ class AppointmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'appointment_date' => ['required', 'date_format:Y-m-d'],
+            'booking_date' => ['required', 'date_format:Y-m-d'],
             'walked_in' => ['required', 'boolean'],
             'customer_id' => ['required', 'exists:App\Models\Customer,id'],
 
@@ -41,12 +42,12 @@ class AppointmentRequest extends FormRequest
             'services.*.end_time' => ['required', 'date_format:H:i:s'],
             'services.*.duration_calculated' => ['required', 'integer'],
             'services.*.duration_reserved' => ['required', 'integer'],
-            'services.*.payment_status' => ['required', 'exists:App\Models\AppointmentPaymentStatus,code'],
+            'services.*.payment_status' => ['required', 'exists:App\Models\BookingPaymentStatus,code'],
             'services.*.employee_id' => ['required', 'exists:App\Models\Employee,id'],
             'services.*.service_id' => ['required', 'exists:App\Models\Service,id'],
 
             'services.*.serviceStatuses.*.notes' => [new LetterSpaceNumRule()],
-            'services.*.serviceStatuses.*.status' => ['required', 'exists:App\Models\AppointmentStatus,code'],
+            'services.*.serviceStatuses.*.status' => ['required', 'exists:App\Models\BookingStatus,code'],
         ];
     }
 }

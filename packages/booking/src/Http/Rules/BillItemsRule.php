@@ -1,7 +1,8 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Http\Rules;
+namespace Paulina\Booking\Http\Rules;
 
 use Illuminate\Contracts\Validation\Rule;
 use PASVL\Validation\Problems\ArrayFailedValidation;
@@ -10,7 +11,7 @@ use PASVL\Validation\ValidatorBuilder;
 /**
  * It ensures that the services or products of the bill contain valid data.
  *
- * @package Paulina\Appointment\Http\Rules
+ * @package Paulina\Booking\Http\Rules
  * @author Abdul Wadood
  */
 class BillItemsRule implements Rule

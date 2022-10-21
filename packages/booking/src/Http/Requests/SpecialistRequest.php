@@ -1,16 +1,17 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Http\Requests;
+namespace Paulina\Booking\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Class AppointmentTimeRequest
- * @package Paulina\Appointment\Http\Requests
+ * Class SpecialistRequest
+ * @package Paulina\Booking\Http\Requests
  * @author Abdul Wadood
  */
-class AppointmentTimeRequest extends FormRequest
+class SpecialistRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -30,8 +31,8 @@ class AppointmentTimeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'start_time' => ['required', 'date_format:H:i:s'],
-            'end_time' => ['required', 'date_format:H:i:s'],
+            'employee_id' => ['required', 'integer'],
+            'employee_preferred' => ['required', 'boolean'],
         ];
     }
 }

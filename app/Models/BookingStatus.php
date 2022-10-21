@@ -15,7 +15,8 @@ class BookingStatus extends AbstractModel
 {
     public const SCHEDULED = 'SCHEDULED';
     public const ONGOING = 'ONGOING';
-    public const CLIENT_NOT_APPEARED = 'CLIENT_NOT_APPEARED';
+    public const OVERTIME = 'OVERTIME';
+    public const NO_SHOW_UP = 'NO_SHOW_UP';
     public const COMPLETED = 'COMPLETED';
     public const CANCELED = 'CANCELED';
 

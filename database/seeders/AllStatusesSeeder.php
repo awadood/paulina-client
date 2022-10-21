@@ -88,7 +88,8 @@ class AllStatusesSeeder extends Seeder
         BookingStatus::insert([
             ['code' => BookingStatus::SCHEDULED, 'name' => 'Scheduled'],
             ['code' => BookingStatus::ONGOING, 'name' => 'Ongoing'],
-            ['code' => BookingStatus::CLIENT_NOT_APPEARED, 'name' => 'Client Not Appeared'],
+            ['code' => BookingStatus::OVERTIME, 'name' => 'OVERTIME'],
+            ['code' => BookingStatus::NO_SHOW_UP, 'name' => 'Client Not Shown Up'],
             ['code' => BookingStatus::COMPLETED, 'name' => 'Completed'],
             ['code' => BookingStatus::CANCELED, 'name' => 'Canceled'],
         ]);
@@ -98,6 +99,7 @@ class AllStatusesSeeder extends Seeder
             ['code' => BookingPaymentStatus::PAID_CASH, 'name' => 'Paid Cash'],
             ['code' => BookingPaymentStatus::PAID_CREDIT_CARD, 'name' => 'Paid Debit Card'],
             ['code' => BookingPaymentStatus::PAID_DEBIT_CARD, 'name' => 'Paid Credit Card'],
+            ['code' => BookingPaymentStatus::PAID_MIXED, 'name' => 'Paid Cash & Span'],
             ['code' => BookingPaymentStatus::UNPAID, 'name' => 'Not Paid Yet'],
             ['code' => BookingPaymentStatus::REFUNDED, 'name' => 'Refunded'],
         ]);

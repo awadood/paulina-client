@@ -54,7 +54,7 @@ class CoreConfigSeeder extends Seeder
                 'default_value' => '15',
                 'required_by_client' => true,
                 'active' => true,
-                'notes' => 'The duration of time slot in minutes on appointments agenda',
+                'notes' => 'The duration of time slot in minutes on bookings agenda',
             ],
             [
                 'code' => 'TIME_ZONE',

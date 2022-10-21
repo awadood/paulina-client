@@ -1,20 +1,21 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Providers;
+namespace Paulina\Booking\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use Paulina\Appointment\Repository\AppointmentRepository;
-use Paulina\Appointment\Repository\BillRepository;
-use Paulina\Appointment\Repository\Contracts\IAppointmentRepository;
-use Paulina\Appointment\Repository\Contracts\IBillRepository;
+use Paulina\Booking\Repository\BookingRepository;
+use Paulina\Booking\Repository\BillRepository;
+use Paulina\Booking\Repository\Contracts\IBookingRepository;
+use Paulina\Booking\Repository\Contracts\IBillRepository;
 
 /**
- * Class AppointmentServiceProvider
- * @package Paulina\Appointment\Providers
+ * Class BookingServiceProvider
+ * @package Paulina\Booking\Providers
  * @author Abdul Wadood
  */
-class AppointmentServiceProvider extends ServiceProvider
+class BookingServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
@@ -23,7 +24,7 @@ class AppointmentServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->app->bind(IAppointmentRepository::class, AppointmentRepository::class);
+        $this->app->bind(IBookingRepository::class, BookingRepository::class);
         $this->app->bind(IBillRepository::class, BillRepository::class);
     }
 

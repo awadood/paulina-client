@@ -1,23 +1,24 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Transformers;
+namespace Paulina\Booking\Transformers;
 
-use App\Models\AppointmentService;
+use App\Models\BookingService;
 use League\Fractal\TransformerAbstract;
 
 /**
- * Class AppointmentServiceTransformer
- * @package Paulina\Appointment\Transformers
+ * Class BookingServiceTransformer
+ * @package Paulina\Booking\Transformers
  * @author Abdul Wadood
  */
-class AppointmentServiceTransformer extends TransformerAbstract
+class BookingServiceTransformer extends TransformerAbstract
 {
     /**
-     * @param \App\Models\AppointmentService $service
+     * @param \App\Models\BookingService $service
      * @return array
      */
-    public function transform(AppointmentService $service): array
+    public function transform(BookingService $service): array
     {
         $transformedService = [
             'id' => $service->id,
@@ -37,7 +38,7 @@ class AppointmentServiceTransformer extends TransformerAbstract
                 'name' => $service->service->name,
                 'duration' => $service->service->duration,
             ],
-            'appointment_id' => $service->appointment_id,
+            'booking_id' => $service->booking_id,
             'created_at' => $service->created_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
             'updated_at' => $service->updated_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
         ];

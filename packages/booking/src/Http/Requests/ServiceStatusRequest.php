@@ -1,14 +1,15 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Http\Requests;
+namespace Paulina\Booking\Http\Requests;
 
-use App\Models\AppointmentStatus;
+use App\Models\BookingStatus;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class ServiceStatusRequest
- * @package Paulina\Appointment\Http\Requests
+ * @package Paulina\Booking\Http\Requests
  * @author Abdul Wadood
  */
 class ServiceStatusRequest extends FormRequest
@@ -31,11 +32,11 @@ class ServiceStatusRequest extends FormRequest
     public function rules(): array
     {
         $statuses = implode(',', [
-            AppointmentStatus::SCHEDULED,
-            AppointmentStatus::ONGOING,
-            AppointmentStatus::COMPLETED,
-            AppointmentStatus::CANCELED,
-            AppointmentStatus::CLIENT_NOT_APPEARED,
+            BookingStatus::SCHEDULED,
+            BookingStatus::ONGOING,
+            BookingStatus::COMPLETED,
+            BookingStatus::CANCELED,
+            BookingStatus::CLIENT_NOT_APPEARED,
         ]);
 
         return [

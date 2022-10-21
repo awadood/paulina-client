@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 return [
@@ -387,12 +388,12 @@ return [
             'coupon-update' => 'Update Coupon',
             'coupon-destroy' => 'Delete Coupon',
 
-            'appointment-agenda' => 'View Agenda',
-            'appointment-store' => 'Create Appointment',
-            'change-service-status' => 'Change Appointment Status',
+            'booking-agenda' => 'View Agenda',
+            'booking-store' => 'Create Booking',
+            'change-service-status' => 'Change Booking Status',
             'change-payment-status' => 'Change Payment Status',
             'change-specialist' => 'Change Specialist',
-            'change-appointment-time' => 'Change Appointment Time',
+            'change-booking-time' => 'Change Booking Time',
             'create-bill' => 'Create Bill',
         ],
     ],

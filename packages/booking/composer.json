@@ -1,6 +1,6 @@
 {
-    "name": "paulina/appointment",
-    "description": "An appointments module for managing the employees schedule",
+    "name": "paulina/booking",
+    "description": "A booking module for managing the employees schedule",
     "type": "library",
     "license": "Commercial",
     "authors": [
@@ -11,18 +11,18 @@
     ],
     "autoload": {
         "psr-4": {
-            "Paulina\\Appointment\\": "src/"
+            "Paulina\\Booking\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Paulina\\Appointment\\Tests\\": "tests/"
+            "Paulina\\Booking\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Paulina\\Appointment\\Providers\\AppointmentServiceProvider"
+                "Paulina\\Booking\\Providers\\BookingServiceProvider"
             ]
         }
     },

@@ -1,23 +1,24 @@
 <?php
+
 declare(strict_types=1);
 
-namespace Paulina\Appointment\Repository;
+namespace Paulina\Booking\Repository;
 
 use App\Models\Cashbook;
-use App\Models\Appointment;
-use App\Models\AppointmentService;
-use App\Models\AppointmentServiceStatus;
+use App\Models\Booking;
+use App\Models\BookingService;
+use App\Models\BookingServiceStatus;
 use App\Models\CashbookEntry;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Paulina\Appointment\Repository\Contracts\IBillRepository;
+use Paulina\Booking\Repository\Contracts\IBillRepository;
 
 /**
  * Class BillRepository
- * @package Paulina\Appointment\Repository
+ * @package Paulina\Booking\Repository
  * @author Abdul Wadood
  */
 class BillRepository implements IBillRepository
@@ -25,23 +26,23 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function createBill(int $clientId, User $user, Appointment $appointment, array $data): void
+    public function createBill(int $clientId, User $user, Booking $booking, array $data): void
     {
         DB::beginTransaction();
         $lastVoucher = Cashbook::where('client_id', $clientId)
-            ->where('tx_date', $appointment->appointment_date)
+            ->where('tx_date', $booking->booking_date)
             ->where('voucher_number', 'like', 'CRV%')
             ->count();
         $voucherNumber = implode('-', [
             'CRV',
-            Str::upper(Carbon::parse($appointment->appointment_date)->format('Y-M-d')),
+            Str::upper(Carbon::parse($booking->booking_date)->format('Y-M-d')),
             Str::padLeft($lastVoucher + 1, 3, '0'),
         ]);
         Cashbook::create([
             'voucher_number' => $voucherNumber,
             'narration' => trans('system.bill.narration'),
-            'tx_date' => $appointment->appointment_date,
-            'tx_year_month' => (int) Carbon::parse($appointment->appointment_date)->format('Y-m'),
+            'tx_date' => $booking->booking_date,
+            'tx_year_month' => (int) Carbon::parse($booking->booking_date)->format('Y-m'),
             'cheque_number' => null,
             'bank_name' => null,
             'bank_branch' => null,
@@ -53,11 +54,11 @@ class BillRepository implements IBillRepository
         ]);
         CashbookEntry::create([]);
         CashbookEntry::create([]);
-        $appointment->update([]);
-        $appointment->services()->update([]);
+        $booking->update([]);
+        $booking->services()->update([]);
 
         DB::commit();
 
-        return ;//$appointment;
+        return; //$booking;
     }
 }

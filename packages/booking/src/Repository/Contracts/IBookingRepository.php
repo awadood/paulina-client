@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Paulina\Booking\Repository\Contracts;
+
+use App\Models\Booking;
+use App\Models\BookingService;
+use Illuminate\Database\Eloquent\Collection;
+
+/**
+ * Class IBookingRepository
+ * @package Paulina\Booking\Repository\Contracts
+ * @author Abdul Wadood
+ */
+interface IBookingRepository
+{
+    /**
+     * @return \Illuminate\Database\Eloquent\Collection|$this
+     */
+    public function listBookings(int $clientId, string $date): Collection|static;
+
+    /**
+     * @param array $data
+     * @return \App\Models\Booking
+     */
+    public function create(array $data): Booking;
+
+    /**
+     * It updates the payment status of an booking service
+     *
+     * @param BookingService $bookingService
+     * @param string $status
+     * @param int $modifier
+     */
+    public function changePaymentStatus(BookingService $bookingService, string $status, int $modifier): void;
+
+    /**
+     * It updates the booking status of an booking service
+     *
+     * @param int $bookingServiceId
+     * @param string $status
+     * @param string|null $notes
+     * @param int $modifier
+     */
+    public function changeServiceStatus(int $bookingServiceId, string $status, ?string $notes, int $modifier): void;
+
+    /**
+     * It updates the employee preferences of an booking service
+     *
+     * @param BookingService $bookingService
+     * @param int $employeeId
+     * @param bool $preferred
+     * @param int $modifier
+     */
+    public function changeSpecialist(
+        BookingService $bookingService,
+        int $employeeId,
+        bool $preferred,
+        int $modifier
+    ): void;
+
+    /**
+     * It updates the booking time of an booking service
+     *
+     * @param BookingService $bookingService
+     * @param string $start
+     * @param string $end
+     * @param int $modifier
+     */
+    public function changeTime(BookingService $bookingService, string $start, string $end, int $modifier): void;
+
+    /**
+     * @param \App\Models\Booking $booking
+     * @param array $data
+     */
+    public function update(Booking $booking, array $data): void;
+}
