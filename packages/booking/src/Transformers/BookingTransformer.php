@@ -29,10 +29,8 @@ class BookingTransformer extends TransformerAbstract
     {
         $transformedBooking = [
             'id' => $booking->id,
-            'booking_date' => $booking->booking_date,
+            'billing_date' => $booking->billing_date,
             'walked_in' => $booking->walked_in,
-            'customer_name' => $booking->customer_name,
-            'contact_number' => $booking->contact_number,
             'customer' => [
                 'id' => $booking->customer->id,
                 'name' => $booking->customer->name,

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Repository;
@@ -36,24 +37,11 @@ class EmployeeRepository extends BaseRepository implements IEmployeeRepository
      */
     public function listSpecialists(int $clientId): Collection|static
     {
-        return Employee::with('user')
-            ->with('services')
+        return Employee::with(['services', 'attendance'])
             ->where('client_id', $clientId)
             ->where('active', true)
             ->where('specialist', true)
             ->orderBy('calling_name')
-            ->get();
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function listSpecialistsForAgenda(int $clientId): Collection|static
-    {
-        return Employee::with('services')
-            ->with('attendance')
-            ->where('specialist', '=', true)
-            ->where('active', '=', true)
             ->get();
     }
 

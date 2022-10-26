@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Http\Controllers;
@@ -8,6 +9,7 @@ use App\Models\Employee;
 use Illuminate\Http\JsonResponse;
 use Paulina\Ems\Repository\Contracts\IEmployeeRepository;
 use Paulina\Ems\Transformers\EmployeeTransformer;
+use Paulina\Ems\Transformers\SpecialistTransformer;
 
 /**
  * Class EmployeeController
@@ -42,7 +44,7 @@ class EmployeeController extends Controller
     public function specialists(): JsonResponse
     {
         $employees = $this->repository->listSpecialists((int) session('client_id'));
-        return response()->json(fractal()->collection($employees)->transformWith(new EmployeeTransformer())->toArray());
+        return response()->json(fractal()->collection($employees)->transformWith(new SpecialistTransformer())->toArray());
     }
 
     /**

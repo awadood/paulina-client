@@ -18,13 +18,19 @@ interface IBookingRepository
     /**
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function listBookings(int $clientId, string $date): Collection|static;
+    public function listBookingServices(int $clientId, string $date): Collection|static;
 
     /**
      * @param array $data
      * @return \App\Models\Booking
      */
-    public function create(array $data): Booking;
+    public function createBooking(array $data): Booking;
+
+    /**
+     * @param array $data
+     * @return \App\Models\BookingService
+     */
+    public function createBookingService(array $data): BookingService;
 
     /**
      * It updates the payment status of an booking service

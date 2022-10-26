@@ -8,8 +8,10 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\BookingService;
 use App\Models\Employee;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BookingRequest;
+use Paulina\Booking\Http\Requests\BookingServiceRequest;
 use Paulina\Booking\Http\Requests\BookingTimeRequest;
 use Paulina\Booking\Http\Requests\PaymentStatusRequest;
 use Paulina\Booking\Http\Requests\ServiceStatusRequest;
@@ -37,25 +39,29 @@ class BookingController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
+     * Display a listing of bookings of the given date. If date is not given then today's bookings are returned.
      *
      * @return \Illuminate\Http\JsonResponse
      */
     public function agenda(): JsonResponse
     {
-        $date = request()->validate(['agenda_date' => 'date_format:Y-m-d']);
-        $services = $this->repository->listBookings((int) session('client_id'), $date['agenda_date']);
+        $rule = ['agenda_date' => 'date_format:Y-m-d'];
+        $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => (new Carbon())->toDateString()];
+
+        $services = $this->repository->listBookingServices((int) session('client_id'), $date['agenda_date']);
         $services = fractal()->collection($services)->transformWith(new BookingServiceTransformer());
+
         return response()->json($services->toArray());
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Store a new booking along with its all booking services. It is
+     * developed for bulk insertion of services. Not for producton.
      *
      * @param \Paulina\Booking\Http\Requests\BookingRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function store(BookingRequest $request): JsonResponse
+    public function createBooking(BookingRequest $request): JsonResponse
     {
         $data = $request->all();
         $user = auth()->user();
@@ -68,10 +74,33 @@ class BookingController extends Controller
             $data['services'][$key]['client_id'] = $data['client_id'];
         }
 
-        $booking = $this->repository->create($data);
+        $booking = $this->repository->createBooking($data);
         $booking = fractal()->item($booking)->transformWith(new BookingTransformer())->toArray();
 
         return response()->json($booking, 201);
+    }
+
+    /**
+     * Store a new booking along with its all booking services. It is
+     * developed for bulk insertion of services. Not for producton.
+     *
+     * @param \Paulina\Booking\Http\Requests\BookingRequest $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function store(BookingServiceRequest $request): JsonResponse
+    {
+        $data = $request->all();
+        $user = auth()->user();
+        $customer = $this->customerRepository->find($data['customer_id']);
+        $data['customer_name'] = $customer->name;
+        $data['contact_number'] = $customer->contact_number;
+        $data['user_id'] = $user->id;
+        $data['client_id'] = session('client_id');
+
+        $service = $this->repository->createBookingService($data);
+        $service = fractal()->item($service)->transformWith(new BookingServiceTransformer())->toArray();
+
+        return response()->json($service, 201);
     }
 
     /**

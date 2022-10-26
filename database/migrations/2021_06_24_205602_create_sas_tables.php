@@ -174,17 +174,16 @@ return new class extends Migration
         });
         Schema::create('bookings', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->date('booking_date');
+            $table->date('billing_date');
             $table->boolean('walked_in');
             $table->string('customer_name');
             $table->string('contact_number');
-            $table->string('particular_products')->nullable(); //TODO should be removed
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
-            $table->index(['client_id', 'booking_date']);
+            $table->index(['client_id', 'billing_date']);
             $table->index('contact_number', null, 'hash');
             $table->index('customer_id', null, 'hash');
 
@@ -551,16 +550,17 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->date('agenda_date');
             $table->boolean('employee_preferred')->default(false);
-            $table->time('start_time');
-            $table->time('end_time');
-            $table->smallInteger('duration_calculated');
-            $table->smallInteger('duration_reserved');
+            $table->time('start_time')->nullable()->comment('It should be null for quick sales. It can be displayed as whole day event on agenda.');
+            $table->time('end_time')->nullable()->comment('same as comments on start_time');
+            $table->smallInteger('reserved_duration');
             $table->string('payment_status');
             $table->unsignedBigInteger('employee_id');
             $table->unsignedBigInteger('booking_id');
             $table->unsignedBigInteger('service_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
+
+            $table->index(['client_id', 'agenda_date']);
 
             $table->foreign('payment_status')->references('code')->on('booking_payment_statuses');
             $table->foreign('employee_id')->references('id')->on('employees');
@@ -572,12 +572,12 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->text('notes')->nullable();
             $table->unsignedBigInteger('booking_service_id');
-            $table->string('status');
+            $table->string('code');
             $table->unsignedBigInteger('modified_by');
             $table->timestamps();
 
             $table->foreign('booking_service_id')->references('id')->on('booking_services');
-            $table->foreign('status')->references('code')->on('booking_statuses');
+            $table->foreign('code')->references('code')->on('booking_statuses');
             $table->foreign('modified_by')->references('id')->on('users');
         });
         Schema::create('customer_jv_transactions', function (Blueprint $table) {

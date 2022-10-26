@@ -60,13 +60,11 @@ class Handler extends ExceptionHandler
                 //ModelNotFoundException is never rendered because it is already mapped.
                 switch ($e) {
                     case $e instanceof NotFoundHttpException:
-                        return response()->json(['error' => 'Message from lang'], 404);
+                        return response()->json(['error' => $e->getMessage()], 404);
                     case $e instanceof AuthenticationException:
-                        return response()->json(['error' => 'aaaaaaaaaaaaa'], 401);
                     case $e instanceof AuthorizationException:
-                        return response()->json(['error' => 'bbbbbbbbb'], 401);
                     case $e instanceof UnauthorizedException:
-                        return response()->json(['error' => 'ccccccccc'], 401);
+                        return response()->json(['error' => $e->getMessage()], 401);
                     case $e instanceof QueryException:
                         $messages['message'] = $e->getMessage();
                         if ($e->getCode() === self::UNIQUE_VIOLATION) {
@@ -85,7 +83,7 @@ class Handler extends ExceptionHandler
                         }
                         return response()->json($validationMessages, $e->status);
                     default:
-                        //return response()->json($e, 500);
+                        //return response()->json($e->getMessage(), 500);
                         return null;
                 }
             }

@@ -31,8 +31,8 @@ class BookingRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'booking_date' => ['required', 'date_format:Y-m-d'],
+        $rules = [
+            'billing_date' => ['required', 'date_format:Y-m-d'],
             'walked_in' => ['required', 'boolean'],
             'customer_id' => ['required', 'exists:App\Models\Customer,id'],
 
@@ -40,14 +40,18 @@ class BookingRequest extends FormRequest
             'services.*.employee_preferred' => ['required', 'boolean'],
             'services.*.start_time' => ['required', 'date_format:H:i:s'],
             'services.*.end_time' => ['required', 'date_format:H:i:s'],
-            'services.*.duration_calculated' => ['required', 'integer'],
-            'services.*.duration_reserved' => ['required', 'integer'],
+            'services.*.reserved_duration' => ['required', 'integer'],
             'services.*.payment_status' => ['required', 'exists:App\Models\BookingPaymentStatus,code'],
-            'services.*.employee_id' => ['required', 'exists:App\Models\Employee,id'],
+            'services.*.employee_id' => ['required', 'exists:App\Models\Employee,id,specialist,true'],
             'services.*.service_id' => ['required', 'exists:App\Models\Service,id'],
 
-            'services.*.serviceStatuses.*.notes' => [new LetterSpaceNumRule()],
+            'services.*.serviceStatuses.*.notes' => ['nullable', new LetterSpaceNumRule()],
             'services.*.serviceStatuses.*.status' => ['required', 'exists:App\Models\BookingStatus,code'],
+
+            'id' => ['nullable', 'numeric', 'integer', 'gt:0'],
+            'booking_id' => ['nullable', 'numeric', 'integer', 'gt:0'],
         ];
+
+        return $rules;
     }
 }

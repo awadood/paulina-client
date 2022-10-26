@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class BookingServiceStatus extends AbstractLogModel
 {
-    protected $fillable = ['notes', 'booking_service_id', 'status', 'modified_by'];
+    protected $fillable = ['notes', 'booking_service_id', 'code', 'modified_by'];
 
     // Relationships
 
@@ -28,9 +28,9 @@ class BookingServiceStatus extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function status(): BelongsTo
+    public function code(): BelongsTo
     {
-        return $this->belongsTo(BookingStatus::class, 'status');
+        return $this->belongsTo(BookingStatus::class, 'code');
     }
 
     /**

@@ -15,12 +15,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Booking extends AbstractLogModel
 {
     protected $fillable = [
-        'booking_date',
+        'billing_date',
         'walked_in',
         'customer_name',
         'contact_number',
-        'particular_products',
-        'username',
         'customer_id',
         'user_id',
         'client_id',

@@ -22,9 +22,10 @@ class BookingRepository implements IBookingRepository
     /**
      * @inheritDoc
      */
-    public function listBookings(int $clientId, string $date): Collection|static
+    public function listBookingServices(int $clientId, string $date): Collection|static
     {
-        return BookingService::where('client_id', $clientId)
+        return BookingService::with(['service', 'employee', 'booking', 'serviceStatuses'])
+            ->where('client_id', $clientId)
             ->where('agenda_date', $date)
             ->orderBy('id')
             ->get();
@@ -33,20 +34,42 @@ class BookingRepository implements IBookingRepository
     /**
      * @inheritDoc
      */
-    public function create(array $data): Booking
+    public function createBooking(array $data): Booking
     {
         DB::beginTransaction();
         $booking = Booking::create($data);
         $booking->services()->createMany($data['services']);
         foreach ($booking->services as $service) {
             $service->serviceStatuses()->create([
-                'status' => BookingStatus::SCHEDULED,
+                'code' => BookingStatus::SCHEDULED,
                 'modified_by' => $data['user_id']
             ]);
         }
         DB::commit();
 
         return $booking;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function createBookingService(array $data): BookingService
+    {
+        DB::beginTransaction();
+        if (!$data['booking_id']) {
+            $data['billing_date'] = $data['agenda_date'];
+            $booking = Booking::create($data);
+            $data['booking_id'] = $booking->id;
+        }
+
+        $bookingService = BookingService::create($data);
+        $bookingService->serviceStatuses()->create([
+            'code' => BookingStatus::SCHEDULED,
+            'modified_by' => $data['user_id']
+        ]);
+        DB::commit();
+
+        return $bookingService;
     }
 
     /**

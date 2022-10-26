@@ -15,39 +15,38 @@ use League\Fractal\TransformerAbstract;
 class BookingServiceTransformer extends TransformerAbstract
 {
     /**
-     * @param \App\Models\BookingService $service
+     * @param \App\Models\BookingService $bookingService
      * @return array
      */
-    public function transform(BookingService $service): array
+    public function transform(BookingService $bookingService): array
     {
         $transformedService = [
-            'id' => $service->id,
-            'agenda_date' => $service->agenda_date,
-            'employee_preferred' => $service->employee_preferred,
-            'start_time' => $service->start_time,
-            'end_time' => $service->end_time,
-            'duration_calculated' => $service->duration_calculated,
-            'duration_reserved' => $service->duration_reserved,
-            'payment_status' => $service->payment_status,
-            'employee' => [
-                'id' => $service->employee->id,
-                'name' => $service->employee->calling_name,
-            ],
-            'service' => [
-                'id' => $service->service->id,
-                'name' => $service->service->name,
-                'duration' => $service->service->duration,
-            ],
-            'booking_id' => $service->booking_id,
-            'created_at' => $service->created_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
-            'updated_at' => $service->updated_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
+            'id' => $bookingService->id,
+            'agenda_date' => $bookingService->agenda_date,
+            'employee_preferred' => $bookingService->employee_preferred,
+            'start_time' => $bookingService->start_time,
+            'end_time' => $bookingService->end_time,
+            'reserved_duration' => $bookingService->reserved_duration,
+            'payment_status' => $bookingService->payment_status,
+            'employee_id' => $bookingService->employee->id,
+            'employee_name' => $bookingService->employee->calling_name,
+            'service_id' => $bookingService->service_id,
+            'service_name' => $bookingService->service->service_name,
+            'created_at' => $bookingService->created_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'), // fetch user TZ
+            'updated_at' => $bookingService->updated_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
+
+            'booking_id' => $bookingService->booking_id,
+            'walked_in' => $bookingService->booking->walked_in,
+            'customer_id' => $bookingService->booking->customer->id,
+            'customer_name' => $bookingService->booking->customer->name,
+            'customer_contact_number' => $bookingService->booking->customer->contact_number,
         ];
 
-        foreach ($service->serviceStatuses as $status) {
+        foreach ($bookingService->serviceStatuses as $status) {
             $transformedService['status'][] = [
                 'id' => $status->id,
                 'notes' => $status->notes,
-                'status' => $status->status,
+                'status' => $status->code,
                 'modifier' => [
                     'id' => $status->modifier->id,
                     'name' => $status->modifier->name,

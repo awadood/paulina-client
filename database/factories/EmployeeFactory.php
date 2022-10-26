@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Factories;
@@ -47,12 +48,12 @@ class EmployeeFactory extends Factory
             'emergency_contact_number' => $this->faker->phoneNumber,
             'additional_info' => 'development purpose',
             'photo' => null,
-            'specialist' => $this->faker->boolean,
+            'specialist' => false, //$this->faker->boolean,
             'gender' => 'Female',
             'department_id' => 1,
             'education_level_id' => 1,
             'designation_id' => 1,
-            //'user_id' => 4,
+            //'user_id' => 4, //assuming no user for employees
             'registered_by' => 3,
             'modified_by' => 3,
             'client_id' => $this->faker->randomDigit() % 2 + 1,

@@ -20,8 +20,10 @@ use Paulina\Booking\Http\Controllers\BillController;
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/bookings', [BookingController::class, 'agenda'])
         ->name(config('permission.route.client.booking-agenda'));
-    Route::post('/bookings', [BookingController::class, 'store'])
+    Route::post('/bookings/with/services', [BookingController::class, 'createBooking'])
         ->name(config('permission.route.client.booking-store'));
+    Route::post('/bookings', [BookingController::class, 'store'])
+        ->name(config('permission.route.client.booking-service-store'));
     Route::post('/bookings/service/status/{service}', [BookingController::class, 'changeServiceStatus'])
         ->name(config('permission.route.client.change-service-status'));
     Route::post('/bookings/payment/status/{service}', [BookingController::class, 'changePaymentStatus'])
