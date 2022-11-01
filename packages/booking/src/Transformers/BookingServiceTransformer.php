@@ -31,28 +31,30 @@ class BookingServiceTransformer extends TransformerAbstract
             'employee_id' => $bookingService->employee->id,
             'employee_name' => $bookingService->employee->calling_name,
             'service_id' => $bookingService->service_id,
-            'service_name' => $bookingService->service->service_name,
-            'created_at' => $bookingService->created_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'), // fetch user TZ
-            'updated_at' => $bookingService->updated_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
+            'service_name' => $bookingService->service->name,
 
             'booking_id' => $bookingService->booking_id,
             'walked_in' => $bookingService->booking->walked_in,
             'customer_id' => $bookingService->booking->customer->id,
             'customer_name' => $bookingService->booking->customer->name,
-            'customer_contact_number' => $bookingService->booking->customer->contact_number,
+            'contact_number' => $bookingService->booking->customer->contact_number,
+            'current_service_status' => '',
         ];
 
-        foreach ($bookingService->serviceStatuses as $status) {
-            $transformedService['status'][] = [
+        // sort statuses 0 index has the latest status
+        foreach ($bookingService->serviceStatuses->sortBy([['id', 'desc']]) as $key => $status) {
+            $transformedService['current_service_status'] = $key === 0 ? $status->code : '';
+
+            $transformedService['statuses'][] = [
                 'id' => $status->id,
                 'notes' => $status->notes,
-                'status' => $status->code,
+                'code' => $status->code,
                 'modifier' => [
                     'id' => $status->modifier->id,
                     'name' => $status->modifier->name,
                 ],
-                'created_at' => $status->created_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
-                'updated_at' => $status->updated_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
+                //'created_at' => $status->created_at->setTimezone(session('config')['TIME_ZONE'])->format('Y-m-d H:i:s'),
+                //'updated_at' => $status->updated_at->setTimezone('Asia/Karachi')->format('Y-m-d H:i:s'),
             ];
         }
 

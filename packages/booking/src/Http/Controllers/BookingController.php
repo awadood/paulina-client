@@ -6,7 +6,9 @@ namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\BookingPaymentStatus;
 use App\Models\BookingService;
+use App\Models\BookingStatus;
 use App\Models\Employee;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -94,6 +96,8 @@ class BookingController extends Controller
         $customer = $this->customerRepository->find($data['customer_id']);
         $data['customer_name'] = $customer->name;
         $data['contact_number'] = $customer->contact_number;
+        $data['payment_status'] = $data['payment_status'] ?? BookingPaymentStatus::UNPAID;
+        $data['status'] = $data['status'] ?? BookingStatus::SCHEDULED;
         $data['user_id'] = $user->id;
         $data['client_id'] = session('client_id');
 

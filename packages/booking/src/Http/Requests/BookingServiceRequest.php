@@ -43,8 +43,8 @@ class BookingServiceRequest extends FormRequest
             'customer_id' => ['required', 'exists:App\Models\Customer,id'],
             'employee_id' => ['required', 'exists:App\Models\Employee,id,specialist,true'],
             'service_id' => ['required', 'exists:App\Models\Service,id'],
-            'payment_status' => ['required', 'exists:App\Models\BookingPaymentStatus,code'],
-            'status' => ['required', 'exists:App\Models\BookingStatus,code'],
+            'payment_status' => ['nullable', 'exists:App\Models\BookingPaymentStatus,code'],
+            'status' => ['nullable', 'exists:App\Models\BookingStatus,code'],
 
             'id' => ['nullable', 'numeric', 'integer', 'gt:0'],
             'booking_id' => ['nullable', 'numeric', 'integer', 'gt:0'],

@@ -48,7 +48,7 @@ class CEPSSeeder extends Seeder
                 }
                 $employee->services()->sync($services);
             }
-            Employee::where('id', '<=', 3)->update(['specialist' => true]);
+            Employee::where('id', '<=', 3)->update(['specialist' => true, 'client_id' => 1]);
         }
     }
 }
