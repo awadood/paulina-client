@@ -391,6 +391,7 @@ return [
             'booking-agenda' => 'View Agenda',
             'booking-store' => 'Create Booking',
             'booking-service-store' => 'Create Booking Service',
+            'booking-service-update' => 'Update Booking Service',
             'change-service-status' => 'Change Booking Status',
             'change-payment-status' => 'Change Payment Status',
             'change-specialist' => 'Change Specialist',

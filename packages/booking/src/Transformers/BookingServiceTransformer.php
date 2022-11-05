@@ -43,7 +43,8 @@ class BookingServiceTransformer extends TransformerAbstract
 
         // sort statuses 0 index has the latest status
         foreach ($bookingService->serviceStatuses->sortBy([['id', 'desc']]) as $key => $status) {
-            $transformedService['current_service_status'] = $key === 0 ? $status->code : '';
+
+            if ($key === 0) $transformedService['current_service_status'] = $status->code;
 
             $transformedService['statuses'][] = [
                 'id' => $status->id,

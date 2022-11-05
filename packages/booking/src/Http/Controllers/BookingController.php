@@ -19,6 +19,7 @@ use Paulina\Booking\Http\Requests\PaymentStatusRequest;
 use Paulina\Booking\Http\Requests\ServiceStatusRequest;
 use Paulina\Booking\Http\Requests\SpecialistRequest;
 use Paulina\Booking\Repository\Contracts\IBookingRepository;
+use Paulina\Booking\Service\AgendaService;
 use Paulina\Booking\Transformers\BookingServiceTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
 use Paulina\Customer\Repository\Contracts\ICustomerRepository;
@@ -30,14 +31,17 @@ use Paulina\Customer\Repository\Contracts\ICustomerRepository;
  */
 class BookingController extends Controller
 {
+    private AgendaService $agendaService;
+
     private IBookingRepository $repository;
 
     private ICustomerRepository $customerRepository;
 
-    public function __construct(IBookingRepository $repository, ICustomerRepository $customerRepository)
+    public function __construct(IBookingRepository $repository, ICustomerRepository $customerRepository, AgendaService $service)
     {
         $this->repository = $repository;
         $this->customerRepository = $customerRepository;
+        $this->agendaService = $service;
     }
 
     /**
@@ -58,7 +62,8 @@ class BookingController extends Controller
 
     /**
      * Store a new booking along with its all booking services. It is
-     * developed for bulk insertion of services. Not for producton.
+     * developed for bulk insertion of services for testing purpose. 
+     * It is not meant for producton.
      *
      * @param \Paulina\Booking\Http\Requests\BookingRequest $request
      * @return \Illuminate\Http\JsonResponse
@@ -83,10 +88,9 @@ class BookingController extends Controller
     }
 
     /**
-     * Store a new booking along with its all booking services. It is
-     * developed for bulk insertion of services. Not for producton.
+     * Store a new booking service along with its booking if not exist. 
      *
-     * @param \Paulina\Booking\Http\Requests\BookingRequest $request
+     * @param \Paulina\Booking\Http\Requests\BookingServiceRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
     public function store(BookingServiceRequest $request): JsonResponse
@@ -108,6 +112,43 @@ class BookingController extends Controller
     }
 
     /**
+     * Display the specified resource.
+     *
+     * @param \App\Models\Booking $booking
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function show(Booking $booking): JsonResponse
+    {
+        return response()->json($booking);
+    }
+
+    /**
+     * @param \App\Models\BookingServiceRequest $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function update(BookingServiceRequest $request): JsonResponse
+    {
+        $data = [];
+
+        $this->repository->update($request, $data);
+
+        return response()->json([], 204);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param \App\Models\Booking $booking
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function destroy(Booking $booking): JsonResponse
+    {
+        $this->repository->destroy($booking->id);
+
+        return response()->json([], 204);
+    }
+
+    /**
      * Changes payment status of the booking service.
      *
      * @param \Paulina\Booking\Http\Requests\PaymentStatusRequest $request
@@ -117,7 +158,7 @@ class BookingController extends Controller
     public function changePaymentStatus(PaymentStatusRequest $request, BookingService $service): JsonResponse
     {
         $this->repository->changePaymentStatus($service, $request->status, session('user_id'));
-        return response()->json();
+        return response()->json([], 204);
     }
 
     /**
@@ -129,8 +170,8 @@ class BookingController extends Controller
      */
     public function changeServiceStatus(ServiceStatusRequest $request, BookingService $service): JsonResponse
     {
-        $this->repository->changeServiceStatus($service->id, $request->status, $request->notes, session('user_id'));
-        return response()->json();
+        $this->agendaService->changeServiceStatus($service, $request->code, $request->notes, session('user_id'));
+        return response()->json([], 204);
     }
 
     /**
@@ -152,7 +193,7 @@ class BookingController extends Controller
             $request->employee_preferred,
             session('user_id'),
         );
-        return response()->json();
+        return response()->json([], 204);
     }
 
     /**
@@ -165,52 +206,6 @@ class BookingController extends Controller
     public function changeBookingTime(BookingTimeRequest $request, BookingService $service): JsonResponse
     {
         $this->repository->changeTime($service, $request->start_time, $request->end_time, session('user_id'));
-        return response()->json();
-    }
-
-    /**
-     * provides with the data after applying all validations.
-     * @return array
-     */
-    private function validatedData(): array
-    {
-        return [];
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param \App\Models\Booking $booking
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function show(Booking $booking): JsonResponse
-    {
-        return response()->json($booking);
-    }
-
-    /**
-     * @param \App\Models\Booking $booking
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function update(Booking $booking): JsonResponse
-    {
-        $data = $this->validatedData(); //TODO whether to keep this method or not.
-
-        $this->repository->update($booking, $data);
-
-        return response()->json([], 204);
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param \App\Models\Booking $booking
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function destroy(Booking $booking): JsonResponse
-    {
-        $this->repository->destroy($booking->id);
-
         return response()->json([], 204);
     }
 }

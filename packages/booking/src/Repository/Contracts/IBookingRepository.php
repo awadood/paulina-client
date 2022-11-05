@@ -42,14 +42,14 @@ interface IBookingRepository
     public function changePaymentStatus(BookingService $bookingService, string $status, int $modifier): void;
 
     /**
-     * It updates the booking status of an booking service
+     * It adds a new the booking status of a booking service
      *
      * @param int $bookingServiceId
-     * @param string $status
+     * @param string $statusCode
      * @param string|null $notes
      * @param int $modifier
      */
-    public function changeServiceStatus(int $bookingServiceId, string $status, ?string $notes, int $modifier): void;
+    public function changeServiceStatus(int $bookingServiceId, string $statusCode, ?string $notes, int $modifier): void;
 
     /**
      * It updates the employee preferences of an booking service

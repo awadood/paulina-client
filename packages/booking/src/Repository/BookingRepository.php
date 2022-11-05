@@ -83,11 +83,11 @@ class BookingRepository implements IBookingRepository
     /**
      * @inheritDoc
      */
-    public function changeServiceStatus(int $bookingServiceId, string $status, ?string $notes, int $modifier): void
+    public function changeServiceStatus(int $bookingServiceId, string $code, ?string $notes, int $modifier): void
     {
         BookingServiceStatus::create([
             'booking_service_id' => $bookingServiceId,
-            'status' => $status,
+            'code' => $code,
             'notes' => $notes,
             'modified_by' => $modifier,
         ]);

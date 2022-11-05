@@ -36,12 +36,12 @@ class ServiceStatusRequest extends FormRequest
             BookingStatus::ONGOING,
             BookingStatus::COMPLETED,
             BookingStatus::CANCELED,
-            BookingStatus::CLIENT_NOT_APPEARED,
+            BookingStatus::NO_SHOW_UP,
         ]);
 
         return [
-            'status' => ['required', 'string', 'max:255', 'in:' . $statuses],
-            'notes' => ['string', 'max:255'],
+            'code' => ['required', 'in:' . $statuses],
+            'notes' => ['nullable', 'string', 'max:255'],
         ];
     }
 }
