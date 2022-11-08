@@ -128,9 +128,9 @@ class BookingController extends Controller
      */
     public function update(BookingServiceRequest $request): JsonResponse
     {
-        $data = [];
+        $data = $request->all();
 
-        $this->repository->update($request, $data);
+        $this->repository->update($data);
 
         return response()->json([], 204);
     }

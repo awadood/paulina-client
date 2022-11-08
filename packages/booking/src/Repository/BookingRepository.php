@@ -8,7 +8,9 @@ use App\Models\Booking;
 use App\Models\BookingService;
 use App\Models\BookingServiceStatus;
 use App\Models\BookingStatus;
+use App\Models\Customer;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Paulina\Booking\Repository\Contracts\IBookingRepository;
 
@@ -19,6 +21,22 @@ use Paulina\Booking\Repository\Contracts\IBookingRepository;
  */
 class BookingRepository implements IBookingRepository
 {
+    /**
+     * @inheritDoc
+     */
+    public function findBooking($id): ?Booking
+    {
+        return Booking::find($id);
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findBookingService($id): ?BookingService
+    {
+        return BookingService::find($id);
+    }
+
     /**
      * @inheritDoc
      */
@@ -116,8 +134,24 @@ class BookingRepository implements IBookingRepository
     /**
      * @inheritDoc
      */
-    public function update(Booking $booking, array $data): void
+    public function update(array $data): void
     {
-        $booking->update($data);
+        DB::beginTransaction();
+
+        Booking::where('id', $data['booking_id'])->update(['walked_in' => $data['walked_in']]);
+
+        BookingService::where('id', $data['id'])->update([
+            'employee_preferred' => $data['employee_preferred'],
+            'start_time' => $data['start_time'],
+            'end_time' => $data['end_time'],
+            'reserved_duration' => $data['reserved_duration'],
+            'service_id' => $data['service_id'],
+        ]);
+
+        Customer::where('id', $data['customer_id'])->update([
+            'conditions' => Arr::exists($data, 'notes') ? $data['notes'] : null
+        ]);
+
+        DB::commit();
     }
 }

@@ -33,7 +33,8 @@ class BookingServiceTransformer extends TransformerAbstract
             'service_id' => $bookingService->service_id,
             'service_name' => $bookingService->service->name,
 
-            'booking_id' => $bookingService->booking_id,
+            'booking_id' => $bookingService->booking->id,
+            'billing_date' => $bookingService->booking->billing_date,
             'walked_in' => $bookingService->booking->walked_in,
             'customer_id' => $bookingService->booking->customer->id,
             'customer_name' => $bookingService->booking->customer->name,

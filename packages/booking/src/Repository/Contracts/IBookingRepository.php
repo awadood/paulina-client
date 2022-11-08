@@ -16,6 +16,18 @@ use Illuminate\Database\Eloquent\Collection;
 interface IBookingRepository
 {
     /**
+     * @param $id
+     * @return \App\Models\Booking|null
+     */
+    public function findBooking($id): ?Booking;
+
+    /**
+     * @param $id
+     * @return \App\Models\BookingService|null
+     */
+    public function findBookingService($id): ?BookingService;
+
+    /**
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
     public function listBookingServices(int $clientId, string $date): Collection|static;
@@ -77,8 +89,9 @@ interface IBookingRepository
     public function changeTime(BookingService $bookingService, string $start, string $end, int $modifier): void;
 
     /**
-     * @param \App\Models\Booking $booking
+     * It updates some fields of booking, service, and customer.
+     * 
      * @param array $data
      */
-    public function update(Booking $booking, array $data): void;
+    public function update(array $data): void;
 }
