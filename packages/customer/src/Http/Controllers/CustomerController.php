@@ -128,6 +128,7 @@ class CustomerController extends Controller
             'dob' => ['nullable', 'date'],
             'nationality' => ['nullable', 'string', 'max:255'],
             'booking_allowed' => ['boolean'],
+            'conditions' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:255'],
             'group_id' => ['required', 'integer'],
         ];
