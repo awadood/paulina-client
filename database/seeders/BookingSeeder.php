@@ -23,7 +23,7 @@ class BookingSeeder extends Seeder
         BookingService::truncate();
         Booking::truncate();
 
-        for ($days = 0; $days >= 0; $days--) {
+        for ($days = 7; $days >= 0; $days--) {
             $date = new Carbon();
             if ($days > 0) {
                 $date = $date->subDays($days);

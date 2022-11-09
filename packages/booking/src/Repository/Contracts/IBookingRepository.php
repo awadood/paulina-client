@@ -93,5 +93,12 @@ interface IBookingRepository
      * 
      * @param array $data
      */
-    public function update(array $data): void;
+    public function update(BookingService $bookingService, array $data): void;
+
+    /**
+     * It updates time slot, duration, and employee.
+     * 
+     * @param array $data
+     */
+    public function updateTimeSlotAndEmployee(BookingService $bookingService, array $data): void;
 }

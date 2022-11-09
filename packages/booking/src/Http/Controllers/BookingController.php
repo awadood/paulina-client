@@ -9,7 +9,6 @@ use App\Models\Booking;
 use App\Models\BookingPaymentStatus;
 use App\Models\BookingService;
 use App\Models\BookingStatus;
-use App\Models\Employee;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BookingRequest;
@@ -17,7 +16,6 @@ use Paulina\Booking\Http\Requests\BookingServiceRequest;
 use Paulina\Booking\Http\Requests\BookingTimeRequest;
 use Paulina\Booking\Http\Requests\PaymentStatusRequest;
 use Paulina\Booking\Http\Requests\ServiceStatusRequest;
-use Paulina\Booking\Http\Requests\SpecialistRequest;
 use Paulina\Booking\Repository\Contracts\IBookingRepository;
 use Paulina\Booking\Service\AgendaService;
 use Paulina\Booking\Transformers\BookingServiceTransformer;
@@ -126,13 +124,26 @@ class BookingController extends Controller
      * @param \App\Models\BookingServiceRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(BookingServiceRequest $request): JsonResponse
+    public function updateBookingService(BookingServiceRequest $request, BookingService $service): JsonResponse
     {
         $data = $request->all();
 
-        $this->repository->update($data);
+        $this->repository->update($service, $data);
 
-        return response()->json([], 204);
+        return response()->json(fractal()->item($service)->transformWith(new BookingServiceTransformer())->toArray());
+    }
+
+    /**
+     * @param \App\Models\BookingServiceRequest $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updateTimeSlotAndEmployee(BookingTimeRequest $request, BookingService $service): JsonResponse
+    {
+        $data = $request->all();
+
+        $this->repository->updateTimeSlotAndEmployee($service, $data);
+
+        return response()->json(fractal()->item($service)->transformWith(new BookingServiceTransformer())->toArray());
     }
 
     /**
@@ -171,41 +182,6 @@ class BookingController extends Controller
     public function changeServiceStatus(ServiceStatusRequest $request, BookingService $service): JsonResponse
     {
         $this->agendaService->changeServiceStatus($service, $request->code, $request->notes, session('user_id'));
-        return response()->json([], 204);
-    }
-
-    /**
-     * Changes employee of the booking service.
-     *
-     * @param \Paulina\Booking\Http\Requests\SpecialistRequest $request
-     * @param \App\Models\BookingService $service
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \Illuminate\Auth\Access\AuthorizationException
-     */
-    public function changeSpecialist(SpecialistRequest $request, BookingService $service): JsonResponse
-    {
-        $employee = Employee::findOrFail($request->employee_id);
-        parent::isIllegalAttempt($employee);
-
-        $this->repository->changeSpecialist(
-            $service,
-            $request->employee_id,
-            $request->employee_preferred,
-            session('user_id'),
-        );
-        return response()->json([], 204);
-    }
-
-    /**
-     * Changes booking time of the booking service.
-     *
-     * @param \Paulina\Booking\Http\Requests\BookingTimeRequest $request
-     * @param \App\Models\BookingService $service
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function changeBookingTime(BookingTimeRequest $request, BookingService $service): JsonResponse
-    {
-        $this->repository->changeTime($service, $request->start_time, $request->end_time, session('user_id'));
         return response()->json([], 204);
     }
 }

@@ -39,7 +39,7 @@ class BookingServiceTransformer extends TransformerAbstract
             'customer_id' => $bookingService->booking->customer->id,
             'customer_name' => $bookingService->booking->customer->name,
             'contact_number' => $bookingService->booking->customer->contact_number,
-            'conditions' => $bookingService->booking->customer->conditions,
+            'conditions' => $bookingService->booking->customer->conditions ?? "",
             'customer_notes' => $bookingService->booking->customer->notes,
             'current_service_status' => '',
         ];

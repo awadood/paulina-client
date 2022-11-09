@@ -25,20 +25,17 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::post('/bookings', [BookingController::class, 'store'])
         ->name(config('permission.route.client.booking-service-store'));
 
-    Route::put('/bookings/{booking}', [BookingController::class, 'update'])
+    Route::put('/bookings/{service}', [BookingController::class, 'updateBookingService'])
         ->name(config('permission.route.client.booking-service-update'));
+
+    Route::put('/bookings/timeslot/specialist/{service}', [BookingController::class, 'updateTimeSlotAndEmployee'])
+        ->name(config('permission.route.client.change-specialist-time'));
 
     Route::put('/bookings/service/status/{service}', [BookingController::class, 'changeServiceStatus'])
         ->name(config('permission.route.client.change-service-status'));
 
     Route::post('/bookings/payment/status/{service}', [BookingController::class, 'changePaymentStatus'])
         ->name(config('permission.route.client.change-payment-status'));
-
-    Route::post('/bookings/service/specialist/{service}', [BookingController::class, 'changeSpecialist'])
-        ->name(config('permission.route.client.change-specialist'));
-
-    Route::post('/bookings/service/time/{service}', [BookingController::class, 'changeBookingTime'])
-        ->name(config('permission.route.client.change-booking-time'));
 
     Route::post('/bookings/create/bill/{booking}', [BillController::class, 'createBill'])
         ->name(config('permission.route.client.create-bill'));

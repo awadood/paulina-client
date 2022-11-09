@@ -134,13 +134,13 @@ class BookingRepository implements IBookingRepository
     /**
      * @inheritDoc
      */
-    public function update(array $data): void
+    public function update(BookingService $bookingService, array $data): void
     {
         DB::beginTransaction();
 
         Booking::where('id', $data['booking_id'])->update(['walked_in' => $data['walked_in']]);
 
-        BookingService::where('id', $data['id'])->update([
+        $bookingService->update([
             'employee_preferred' => $data['employee_preferred'],
             'start_time' => $data['start_time'],
             'end_time' => $data['end_time'],
@@ -153,5 +153,13 @@ class BookingRepository implements IBookingRepository
         ]);
 
         DB::commit();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function updateTimeSlotAndEmployee(BookingService $bookingService, array $data): void
+    {
+        $bookingService->update($data);
     }
 }

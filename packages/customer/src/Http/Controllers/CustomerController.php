@@ -97,7 +97,7 @@ class CustomerController extends Controller
 
         $this->repository->update($customer, $data);
 
-        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray(), 204);
+        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray());
     }
 
     /**

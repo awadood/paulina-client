@@ -48,8 +48,6 @@ class BookingServiceRequest extends FormRequest
         if ($this->method() === 'put') {
             $rules['id'] = ['numeric', 'integer', 'gt:0'];
             $rules['booking_id'] = ['numeric', 'integer', 'gt:0'];
-            $rules['payment_status'] = ['exists:App\Models\BookingPaymentStatus,code'];
-            $rules['status'] = ['exists:App\Models\BookingStatus,code'];
         }
 
         return $rules;
