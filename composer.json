@@ -10,6 +10,7 @@
         "guzzlehttp/guzzle": "^7.2",
         "laravel/fortify": "^1.10",
         "laravel/framework": "^9.0",
+        "laravel/telescope": "^4.9",
         "lezhnev74/pasvl": "^1.0",
         "spatie/laravel-activitylog": "^4.4",
         "spatie/laravel-fractal": "^6.0",
@@ -60,7 +61,9 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": []
+            "dont-discover": [
+                "laravel/telescope"
+            ]
         },
         "merge-plugin": {
             "require": [
