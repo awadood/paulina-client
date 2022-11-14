@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Schedule\Service;
@@ -28,6 +29,24 @@ class ScheduleService
     {
         $this->repository = $repository;
         $this->configRepository = $configRepository;
+    }
+
+    /**
+     * finds the schedule for a given date. If no schedule is found then returns default schedule
+     *
+     * @param string $formattedDate
+     * @param int $clientId
+     * @return \App\Model\WorkSchedule
+     * @throws \Paulina\Schedule\Exceptions\InvalidWorkHoursException
+     */
+    public function findSchedule(string $formattedDate, int $clientId): WorkSchedule
+    {
+        $scheduleId = $this->repository->findScheduleId($clientId, $formattedDate);
+        if (!$scheduleId) {
+            throw new InvalidWorkHoursException(trans('validation.work_hours_not_set'));
+        }
+
+        return $this->repository->find($scheduleId);
     }
 
     /**

@@ -1,13 +1,12 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Schedule\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Http\Rules\LetterSpaceNumRule;
-use App\Models\WorkHour;
 use App\Models\WorkSchedule;
-use App\Util\Constant;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Paulina\Schedule\Http\Requests\ScheduleRequest;
 use Paulina\Schedule\Repository\Contracts\IWorkScheduleRepository;
@@ -40,6 +39,21 @@ class WorkScheduleController extends Controller
         $schedules = $this->repository->list((int) session('client_id'));
         $schedules = fractal()->collection($schedules)->transformWith(new ScheduleTransformer())->toArray();
         return response()->json($schedules);
+    }
+
+    /**
+     * finds the working schedule for the given date, if date is not given, then, returns today's schedule.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function findScheduleByDate(): JsonResponse
+    {
+        $rule = ['agenda_date' => 'date_format:Y-m-d'];
+        $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => (new Carbon())->toDateString()];
+
+        $schedule = $this->scheduleService->findSchedule($date['agenda_date'], (int) session('client_id'));
+
+        return response()->json(fractal()->item($schedule)->transformWith(new ScheduleTransformer())->toArray());
     }
 
     /**

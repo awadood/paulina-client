@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Schedule\Repository;
@@ -79,5 +80,18 @@ class WorkScheduleRepository extends BaseRepository implements IWorkScheduleRepo
             $builder->where($column, $value);
         }
         return $builder->count() > 0;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findScheduleId(int $clientId, string $date): ?int
+    {
+        $schedule = DB::select("select find_schedule($clientId, '$date') AS id");
+        if (is_array($schedule) && $schedule[0]?->id) {
+            return $schedule[0]?->id;
+        }
+
+        return null;
     }
 }

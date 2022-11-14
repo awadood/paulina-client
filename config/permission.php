@@ -262,6 +262,7 @@ return [
             'marketing-project-update' => 'Update Marketing Project',
             'marketing-project-destroy' => 'Delete Marketing Project',
             'schedule-index' => 'List Schedules',
+            'schedule-find' => 'Find Schedule By Date',
             'schedule-store' => 'Create Schedule',
             'schedule-show' => 'View Schedule',
             'schedule-update' => 'Update Schedule',

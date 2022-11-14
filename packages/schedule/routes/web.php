@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,8 @@ Route::middleware(['web', 'auth'])->group(function () {
     Route::middleware(['web', 'auth'])->group(function () {
         Route::get('/schedules', [WorkScheduleController::class, 'index'])
             ->name(config('permission.route.client.schedule-index'));
+        Route::get('/schedules/date', [WorkScheduleController::class, 'findScheduleByDate'])
+            ->name(config('permission.route.client.schedule-find'));
         Route::post('/schedules', [WorkScheduleController::class, 'store'])
             ->name(config('permission.route.client.schedule-store'));
         Route::get('/schedules/{schedule}', [WorkScheduleController::class, 'show'])

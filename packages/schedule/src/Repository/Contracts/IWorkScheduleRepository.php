@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Schedule\Repository\Contracts;
@@ -49,10 +50,20 @@ interface IWorkScheduleRepository extends IBaseRepository
 
     /**
      * check if the standard working hours for the client are already set.
+     * 
      * @param int $clientId
      * @param string $selector
      * @param array $criteria
      * @return bool
      */
     public function isWorkHourAlreadySet(int $clientId, string $selector, array $criteria): bool;
+
+    /**
+     * invokes the find_schedule function to find the schedule id for the given date
+     * 
+     * @param int $clientId
+     * @param string $date
+     * @return int
+     */
+    public function findScheduleId(int $clientId, string $date): ?int;
 }
