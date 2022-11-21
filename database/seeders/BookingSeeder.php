@@ -3,8 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Booking;
-use App\Models\BookingService;
-use App\Models\BookingServiceStatus;
+use App\Models\BookingState;
 use App\Models\BookingStatus;
 use App\Models\Customer;
 use Carbon\Carbon;
@@ -19,72 +18,81 @@ class BookingSeeder extends Seeder
      */
     public function run()
     {
-        BookingServiceStatus::truncate();
-        BookingService::truncate();
         Booking::truncate();
+        BookingStatus::truncate();
 
-        for ($days = 7; $days >= 0; $days--) {
+        for ($days = 0; $days >= 0; $days--) {
             $date = new Carbon();
             if ($days > 0) {
                 $date = $date->subDays($days);
             }
 
-            $this->createRecords($date->toDateString());
+            $this->createRecords($date->timezone('Asia/Karachi')->toDateString());
         }
     }
 
     public function createRecords($date)
     {
-        $booking1 = Booking::create($this->getBooking($date, 1));
-        $booking2 = Booking::create($this->getBooking($date, 2));
-        $booking3 = Booking::create($this->getBooking($date, 3));
-        $booking4 = Booking::create($this->getBooking($date, 4));
-        $booking5 = Booking::create($this->getBooking($date, 5));
+        $c = BookingState::SCHEDULED;
 
-        (BookingService::create($this->getBookingService($date, $booking1->id, '01:00:00', '01:30:00', 30, 'UNPAID', 1, 1)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
-        (BookingService::create($this->getBookingService($date, $booking1->id, '01:15:00', '01:30:00', 15, 'UNPAID', 2, 2)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
-        (BookingService::create($this->getBookingService($date, $booking1->id, '01:35:00', '02:15:00', 40, 'UNPAID', 1, 3)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(1, $date, '01:00:00', '01:30:00', 30, $c, 'UNPAID', 1, 1)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(1, $date, '01:15:00', '01:30:00', 15, $c, 'UNPAID', 2, 2)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(1, $date, '01:35:00', '02:15:00', 40, $c, 'UNPAID', 1, 3)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
 
-        (BookingService::create($this->getBookingService($date, $booking2->id, '01:00:00', '01:30:00', 30, 'UNPAID', 3, 2)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
-        (BookingService::create($this->getBookingService($date, $booking2->id, '01:45:00', '03:00:00', 15, 'UNPAID', 3, 4)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(2, $date, '01:00:00', '01:30:00', 30, $c, 'UNPAID', 3, 2)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(2, $date, '01:45:00', '03:00:00', 15, $c, 'UNPAID', 3, 4)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
 
-        (BookingService::create($this->getBookingService($date, $booking3->id, '02:00:00', '02:45:00', 45, 'UNPAID', 2, 3)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
-        (BookingService::create($this->getBookingService($date, $booking3->id, '02:45:00', '03:15:00', 30, 'UNPAID', 3, 1)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
-        (BookingService::create($this->getBookingService($date, $booking3->id, '03:15:00', '04:00:00', 45, 'UNPAID', 1, 5)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(3, $date, '02:00:00', '02:45:00', 45, $c, 'UNPAID', 2, 3)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(3, $date, '02:45:00', '03:15:00', 30, $c, 'UNPAID', 3, 1)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(3, $date, '03:15:00', '04:00:00', 45, $c, 'UNPAID', 1, 5)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
 
-        (BookingService::create($this->getBookingService($date, $booking4->id, '04:00:00', '04:30:00', 30, 'UNPAID', 1, 1)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
-        (BookingService::create($this->getBookingService($date, $booking4->id, '04:15:00', '04:45:00', 15, 'UNPAID', 2, 2)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
-        (BookingService::create($this->getBookingService($date, $booking4->id, '04:30:00', '04:45:00', 40, 'UNPAID', 3, 3)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(4, $date, '04:00:00', '04:30:00', 30, $c, 'UNPAID', 1, 1)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(4, $date, '04:15:00', '04:45:00', 15, $c, 'UNPAID', 2, 2)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(4, $date, '04:30:00', '04:45:00', 40, $c, 'UNPAID', 3, 3)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
 
-        (BookingService::create($this->getBookingService($date, $booking5->id, '05:00:00', '05:30:00', 30, 'UNPAID', 3, 1)))->serviceStatuses()->createMany([['code' => BookingStatus::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(5, $date, '05:00:00', '05:30:00', 30, $c, 'UNPAID', 3, 1)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
     }
 
-    private function getBooking(string $date, int $id): array
-    {
-        $customer = Customer::find($id);
+    private function getBooking(
+        int $cid,
+        string $adate,
+        string $st,
+        string $et,
+        int $d,
+        string $s,
+        string $p,
+        int $eid,
+        int $sid
+    ): array {
+        $customer = Customer::find($cid);
+
         return [
-            'billing_date' => $date,
-            'walked_in' => $id % 2 === 1,
-            'customer_id' => $customer->id,
             'customer_name' => $customer->name,
             'contact_number' => $customer->contact_number,
-            'user_id' => 4,
-            'client_id' => 1,
-        ];
-    }
-
-    private function getBookingService(string $date, int $bookingId, string $st, string $et, int $d, string $p, int $eid, int $sid): array
-    {
-        return [
-            'agenda_date' => $date,
-            'employee_preferred' => $bookingId % 2 === 1,
+            'agenda_date' => $adate,
+            'walked_in' => $cid % 2 === 1,
+            'employee_preferred' => ($cid * 3) % 2 === 1,
             'start_time' => $st,
             'end_time' => $et,
             'reserved_duration' => $d,
+            'current_state' => $s,
             'payment_status' => $p,
             'employee_id' => $eid,
-            'booking_id' => $bookingId,
             'service_id' => $sid,
+            'customer_id' => $customer->id,
+            'user_id' => 4,
             'client_id' => 1,
         ];
     }

@@ -149,7 +149,7 @@ class Employee extends AbstractLogModel
      */
     public function bookingServices(): HasMany
     {
-        return $this->hasMany(BookingService::class);
+        return $this->hasMany(Booking::class);
     }
 
     /**

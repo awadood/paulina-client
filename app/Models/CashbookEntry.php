@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -15,14 +16,9 @@ class CashbookEntry extends AbstractLogModel
     protected $fillable = [
         'dr_amount',
         'cr_amount',
-        'service_name',
-        'product_name',
-        'employee_name',
-        'discount_name',
-        'promotion_name',
-        'cashbook_id',
         'dr_id',
         'cr_id',
+        'cashbook_id',
         'service_id',
         'product_id',
         'employee_id',
@@ -31,14 +27,6 @@ class CashbookEntry extends AbstractLogModel
     ];
 
     // Relationships
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function cashbook(): \Illuminate\Database\Eloquent\Relations\BelongsTo
-    {
-        return $this->belongsTo(Cashbook::class);
-    }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
@@ -54,6 +42,14 @@ class CashbookEntry extends AbstractLogModel
     public function creditHead(): BelongsTo
     {
         return $this->belongsTo(CoaLevelThree::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function cashbook(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Cashbook::class);
     }
 
     /**

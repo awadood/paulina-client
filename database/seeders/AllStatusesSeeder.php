@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\BookingPaymentStatus;
-use App\Models\BookingStatus;
+use App\Models\PaymentStatus;
+use App\Models\BookingState;
 use App\Models\Attribute;
 use App\Models\DiscountType;
 use App\Models\IncomeSource;
@@ -84,24 +84,24 @@ class AllStatusesSeeder extends Seeder
             ['code' => SurveySummaryActionType::POSITIVE_COMMENT, 'name' => 'Positive Comment'],
         ]);
 
-        BookingStatus::truncate();
-        BookingStatus::insert([
-            ['code' => BookingStatus::SCHEDULED, 'name' => 'Scheduled'],
-            ['code' => BookingStatus::ONGOING, 'name' => 'Ongoing'],
-            ['code' => BookingStatus::OVERTIME, 'name' => 'OVERTIME'],
-            ['code' => BookingStatus::NO_SHOW_UP, 'name' => 'Client Not Shown Up'],
-            ['code' => BookingStatus::COMPLETED, 'name' => 'Completed'],
-            ['code' => BookingStatus::CANCELED, 'name' => 'Canceled'],
+        BookingState::truncate();
+        BookingState::insert([
+            ['code' => BookingState::SCHEDULED, 'name' => 'Scheduled'],
+            ['code' => BookingState::ONGOING, 'name' => 'Ongoing'],
+            ['code' => BookingState::OVERTIME, 'name' => 'Overtime'],
+            ['code' => BookingState::NO_SHOW_UP, 'name' => 'Client Not Shown Up'],
+            ['code' => BookingState::COMPLETED, 'name' => 'Completed'],
+            ['code' => BookingState::CANCELED, 'name' => 'Canceled'],
         ]);
 
-        BookingPaymentStatus::truncate();
-        BookingPaymentStatus::insert([
-            ['code' => BookingPaymentStatus::PAID_CASH, 'name' => 'Paid Cash'],
-            ['code' => BookingPaymentStatus::PAID_CREDIT_CARD, 'name' => 'Paid Debit Card'],
-            ['code' => BookingPaymentStatus::PAID_DEBIT_CARD, 'name' => 'Paid Credit Card'],
-            ['code' => BookingPaymentStatus::PAID_MIXED, 'name' => 'Paid Cash & Span'],
-            ['code' => BookingPaymentStatus::UNPAID, 'name' => 'Not Paid Yet'],
-            ['code' => BookingPaymentStatus::REFUNDED, 'name' => 'Refunded'],
+        PaymentStatus::truncate();
+        PaymentStatus::insert([
+            ['code' => PaymentStatus::PAID_CASH, 'name' => 'Paid Cash'],
+            ['code' => PaymentStatus::PAID_CREDIT_CARD, 'name' => 'Paid Debit Card'],
+            ['code' => PaymentStatus::PAID_DEBIT_CARD, 'name' => 'Paid Credit Card'],
+            ['code' => PaymentStatus::PAID_MIXED, 'name' => 'Paid Cash & Span'],
+            ['code' => PaymentStatus::UNPAID, 'name' => 'Not Paid Yet'],
+            ['code' => PaymentStatus::REFUNDED, 'name' => 'Refunded'],
         ]);
 
         Attribute::truncate();

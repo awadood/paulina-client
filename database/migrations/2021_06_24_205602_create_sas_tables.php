@@ -19,11 +19,11 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('booking_payment_statuses', function (Blueprint $table) {
+        Schema::create('payment_statuses', function (Blueprint $table) {
             $table->string('code')->primary();
             $table->string('name');
         });
-        Schema::create('booking_statuses', function (Blueprint $table) {
+        Schema::create('booking_states', function (Blueprint $table) {
             $table->string('code')->primary();
             $table->string('name');
         });
@@ -170,25 +170,6 @@ return new class extends Migration
             $table->index('contact_number');
 
             $table->foreign('group_id')->references('id')->on('customer_groups');
-            $table->foreign('client_id')->references('id')->on('clients');
-        });
-        Schema::create('bookings', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->date('billing_date');
-            $table->boolean('walked_in');
-            $table->string('customer_name');
-            $table->string('contact_number');
-            $table->unsignedBigInteger('customer_id');
-            $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('client_id');
-            $table->timestamps();
-
-            $table->index(['client_id', 'billing_date']);
-            $table->index('contact_number', null, 'hash');
-            $table->index('customer_id', null, 'hash');
-
-            $table->foreign('customer_id')->references('id')->on('customers');
-            $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('leaves', function (Blueprint $table) {
@@ -431,7 +412,7 @@ return new class extends Migration
             $table->decimal('loan_remaining_balance');
             $table->decimal('gratuity_running_balance')->default(0);
             $table->date('journal_tx_date')->nullable();
-            $table->string('voucher_number');
+            $table->integer('voucher_number')->nullable();
             $table->unsignedBigInteger('employee_id');
             $table->timestamps();
 
@@ -444,7 +425,7 @@ return new class extends Migration
             $table->boolean('service_commission');
             $table->boolean('product_commission');
             $table->date('journal_tx_date');
-            $table->string('voucher_number');
+            $table->integer('voucher_number');
             $table->unsignedBigInteger('employee_id');
             $table->timestamps();
 
@@ -515,7 +496,7 @@ return new class extends Migration
             $table->boolean('approved_by_manager')->default(false);
             $table->boolean('approved_by_owner')->default(false);
             $table->date('journal_tx_date')->nullable();
-            $table->string('voucher_number')->nullable();
+            $table->integer('voucher_number')->nullable();
             $table->unsignedBigInteger('employee_id');
             $table->timestamps();
 
@@ -546,48 +527,61 @@ return new class extends Migration
             $table->foreign('type_id')->references('id')->on('document_types');
             $table->foreign('employee_id')->references('id')->on('employees');
         });
-        Schema::create('booking_services', function (Blueprint $table) {
+        Schema::create('bookings', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->string('customer_name');
+            $table->string('contact_number');
+            $table->date('tx_date')->nullable()->comment('is set when the bill is generated');
+            $table->integer('voucher_number')->nullable();
             $table->date('agenda_date');
+            $table->boolean('walked_in');
             $table->boolean('employee_preferred')->default(false);
             $table->time('start_time')->nullable()->comment('It should be null for quick sales. It can be displayed as whole day event on agenda.');
             $table->time('end_time')->nullable()->comment('same as comments on start_time');
             $table->smallInteger('reserved_duration');
+            $table->string('current_state');
             $table->string('payment_status');
             $table->unsignedBigInteger('employee_id');
-            $table->unsignedBigInteger('booking_id');
             $table->unsignedBigInteger('service_id');
+            $table->unsignedBigInteger('customer_id');
+            $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
             $table->index(['client_id', 'agenda_date']);
+            $table->index(['client_id', 'employee_id']);
+            $table->index(['client_id', 'service_id']);
+            $table->index('contact_number', null, 'hash');
+            $table->index('customer_id', null, 'hash');
 
-            $table->foreign('payment_status')->references('code')->on('booking_payment_statuses');
+            $table->foreign('current_state')->references('code')->on('booking_states');
+            $table->foreign('payment_status')->references('code')->on('payment_statuses');
             $table->foreign('employee_id')->references('id')->on('employees');
-            $table->foreign('booking_id')->references('id')->on('bookings');
             $table->foreign('service_id')->references('id')->on('services');
+            $table->foreign('customer_id')->references('id')->on('customers');
+            $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_id')->references('id')->on('clients');
         });
-        Schema::create('booking_service_statuses', function (Blueprint $table) {
+        Schema::create('booking_statuses', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->text('notes')->nullable();
-            $table->unsignedBigInteger('booking_service_id');
-            $table->string('code');
+            $table->unsignedBigInteger('booking_id');
+            $table->string('state_code');
             $table->unsignedBigInteger('modified_by');
             $table->timestamps();
 
-            $table->foreign('booking_service_id')->references('id')->on('booking_services');
-            $table->foreign('code')->references('code')->on('booking_statuses');
+            $table->foreign('booking_id')->references('id')->on('bookings');
+            $table->foreign('state_code')->references('code')->on('booking_states');
             $table->foreign('modified_by')->references('id')->on('users');
         });
         Schema::create('customer_jv_transactions', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->decimal('dr_amount');
             $table->decimal('cr_amount');
-            $table->string('voucher_number');
             $table->date('tx_date');
+            $table->integer('voucher_number');
             $table->text('notes');
-            $table->text('booking_serialized');
+            $table->text('bookings_serialized')->comment('It is an array of bookings');
             $table->boolean('is_adjustment')->default(false);
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('booking_id');
@@ -873,7 +867,7 @@ return new class extends Migration
         });
         Schema::create('cashbooks', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('voucher_number');
+            $table->integer('voucher_number');
             $table->text('narration');
             $table->date('tx_date');
             $table->smallInteger('tx_year_month');
@@ -882,19 +876,21 @@ return new class extends Migration
             $table->string('bank_branch')->nullable();
             $table->string('user_name');
             $table->boolean('is_adjustment')->default(false);
-            $table->string('payment_option_code');
-            $table->text('booking_serialized');
+            $table->text('bookings_serialized')->comment('It is an array of bookings');
             $table->text('discount_serialized')->nullable();
             $table->text('promotion_serialized')->nullable();
+            $table->string('payment_option_code');
+            $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
             $table->index(['client_id', 'tx_date']);
-            $table->index(['client_id', 'voucher_number']);
+            $table->index(['client_id', 'customer_id']);
             $table->index(['client_id', 'tx_year_month']);
 
             $table->foreign('payment_option_code')->references('code')->on('payment_options');
+            $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_id')->references('id')->on('clients');
         });
@@ -902,14 +898,9 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->decimal('dr_amount');
             $table->decimal('cr_amount');
-            $table->string('service_name');
-            $table->string('product_name');
-            $table->string('employee_name');
-            $table->string('discount_name');
-            $table->string('promotion_name');
-            $table->unsignedBigInteger('cashbook_id');
             $table->string('dr_id');
             $table->string('cr_id');
+            $table->unsignedBigInteger('cashbook_id');
             $table->unsignedBigInteger('service_id');
             $table->unsignedBigInteger('product_id');
             $table->unsignedBigInteger('employee_id');
@@ -925,15 +916,6 @@ return new class extends Migration
             $table->foreign('employee_id')->references('id')->on('employees');
             $table->foreign('discount_id')->references('id')->on('discounts');
             $table->foreign('promotion_id')->references('id')->on('promotions');
-        });
-        Schema::create('cashbook_customer', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->unsignedBigInteger('customer_id');
-            $table->unsignedBigInteger('cashbook_id');
-            $table->timestamps();
-
-            $table->foreign('customer_id')->references('id')->on('customers');
-            $table->foreign('cashbook_id')->references('id')->on('cashbooks');
         });
         Schema::create('closed_months', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -1085,7 +1067,6 @@ return new class extends Migration
         Schema::dropIfExists('expense_transactions');
         Schema::dropIfExists('expenses');
         Schema::dropIfExists('closed_months');
-        Schema::dropIfExists('cashbook_customer');
         Schema::dropIfExists('cashbook_entries');
         Schema::dropIfExists('cashbooks');
         Schema::dropIfExists('promotion_customer');
@@ -1114,8 +1095,7 @@ return new class extends Migration
         Schema::dropIfExists('customer_profiles');
         Schema::dropIfExists('customer_payments');
         Schema::dropIfExists('customer_jv_transactions');
-        Schema::dropIfExists('booking_service_statuses');
-        Schema::dropIfExists('booking_services');
+        Schema::dropIfExists('booking_statuses');
         Schema::dropIfExists('bookings');
         Schema::dropIfExists('customers');
         Schema::dropIfExists('customer_groups');
@@ -1161,7 +1141,7 @@ return new class extends Migration
         Schema::dropIfExists('promotion_statuses');
         Schema::dropIfExists('marital_statuses');
         Schema::dropIfExists('discount_types');
-        Schema::dropIfExists('booking_statuses');
-        Schema::dropIfExists('booking_payment_statuses');
+        Schema::dropIfExists('booking_states');
+        Schema::dropIfExists('payment_statuses');
     }
 };

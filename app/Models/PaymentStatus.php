@@ -7,11 +7,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class BookingPaymentStatus
+ * Class PaymentStatus
  * @package App\Models
  * @author Abdul Wadood
  */
-class BookingPaymentStatus extends AbstractModel
+class PaymentStatus extends AbstractModel
 {
     public const PAID_CASH = 'PAID_CASH';
     public const PAID_CREDIT_CARD = 'PAID_CREDIT_CARD';
@@ -35,6 +35,6 @@ class BookingPaymentStatus extends AbstractModel
      */
     public function bookingServices(): HasMany
     {
-        return $this->hasMany(BookingService::class, 'payment_status');
+        return $this->hasMany(Booking::class, 'payment_status');
     }
 }

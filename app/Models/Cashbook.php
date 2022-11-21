@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -23,9 +24,13 @@ class Cashbook extends AbstractLogModel
         'cheque_number',
         'bank_name',
         'bank_branch',
-        'user_name',
+        'username',
         'is_adjustment',
+        'bookings_serialized',
+        'discount_serialized',
+        'promotion_serialized',
         'payment_option_code',
+        'customer_id',
         'user_id',
         'client_id',
     ];
@@ -38,14 +43,6 @@ class Cashbook extends AbstractLogModel
     public function client(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(Client::class);
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function clientBranch(): \Illuminate\Database\Eloquent\Relations\BelongsTo
-    {
-        return $this->belongsTo(ClientBranch::class);
     }
 
     /**
@@ -65,11 +62,11 @@ class Cashbook extends AbstractLogModel
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function customers(): BelongsToMany
+    public function customer(): BelongsTo
     {
-        return $this->belongsToMany(Customer::class)->withTimestamps();
+        return $this->belongsTo(Customer::class);
     }
 
     /**
@@ -77,6 +74,6 @@ class Cashbook extends AbstractLogModel
      */
     public function entries(): HasMany
     {
-        return $this->hasMany(AccountCashbookEntry::class);
+        return $this->hasMany(CashbookEntry::class);
     }
 }

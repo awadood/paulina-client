@@ -15,10 +15,20 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Booking extends AbstractLogModel
 {
     protected $fillable = [
-        'billing_date',
-        'walked_in',
         'customer_name',
         'contact_number',
+        'tx_date',
+        'voucher_number',
+        'agenda_date',
+        'walked_in',
+        'employee_preferred',
+        'start_time',
+        'end_time',
+        'reserved_duration',
+        'current_state',
+        'payment_status',
+        'employee_id',
+        'service_id',
         'customer_id',
         'user_id',
         'client_id',
@@ -37,6 +47,14 @@ class Booking extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
@@ -45,16 +63,40 @@ class Booking extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function user(): BelongsTo
+    public function service(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Service::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function employee(): BelongsTo
+    {
+        return $this->belongsTo(Employee::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function paymentStatus(): BelongsTo
+    {
+        return $this->belongsTo(PaymentStatus::class, 'payment_status');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function currentState(): BelongsTo
+    {
+        return $this->belongsTo(BookingState::class, 'current_state');
     }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function services(): HasMany
+    public function statuses(): HasMany
     {
-        return $this->hasMany(BookingService::class);
+        return $this->hasMany(BookingStatus::class);
     }
 }
