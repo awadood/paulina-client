@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Http\Requests;
 
+use App\Models\BookingState;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Class BookingTimeRequest
+ * Class StateChangeRequest
  * @package Paulina\Booking\Http\Requests
  * @author Abdul Wadood
  */
-class BookingTimeRequest extends FormRequest
+class StateChangeRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -30,11 +31,17 @@ class BookingTimeRequest extends FormRequest
      */
     public function rules(): array
     {
+        $statuses = implode(',', [
+            BookingState::SCHEDULED,
+            BookingState::ONGOING,
+            BookingState::COMPLETED,
+            BookingState::CANCELED,
+            BookingState::NO_SHOW_UP,
+        ]);
+
         return [
-            'start_time' => ['required', 'date_format:H:i:s'],
-            'end_time' => ['required', 'date_format:H:i:s'],
-            'reserved_duration' => ['required', 'integer', 'gt:0'],
-            'employee_id' => ['required', 'integer'],
+            'state_code' => ['required', 'in:' . $statuses],
+            'notes' => ['nullable', 'string', 'max:255'],
         ];
     }
 }

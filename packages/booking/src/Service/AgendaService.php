@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Service;
 
-use App\Models\BookingService;
+use App\Models\Booking;
 use Paulina\Booking\Repository\BookingRepository;
 
 /**
@@ -24,18 +24,16 @@ class AgendaService
     /**
      * It adds a new booking status of an booking service
      *
-     * @param BookingService $bookingService
+     * @param Booking $booking
      * @param string $statusCode
      * @param string|null $notes
      * @param int $modifier
      */
-    public function changeServiceStatus(BookingService $bookingService, string $statusCode, ?string $notes, int $modifier): void
+    public function updateBookingState(Booking $booking, array $data): void
     {
-        $latestStatus = $bookingService->serviceStatuses()->orderBy('id', 'desc')->first();
-
-        // do not insert a new record into BookingServiceStatus if the latest status code is same as given $statusCode
-        if ($latestStatus->code !== $statusCode) {
-            $this->repository->changeServiceStatus($bookingService->id, $statusCode, $notes, $modifier);
+        // do not insert a new record into BookingStatus if the current state is same as given.
+        if ($booking->current_state !== $data['state_code']) {
+            $this->repository->updateBookingState($booking, $data);
         }
     }
 }

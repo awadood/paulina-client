@@ -6,17 +6,10 @@ namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
-use App\Models\BookingService;
-use App\Models\Employee;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BookingRequest;
-use Paulina\Booking\Http\Requests\BookingTimeRequest;
 use Paulina\Booking\Http\Requests\BillRequest;
-use Paulina\Booking\Http\Requests\PaymentStatusRequest;
-use Paulina\Booking\Http\Requests\ServiceStatusRequest;
-use Paulina\Booking\Http\Requests\SpecialistRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
-use Paulina\Booking\Transformers\BookingServiceTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
 
 /**
@@ -73,41 +66,6 @@ class BillController extends Controller
         $booking = fractal()->item($booking)->transformWith(new BookingTransformer())->toArray();
 
         return response()->json($booking, 201);
-    }
-
-    /**
-     * Changes payment status of the booking service.
-     *
-     * @param \Paulina\Booking\Http\Requests\PaymentStatusRequest $request
-     * @param \App\Models\BookingService $service
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function changePaymentStatus(PaymentStatusRequest $request, BookingService $service): JsonResponse
-    {
-        $this->repository->changePaymentStatus($service, $request->status, session('user_id'));
-        return response()->json();
-    }
-
-    /**
-     * Changes employee of the booking service.
-     *
-     * @param \Paulina\Booking\Http\Requests\SpecialistRequest $request
-     * @param \App\Models\BookingService $service
-     * @return \Illuminate\Http\JsonResponse
-     * @throws \Illuminate\Auth\Access\AuthorizationException
-     */
-    public function changeSpecialist(SpecialistRequest $request, BookingService $service): JsonResponse
-    {
-        $employee = Employee::findOrFail($request->employee_id);
-        parent::isIllegalAttempt($employee);
-
-        $this->repository->changeSpecialist(
-            $service,
-            $request->employee_id,
-            $request->employee_preferred,
-            session('user_id'),
-        );
-        return response()->json();
     }
 
     /**

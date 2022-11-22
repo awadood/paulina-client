@@ -4,14 +4,11 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Repository;
 
-use App\Models\Cashbook;
 use App\Models\Booking;
-use App\Models\BookingService;
-use App\Models\BookingServiceStatus;
+use App\Models\Cashbook;
 use App\Models\CashbookEntry;
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Paulina\Booking\Repository\Contracts\IBillRepository;

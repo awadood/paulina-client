@@ -48,8 +48,10 @@ class WorkScheduleController extends Controller
      */
     public function findScheduleByDate(): JsonResponse
     {
+        $tz = request()->session()->get('config')['TIME_ZONE'] || config('app.timezone');
+        $today = (new Carbon())->timezone($tz)->toDateString();
         $rule = ['agenda_date' => 'date_format:Y-m-d'];
-        $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => (new Carbon())->toDateString()];
+        $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => $today];
 
         $schedule = $this->scheduleService->findSchedule($date['agenda_date'], (int) session('client_id'));
 
@@ -91,7 +93,7 @@ class WorkScheduleController extends Controller
      */
     public function update(ScheduleRequest $request, WorkSchedule $schedule): JsonResponse
     {
-        $this->scheduleService->updateSchedule($schedule, $request->all(), (int)session('client_id'));
+        $this->scheduleService->updateSchedule($schedule, $request->validated(), (int)session('client_id'));
 
         $schedule = fractal()->item($schedule)->transformWith(new ScheduleTransformer())->toArray();
         return response()->json($schedule);

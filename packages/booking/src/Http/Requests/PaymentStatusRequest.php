@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Http\Requests;
 
-use App\Models\BookingPaymentStatus;
+use App\Models\PaymentStatus;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -32,15 +32,15 @@ class PaymentStatusRequest extends FormRequest
     public function rules(): array
     {
         $statuses = implode(',', [
-            BookingPaymentStatus::PAID_CASH,
-            BookingPaymentStatus::PAID_CREDIT_CARD,
-            BookingPaymentStatus::PAID_DEBIT_CARD,
-            BookingPaymentStatus::UNPAID,
-            BookingPaymentStatus::REFUNDED,
+            PaymentStatus::PAID_CASH,
+            PaymentStatus::PAID_CREDIT_CARD,
+            PaymentStatus::PAID_DEBIT_CARD,
+            PaymentStatus::UNPAID,
+            PaymentStatus::REFUNDED,
         ]);
 
         return [
-            'status' => ['required', 'string', 'max:255', 'in:' . $statuses],
+            'payment_status' => ['required', 'string', 'in:' . $statuses],
         ];
     }
 }

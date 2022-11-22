@@ -23,24 +23,23 @@ Route::middleware(['web', 'auth'])->group(function () {
         ->name(config('permission.route.client.booking-agenda'));
 
     Route::post('/bookings', [BookingController::class, 'store'])
-        ->name(config('permission.route.client.booking-service-store'));
+        ->name(config('permission.route.client.booking-store'));
 
-    Route::put('/bookings/{service}', [BookingController::class, 'updateBookingService'])
-        ->name(config('permission.route.client.booking-service-update'));
+    Route::get('/bookings/{booking}', [BookingController::class, 'show'])
+        ->name(config('permission.route.client.booking-show'));
 
-    Route::put('/bookings/timeslot/specialist/{service}', [BookingController::class, 'updateTimeSlotAndEmployee'])
+    Route::put('/bookings/{booking}', [BookingController::class, 'update'])
+        ->name(config('permission.route.client.booking-update'));
+
+    Route::put('/bookings/timeslot/specialist/{booking}', [BookingController::class, 'updateTimeSlotAndEmployee'])
         ->name(config('permission.route.client.change-specialist-time'));
 
-    Route::put('/bookings/service/status/{service}', [BookingController::class, 'changeServiceStatus'])
-        ->name(config('permission.route.client.change-service-status'));
+    Route::put('/bookings/state/{booking}', [BookingController::class, 'updateBookingState'])
+        ->name(config('permission.route.client.change-booking-state'));
 
-    Route::post('/bookings/payment/status/{service}', [BookingController::class, 'changePaymentStatus'])
+    Route::put('/bookings/payment/status/{booking}', [BookingController::class, 'updatePaymentStatus'])
         ->name(config('permission.route.client.change-payment-status'));
 
     Route::post('/bookings/create/bill/{booking}', [BillController::class, 'createBill'])
         ->name(config('permission.route.client.create-bill'));
-
-    //Note: It could be used for testing.
-    Route::post('/bookings/with/services', [BookingController::class, 'createBooking'])
-        ->name(config('permission.route.client.booking-store'));
 });

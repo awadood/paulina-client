@@ -6,19 +6,16 @@ namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
-use App\Models\BookingPaymentStatus;
-use App\Models\BookingService;
-use App\Models\BookingStatus;
+use App\Models\BookingState;
+use App\Models\PaymentStatus;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BookingRequest;
-use Paulina\Booking\Http\Requests\BookingServiceRequest;
-use Paulina\Booking\Http\Requests\BookingTimeRequest;
 use Paulina\Booking\Http\Requests\PaymentStatusRequest;
-use Paulina\Booking\Http\Requests\ServiceStatusRequest;
+use Paulina\Booking\Http\Requests\ResourceChangeRequest;
+use Paulina\Booking\Http\Requests\StateChangeRequest;
 use Paulina\Booking\Repository\Contracts\IBookingRepository;
 use Paulina\Booking\Service\AgendaService;
-use Paulina\Booking\Transformers\BookingServiceTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
 use Paulina\Customer\Repository\Contracts\ICustomerRepository;
 
@@ -49,64 +46,39 @@ class BookingController extends Controller
      */
     public function agenda(): JsonResponse
     {
+        $tz = request()->session()->get('config')['TIME_ZONE'] ?? config('app.timezone');
+        $today = (new Carbon())->timezone($tz)->toDateString();
         $rule = ['agenda_date' => 'date_format:Y-m-d'];
-        $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => (new Carbon())->toDateString()];
+        $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => $today];
 
-        $services = $this->repository->listBookingServices((int) session('client_id'), $date['agenda_date']);
-        $services = fractal()->collection($services)->transformWith(new BookingServiceTransformer());
+        $services = $this->repository->listBookings((int) session('client_id'), $date['agenda_date']);
+        $services = fractal()->collection($services)->transformWith(new BookingTransformer());
 
         return response()->json($services->toArray());
     }
 
     /**
-     * Store a new booking along with its all booking services. It is
-     * developed for bulk insertion of services for testing purpose. 
-     * It is not meant for producton.
+     * Store a new booking service along with its booking if not exist. 
      *
      * @param \Paulina\Booking\Http\Requests\BookingRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function createBooking(BookingRequest $request): JsonResponse
+    public function store(BookingRequest $request): JsonResponse
     {
-        $data = $request->all();
+        $data = $request->validated();
         $user = auth()->user();
         $customer = $this->customerRepository->find($data['customer_id']);
         $data['customer_name'] = $customer->name;
         $data['contact_number'] = $customer->contact_number;
+        $data['payment_status'] = $data['payment_status'] ?? PaymentStatus::UNPAID;
+        $data['current_state'] = $data['current_state'] ?? BookingState::SCHEDULED;
         $data['user_id'] = $user->id;
         $data['client_id'] = session('client_id');
-        foreach ($data['services'] as $key => $service) {
-            $data['services'][$key]['client_id'] = $data['client_id'];
-        }
 
-        $booking = $this->repository->createBooking($data);
+        $booking = $this->repository->create($data);
         $booking = fractal()->item($booking)->transformWith(new BookingTransformer())->toArray();
 
         return response()->json($booking, 201);
-    }
-
-    /**
-     * Store a new booking service along with its booking if not exist. 
-     *
-     * @param \Paulina\Booking\Http\Requests\BookingServiceRequest $request
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function store(BookingServiceRequest $request): JsonResponse
-    {
-        $data = $request->all();
-        $user = auth()->user();
-        $customer = $this->customerRepository->find($data['customer_id']);
-        $data['customer_name'] = $customer->name;
-        $data['contact_number'] = $customer->contact_number;
-        $data['payment_status'] = $data['payment_status'] ?? BookingPaymentStatus::UNPAID;
-        $data['status'] = $data['status'] ?? BookingStatus::SCHEDULED;
-        $data['user_id'] = $user->id;
-        $data['client_id'] = session('client_id');
-
-        $service = $this->repository->createBookingService($data);
-        $service = fractal()->item($service)->transformWith(new BookingServiceTransformer())->toArray();
-
-        return response()->json($service, 201);
     }
 
     /**
@@ -117,33 +89,66 @@ class BookingController extends Controller
      */
     public function show(Booking $booking): JsonResponse
     {
-        return response()->json($booking);
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
+    }
+
+    /**
+     * @param \App\Models\BookingRequest $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function update(BookingRequest $request, Booking $booking): JsonResponse
+    {
+        $data = $request->validated();
+
+        $this->repository->update($booking, $data);
+
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
     }
 
     /**
      * @param \App\Models\BookingServiceRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updateBookingService(BookingServiceRequest $request, BookingService $service): JsonResponse
+    public function updateTimeSlotAndEmployee(ResourceChangeRequest $request, Booking $booking): JsonResponse
     {
-        $data = $request->all();
+        $data = $request->validated();
 
-        $this->repository->update($service, $data);
+        $this->repository->update($booking, $data);
 
-        return response()->json(fractal()->item($service)->transformWith(new BookingServiceTransformer())->toArray());
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
     }
 
     /**
-     * @param \App\Models\BookingServiceRequest $request
+     * Changes state of the booking service.
+     *
+     * @param \Paulina\Booking\Http\Requests\ServiceStatusRequest $request
+     * @param \App\Models\Booking $service
      * @return \Illuminate\Http\JsonResponse
      */
-    public function updateTimeSlotAndEmployee(BookingTimeRequest $request, BookingService $service): JsonResponse
+    public function updateBookingState(StateChangeRequest $request, Booking $booking): JsonResponse
     {
-        $data = $request->all();
+        $data = $request->validated();
+        $data['modified_by'] = session('user_id');
 
-        $this->repository->updateTimeSlotAndEmployee($service, $data);
+        $this->agendaService->updateBookingState($booking, $data);
 
-        return response()->json(fractal()->item($service)->transformWith(new BookingServiceTransformer())->toArray());
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
+    }
+
+    /**
+     * Changes payment status of the booking service.
+     *
+     * @param \Paulina\Booking\Http\Requests\PaymentStatusRequest $request
+     * @param \App\Models\Booking $service
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updatePaymentStatus(PaymentStatusRequest $request, Booking $booking): JsonResponse
+    {
+        $data = $request->validated();
+
+        $this->repository->update($booking, $data);
+
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
     }
 
     /**
@@ -156,32 +161,6 @@ class BookingController extends Controller
     {
         $this->repository->destroy($booking->id);
 
-        return response()->json([], 204);
-    }
-
-    /**
-     * Changes payment status of the booking service.
-     *
-     * @param \Paulina\Booking\Http\Requests\PaymentStatusRequest $request
-     * @param \App\Models\BookingService $service
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function changePaymentStatus(PaymentStatusRequest $request, BookingService $service): JsonResponse
-    {
-        $this->repository->changePaymentStatus($service, $request->status, session('user_id'));
-        return response()->json([], 204);
-    }
-
-    /**
-     * Changes status of the booking service.
-     *
-     * @param \Paulina\Booking\Http\Requests\ServiceStatusRequest $request
-     * @param \App\Models\BookingService $service
-     * @return \Illuminate\Http\JsonResponse
-     */
-    public function changeServiceStatus(ServiceStatusRequest $request, BookingService $service): JsonResponse
-    {
-        $this->agendaService->changeServiceStatus($service, $request->code, $request->notes, session('user_id'));
         return response()->json([], 204);
     }
 }
