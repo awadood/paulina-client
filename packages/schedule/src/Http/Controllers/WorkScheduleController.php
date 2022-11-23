@@ -48,7 +48,7 @@ class WorkScheduleController extends Controller
      */
     public function findScheduleByDate(): JsonResponse
     {
-        $tz = request()->session()->get('config')['TIME_ZONE'] || config('app.timezone');
+        $tz = request()->session()->get('config')['TIME_ZONE'] ?? config('app.timezone');
         $today = (new Carbon())->timezone($tz)->toDateString();
         $rule = ['agenda_date' => 'date_format:Y-m-d'];
         $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => $today];

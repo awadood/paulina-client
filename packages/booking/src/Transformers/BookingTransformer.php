@@ -41,8 +41,6 @@ class BookingTransformer extends TransformerAbstract
             'contact_number' => $booking->customer->contact_number,
             'conditions' => $booking->customer->conditions ?? "",
             'customer_notes' => $booking->customer->notes,
-            'user_id' => $booking->user->id,
-            'user_name' => $booking->user->name,
         ];
 
         // we do not need status history. current state is already included.

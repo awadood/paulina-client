@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
@@ -20,11 +19,10 @@ class Cashbook extends AbstractLogModel
         'narration',
         'tx_date',
         'tx_year_month',
-        'tx_year',
         'cheque_number',
         'bank_name',
         'bank_branch',
-        'username',
+        'user_name',
         'is_adjustment',
         'bookings_serialized',
         'discount_serialized',
@@ -34,6 +32,19 @@ class Cashbook extends AbstractLogModel
         'user_id',
         'client_id',
     ];
+
+    // Lifecycle
+
+    public static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($model) {
+            $model->voucher_number = Cashbook::where('client_id', $model->client_id)
+                ->where('tx_date', $model->tx_date)
+                ->max('voucher_number') + 1;
+        });
+    }
 
     // Relationships
 
