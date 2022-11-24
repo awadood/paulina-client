@@ -10,7 +10,7 @@ use App\Models\Attribute;
 use App\Models\DiscountType;
 use App\Models\IncomeSource;
 use App\Models\MaritalStatus;
-use App\Models\PaymentOption;
+use App\Models\PaymentMethod;
 use App\Models\PromotionStatus;
 use App\Models\SurveyQuestionType;
 use App\Models\SurveySummaryActionType;
@@ -61,13 +61,13 @@ class AllStatusesSeeder extends Seeder
             ['code' => PromotionStatus::CANCELED, 'name' => 'Canceled'],
         ]);
 
-        PaymentOption::truncate();
-        PaymentOption::insert([
-            ['code' => PaymentOption::CASH, 'name' => 'Cash'],
-            ['code' => PaymentOption::CHEQUE, 'name' => 'Cheque'],
-            ['code' => PaymentOption::CREDIT_CARD, 'name' => 'Credit Card'],
-            ['code' => PaymentOption::DEBIT_CARD, 'name' => 'Debit Card'],
-            ['code' => PaymentOption::JV_TRANSACTION, 'name' => 'Journal Voucher'],
+        PaymentMethod::truncate();
+        PaymentMethod::insert([
+            ['code' => PaymentMethod::CASH, 'name' => 'Cash'],
+            ['code' => PaymentMethod::CHEQUE, 'name' => 'Cheque'],
+            ['code' => PaymentMethod::CREDIT_CARD, 'name' => 'Credit Card'],
+            ['code' => PaymentMethod::DEBIT_CARD, 'name' => 'Debit Card'],
+            ['code' => PaymentMethod::JOURNAL_VOUCHER, 'name' => 'Journal Voucher'],
         ]);
 
         SurveyQuestionType::truncate();

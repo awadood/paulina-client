@@ -39,7 +39,7 @@ return new class extends Migration
             $table->string('code')->primary();
             $table->string('name');
         });
-        Schema::create('payment_options', function (Blueprint $table) {
+        Schema::create('payment_methods', function (Blueprint $table) {
             $table->string('code')->primary();
             $table->string('name');
         });
@@ -880,7 +880,7 @@ return new class extends Migration
             $table->text('bookings_serialized')->comment('It is an array of bookings');
             $table->text('discount_serialized')->nullable();
             $table->text('promotion_serialized')->nullable();
-            $table->string('payment_option_code');
+            $table->string('payment_method_code');
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');
@@ -890,7 +890,7 @@ return new class extends Migration
             $table->index(['client_id', 'customer_id']);
             $table->index(['client_id', 'tx_year_month']);
 
-            $table->foreign('payment_option_code')->references('code')->on('payment_options');
+            $table->foreign('payment_method_code')->references('code')->on('payment_methods');
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_id')->references('id')->on('clients');
@@ -1138,7 +1138,7 @@ return new class extends Migration
         Schema::dropIfExists('core_config_data');
         Schema::dropIfExists('core_config');
         Schema::dropIfExists('attributes');
-        Schema::dropIfExists('payment_options');
+        Schema::dropIfExists('payment_methods');
         Schema::dropIfExists('promotion_statuses');
         Schema::dropIfExists('marital_statuses');
         Schema::dropIfExists('discount_types');

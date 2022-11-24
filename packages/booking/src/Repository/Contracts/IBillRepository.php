@@ -16,15 +16,16 @@ use Illuminate\Database\Eloquent\Collection;
 interface IBillRepository
 {
     /**
-     * list all billable bookings on the given date with +/- 1 day. Billable
-     * booking is defined as the payment status is UNPAID and booking state
-     * is neither CANCELED nor NO_SHOW_UP
+     * list all billable bookings on the given date with +/- 1 day for a
+     * customer. Billable booking is defined as the payment status is UNPAID
+     * and booking state is neither CANCELED nor NO_SHOW_UP
      * 
      * @param int $clientId
      * @param string $agendaDate
+     * @param string $contactNumber
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function listBillableBookings(int $clientId, string $agendaDate): Collection|static;
+    public function listBillableBookings(int $clientId, string $agendaDate, string $contactNumber): Collection|static;
 
     /**
      * @param int $clientId

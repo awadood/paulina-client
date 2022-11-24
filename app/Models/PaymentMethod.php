@@ -1,20 +1,21 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
 
 /**
- * Class PaymentOption
+ * Class PaymentMethod
  * @package App\Models
  * @author Abdul Wadood
  */
-class PaymentOption extends AbstractModel
+class PaymentMethod extends AbstractModel
 {
     public const CASH = 'CASH';
     public const CHEQUE = 'CHEQUE';
     public const CREDIT_CARD = 'CREDIT_CARD';
     public const DEBIT_CARD = 'DEBIT_CARD';
-    public const JV_TRANSACTION = 'JV_TRANSACTION';
+    public const JOURNAL_VOUCHER = 'JOURNAL_VOUCHER';
 
     protected $fillable = ['code', 'name'];
 

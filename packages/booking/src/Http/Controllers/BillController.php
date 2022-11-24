@@ -68,14 +68,9 @@ class BillController extends Controller
      * @param \App\Models\Booking $booking
      * @return \Illuminate\Http\JsonResponse
      */
-    public function showBillables(): JsonResponse
+    public function showBillables(string $agendaDate, string $contactNumber): JsonResponse
     {
-        $tz = request()->session()->get('config')['TIME_ZONE'] ?? config('app.timezone');
-        $today = (new Carbon())->timezone($tz)->toDateString();
-        $rule = ['agenda_date' => 'date_format:Y-m-d'];
-        $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => $today];
-
-        $bookings = $this->repository->listBillableBookings((int) session('client_id'), $date['agenda_date']);
+        $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $contactNumber);
 
         return response()->json(fractal()->item($bookings)->transformWith(new BillablesTransformer())->toArray());
     }

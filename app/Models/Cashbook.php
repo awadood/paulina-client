@@ -74,9 +74,9 @@ class Cashbook extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function paymentOption(): BelongsTo
+    public function paymentMethod(): BelongsTo
     {
-        return $this->belongsTo(PaymentOption::class);
+        return $this->belongsTo(PaymentMethod::class);
     }
 
     /**

@@ -26,12 +26,13 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function listBillableBookings(int $clientId, string $agendaDate): Collection|static
+    public function listBillableBookings(int $clientId, string $agendaDate, string $contactNumber): Collection|static
     {
         $from = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDate();
         $to = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDate();
         return Booking::where('client_id', $clientId)
             ->whereBetween('agenda_date', [$from, $to])
+            ->where('contact_number', $contactNumber)
             ->where('payment_status', PaymentStatus::UNPAID)
             ->where('current_state', '<>', BookingState::CANCELED)
             ->where('current_state', '<>', BookingState::NO_SHOW_UP)
