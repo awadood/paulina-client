@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace Paulina\Booking\Repository;
 
 use App\Models\Booking;
+use App\Models\BookingState;
 use App\Models\Cashbook;
 use App\Models\CashbookEntry;
+use App\Models\PaymentStatus;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
@@ -23,6 +26,22 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
+    public function listBillableBookings(int $clientId, string $agendaDate): Collection|static
+    {
+        $from = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDate();
+        $to = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDate();
+        return Booking::where('client_id', $clientId)
+            ->whereBetween('agenda_date', [$from, $to])
+            ->where('payment_status', PaymentStatus::UNPAID)
+            ->where('current_state', '<>', BookingState::CANCELED)
+            ->where('current_state', '<>', BookingState::NO_SHOW_UP)
+            ->orderBy('id')
+            ->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function createBill(int $clientId, User $user, Booking $booking, array $data): void
     {
         DB::beginTransaction();
@@ -32,7 +51,7 @@ class BillRepository implements IBillRepository
             ->count();
         $voucherNumber = implode('-', [
             'CRV',
-            Str::upper(Carbon::parse($booking->booking_date)->format('Y-M-d')),
+            Str::upper(Carbon::parse($booking->booking_date)->format('Y-M-d')), //y-m-d
             Str::padLeft($lastVoucher + 1, 3, '0'),
         ]);
         Cashbook::create([

@@ -19,6 +19,12 @@ use Paulina\Booking\Http\Controllers\BillController;
 
 Route::middleware(['web', 'auth'])->group(function () {
 
+    /*
+    |--------------------------------------------------------------------------
+    | Bookings
+    |--------------------------------------------------------------------------
+    */
+
     Route::get('/bookings', [BookingController::class, 'agenda'])
         ->name(config('permission.route.client.booking-agenda'));
 
@@ -39,6 +45,15 @@ Route::middleware(['web', 'auth'])->group(function () {
 
     Route::put('/bookings/payment/status/{booking}', [BookingController::class, 'updatePaymentStatus'])
         ->name(config('permission.route.client.change-payment-status'));
+
+    /*
+    |--------------------------------------------------------------------------
+    | Billing
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/bills/billables', [BillController::class, 'showBillables'])
+        ->name(config('permission.route.client.bill-show-billables'));
 
     Route::post('/bookings/create/bill/{booking}', [BillController::class, 'createBill'])
         ->name(config('permission.route.client.create-bill'));

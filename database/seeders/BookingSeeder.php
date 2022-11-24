@@ -21,13 +21,11 @@ class BookingSeeder extends Seeder
         Booking::truncate();
         BookingStatus::truncate();
 
-        for ($days = 0; $days >= 0; $days--) {
-            $date = new Carbon();
-            if ($days > 0) {
-                $date = $date->subDays($days);
-            }
-
+        $days = 9;
+        $date = (new Carbon())->subDays($days / 2);
+        for ($i = 0; $i < $days; $i++) {
             $this->createRecords($date->timezone('Asia/Karachi')->toDateString());
+            $date = $date->addDay();
         }
     }
 

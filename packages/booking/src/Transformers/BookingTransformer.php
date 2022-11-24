@@ -20,7 +20,8 @@ class BookingTransformer extends TransformerAbstract
      */
     public function transform(Booking $booking): array
     {
-        $transformedBooking = [
+        // we do not need status history. current state is already included.
+        return [
             'id' => $booking->id,
             'tx_date' => $booking->tx_date,
             'voucher_number' => $booking->voucher_number,
@@ -42,8 +43,5 @@ class BookingTransformer extends TransformerAbstract
             'conditions' => $booking->customer->conditions ?? "",
             'customer_notes' => $booking->customer->notes,
         ];
-
-        // we do not need status history. current state is already included.
-        return $transformedBooking;
     }
 }

@@ -6,6 +6,7 @@ namespace Paulina\Booking\Repository\Contracts;
 
 use App\Models\Booking;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
  * Class IBillRepository
@@ -14,6 +15,17 @@ use App\Models\User;
  */
 interface IBillRepository
 {
+    /**
+     * list all billable bookings on the given date with +/- 1 day. Billable
+     * booking is defined as the payment status is UNPAID and booking state
+     * is neither CANCELED nor NO_SHOW_UP
+     * 
+     * @param int $clientId
+     * @param string $agendaDate
+     * @return \Illuminate\Database\Eloquent\Collection|$this
+     */
+    public function listBillableBookings(int $clientId, string $agendaDate): Collection|static;
+
     /**
      * @param int $clientId
      * @param \App\Models\Booking $booking

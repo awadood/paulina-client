@@ -396,6 +396,7 @@ return [
             'change-specialist-time' => 'Update Specialist and Booking Time',
             'change-booking-state' => 'Change Booking State',
             'change-payment-status' => 'Change Payment Status',
+            'bill-show-billables' => 'Find Billable Bookings',
             'create-bill' => 'Create Bill',
         ],
     ],

@@ -868,9 +868,10 @@ return new class extends Migration
         Schema::create('cashbooks', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->integer('voucher_number');
-            $table->text('narration');
+            $table->string('tx_type');
             $table->date('tx_date');
             $table->smallInteger('tx_year_month');
+            $table->text('narration');
             $table->string('cheque_number')->nullable();
             $table->string('bank_name')->nullable();
             $table->string('bank_branch')->nullable();

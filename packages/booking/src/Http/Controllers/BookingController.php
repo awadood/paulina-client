@@ -51,14 +51,14 @@ class BookingController extends Controller
         $rule = ['agenda_date' => 'date_format:Y-m-d'];
         $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => $today];
 
-        $services = $this->repository->listBookings((int) session('client_id'), $date['agenda_date']);
-        $services = fractal()->collection($services)->transformWith(new BookingTransformer());
+        $bookings = $this->repository->listBookings((int) session('client_id'), $date['agenda_date']);
+        $bookings = fractal()->collection($bookings)->transformWith(new BookingTransformer());
 
-        return response()->json($services->toArray());
+        return response()->json($bookings->toArray());
     }
 
     /**
-     * Store a new booking service along with its booking if not exist. 
+     * Store a newly created booking in storage.
      *
      * @param \Paulina\Booking\Http\Requests\BookingRequest $request
      * @return \Illuminate\Http\JsonResponse
@@ -93,6 +93,8 @@ class BookingController extends Controller
     }
 
     /**
+     * Updates the booking's data partially not all the fields
+     * 
      * @param \App\Models\BookingRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
@@ -106,7 +108,9 @@ class BookingController extends Controller
     }
 
     /**
-     * @param \App\Models\BookingServiceRequest $request
+     * Updates the time slots and employee
+     * 
+     * @param \App\Models\ResourceChangeRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
     public function updateTimeSlotAndEmployee(ResourceChangeRequest $request, Booking $booking): JsonResponse
@@ -119,10 +123,10 @@ class BookingController extends Controller
     }
 
     /**
-     * Changes state of the booking service.
+     * Changes state of the booking.
      *
-     * @param \Paulina\Booking\Http\Requests\ServiceStatusRequest $request
-     * @param \App\Models\Booking $service
+     * @param \Paulina\Booking\Http\Requests\StateChangeRequest $request
+     * @param \App\Models\Booking $booking
      * @return \Illuminate\Http\JsonResponse
      */
     public function updateBookingState(StateChangeRequest $request, Booking $booking): JsonResponse
@@ -136,10 +140,10 @@ class BookingController extends Controller
     }
 
     /**
-     * Changes payment status of the booking service.
+     * Changes payment status of the booking.
      *
      * @param \Paulina\Booking\Http\Requests\PaymentStatusRequest $request
-     * @param \App\Models\Booking $service
+     * @param \App\Models\Booking $booking
      * @return \Illuminate\Http\JsonResponse
      */
     public function updatePaymentStatus(PaymentStatusRequest $request, Booking $booking): JsonResponse

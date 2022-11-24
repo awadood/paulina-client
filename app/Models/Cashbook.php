@@ -14,11 +14,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Cashbook extends AbstractLogModel
 {
+    public const TX_CRV = 'CRV';
+    public const TX_CPV = 'CPV';
+    public const TX_BRV = 'BRV';
+    public const TX_BPV = 'BPV';
+    public const TX_JV = 'JV';
+
     protected $fillable = [
         'voucher_number',
-        'narration',
+        'tx_type',
         'tx_date',
         'tx_year_month',
+        'narration',
         'cheque_number',
         'bank_name',
         'bank_branch',
