@@ -68,9 +68,9 @@ class BillController extends Controller
      * @param \App\Models\Booking $booking
      * @return \Illuminate\Http\JsonResponse
      */
-    public function showBillables(string $agendaDate, string $contactNumber): JsonResponse
+    public function showBillables(string $agendaDate, int $customerId): JsonResponse
     {
-        $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $contactNumber);
+        $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
 
         return response()->json(fractal()->item($bookings)->transformWith(new BillablesTransformer())->toArray());
     }

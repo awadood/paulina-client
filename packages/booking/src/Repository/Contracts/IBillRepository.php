@@ -22,10 +22,10 @@ interface IBillRepository
      * 
      * @param int $clientId
      * @param string $agendaDate
-     * @param string $contactNumber
+     * @param int $customerId
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function listBillableBookings(int $clientId, string $agendaDate, string $contactNumber): Collection|static;
+    public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection|static;
 
     /**
      * @param int $clientId
