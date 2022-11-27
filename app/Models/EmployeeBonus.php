@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class EmployeeBonus extends AbstractLogModel
 {
     protected $fillable = ['amount', 'bonus_id', 'employee_id',];
+
+    protected $casts = ['amount' => 'float'];
 
     // Relationships
 

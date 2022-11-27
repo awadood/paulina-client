@@ -40,6 +40,11 @@ class Cashbook extends AbstractLogModel
         'client_id',
     ];
 
+    protected $casts = [
+        'dr_amount' => 'float',
+        'cr_amount' => 'float',
+    ];
+
     // Lifecycle
 
     public static function boot()

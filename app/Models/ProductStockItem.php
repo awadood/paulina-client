@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -21,6 +22,12 @@ class ProductStockItem extends AbstractLogModel
         'notify_stock_quantity',
         'product_id',
         'product_stock_id',
+    ];
+
+    protected $casts = [
+        'cost_price' => 'float',
+        'retail_price' => 'float',
+        'sales_commission' => 'float',
     ];
 
     // Relationships

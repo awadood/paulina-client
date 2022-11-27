@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -25,6 +26,12 @@ class ProductStockItemStatus extends AbstractLogModel
         'sales_commission',
         'product_stock_id',
         'product_id',
+    ];
+
+    protected $casts = [
+        'cost_price' => 'float',
+        'retail_price' => 'float',
+        'sales_commission' => 'float',
     ];
 
     public $timestamps = false;

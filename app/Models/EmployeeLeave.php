@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -26,6 +27,8 @@ class EmployeeLeave extends AbstractLogModel
         'modified_by',
         'employee_id',
     ];
+
+    protected $casts = ['leave_date' => 'float'];
 
     // Relationships
 

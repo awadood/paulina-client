@@ -65,7 +65,8 @@ class BillController extends Controller
      * Display all the bookings which are due to be billed. If the date is not
      * given then today's date is chosen.
      *
-     * @param \App\Models\Booking $booking
+     * @param string $agendaDate
+     * @param int $customerId
      * @return \Illuminate\Http\JsonResponse
      */
     public function showBillables(string $agendaDate, int $customerId): JsonResponse

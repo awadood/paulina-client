@@ -22,7 +22,7 @@ class BillablesTransformer extends TransformerAbstract
     {
         $billables = [];
         foreach ($bookings as $booking) {
-            $billables[$booking->customer->contact_number][] = [
+            $billables[] = [
                 'id' => $booking->id,
                 'tx_date' => $booking->tx_date,
                 'voucher_number' => $booking->voucher_number,
@@ -34,15 +34,14 @@ class BillablesTransformer extends TransformerAbstract
                 'reserved_duration' => $booking->reserved_duration,
                 'current_state' => $booking->current_state,
                 'payment_status' => $booking->payment_status,
-                'employee_id' => $booking->employee->id,
-                'employee_name' => $booking->employee->calling_name,
+                'employee_id' => $booking->employee_id,
                 'service_id' => $booking->service_id,
                 'service_name' => $booking->service->name,
-                'customer_id' => $booking->customer->id,
-                'customer_name' => $booking->customer->name,
-                'contact_number' => $booking->customer->contact_number,
-                'conditions' => $booking->customer->conditions ?? "",
-                'customer_notes' => $booking->customer->notes,
+                'retail_price' => $booking->service->retail_price,
+                'new_price' => $booking->service->retail_price,
+                'customer_id' => $booking->customer_id,
+                'customer_name' => $booking->customer_name,
+                'contact_number' => $booking->contact_number,
             ];
         }
 

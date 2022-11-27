@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -31,6 +32,16 @@ class EmployeeGratuityDemand extends AbstractLogModel
         'manager_id',
         'owner_id',
         'employee_id',
+    ];
+
+    protected $casts = [
+        'amount' => 'float',
+        'amount_approved_by_manager' => 'float',
+        'amount_approved_by_owner' => 'float',
+        'deduction_per_month' => 'float',
+        'pending_loan' => 'float',
+        'can_avail_upto' => 'float',
+        'total_gratuity_amount' => 'float',
     ];
 
     public $timestamps = false;

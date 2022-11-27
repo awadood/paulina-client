@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -24,6 +25,12 @@ class Service extends AbstractLogModel
         'income_source_code',
         'group_id',
         'client_id',
+    ];
+
+    protected $casts = [
+        'retail_price' => 'float',
+        'cost_price' => 'float',
+        'commission' => 'float',
     ];
 
     // Relationships

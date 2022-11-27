@@ -880,6 +880,7 @@ return new class extends Migration
             $table->text('bookings_serialized')->comment('It is an array of bookings');
             $table->text('discount_serialized')->nullable();
             $table->text('promotion_serialized')->nullable();
+            $table->text('products_serialized')->nullable();
             $table->string('payment_method_code');
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');

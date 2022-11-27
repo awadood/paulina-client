@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -13,6 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Discount extends AbstractLogModel
 {
     protected $fillable = ['name', 'amount', 'active', 'discount_type_code', 'customer_group_id', 'client_id'];
+
+    protected $casts = ['amount' => 'float'];
 
     // Relationships
 

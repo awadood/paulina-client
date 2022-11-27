@@ -26,6 +26,11 @@ class CashbookEntry extends AbstractLogModel
         'promotion_id',
     ];
 
+    protected $casts = [
+        'dr_amount' => 'float',
+        'cr_amount' => 'float',
+    ];
+
     // Relationships
 
     /**
