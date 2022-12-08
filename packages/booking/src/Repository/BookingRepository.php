@@ -33,7 +33,7 @@ class BookingRepository extends BaseRepository implements IBookingRepository
      */
     public function listBookings(int $clientId, string $date): Collection|static
     {
-        return Booking::with(['service', 'employee'])
+        return Booking::with(['service', 'employee', 'customer'])
             ->where('client_id', $clientId)
             ->where('agenda_date', $date)
             ->orderBy('id')
