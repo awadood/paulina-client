@@ -870,7 +870,7 @@ return new class extends Migration
             $table->integer('voucher_number');
             $table->string('tx_type');
             $table->date('tx_date');
-            $table->smallInteger('tx_year_month');
+            $table->integer('tx_year_month');
             $table->text('narration');
             $table->string('cheque_number')->nullable();
             $table->string('bank_name')->nullable();
@@ -881,7 +881,6 @@ return new class extends Migration
             $table->text('discount_serialized')->nullable();
             $table->text('promotion_serialized')->nullable();
             $table->text('products_serialized')->nullable();
-            $table->string('payment_method_code');
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');
@@ -891,28 +890,29 @@ return new class extends Migration
             $table->index(['client_id', 'customer_id']);
             $table->index(['client_id', 'tx_year_month']);
 
-            $table->foreign('payment_method_code')->references('code')->on('payment_methods');
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('cashbook_entries', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->decimal('dr_amount');
-            $table->decimal('cr_amount');
-            $table->string('dr_id');
-            $table->string('cr_id');
+            $table->decimal('dr_amount')->default(0);
+            $table->decimal('cr_amount')->default(0);
             $table->unsignedBigInteger('cashbook_id');
-            $table->unsignedBigInteger('service_id');
-            $table->unsignedBigInteger('product_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->unsignedBigInteger('discount_id');
-            $table->unsignedBigInteger('promotion_id');
+            $table->string('dr_id')->nullable();
+            $table->string('cr_id')->nullable();
+            $table->string('payment_method_code');
+            $table->unsignedBigInteger('service_id')->nullable();
+            $table->unsignedBigInteger('product_id')->nullable();
+            $table->unsignedBigInteger('employee_id')->nullable();
+            $table->unsignedBigInteger('discount_id')->nullable();
+            $table->unsignedBigInteger('promotion_id')->nullable();
             $table->timestamps();
 
             $table->foreign('cashbook_id')->references('id')->on('cashbooks');
             $table->foreign('dr_id')->references('id')->on('coa_level_3');
             $table->foreign('cr_id')->references('id')->on('coa_level_3');
+            $table->foreign('payment_method_code')->references('code')->on('payment_methods');
             $table->foreign('service_id')->references('id')->on('services');
             $table->foreign('product_id')->references('id')->on('products');
             $table->foreign('employee_id')->references('id')->on('employees');

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Seeders;
@@ -135,7 +136,7 @@ class CoaTablesSeeder extends Seeder
             ['printing_and_stationery', 'Printing And Stationery', 'expenditure', 'administrative_expenses'],
             ['rent', 'Rent', 'expenditure', 'administrative_expenses'],
             ['service_charges', 'Service Charges', 'expenditure', 'administrative_expenses'],
-            ['staff salaries and wages', 'Staff Salaries And Wages', 'expenditure', 'administrative_expenses'],
+            ['salaries_and_wages', 'Salaries And Wages', 'expenditure', 'administrative_expenses'],
             ['uniforms', 'Uniforms', 'expenditure', 'administrative_expenses'],
 
             ['product_sales_commission', 'Product Sale Commission', 'expenditure', 'commissions'],
@@ -207,8 +208,8 @@ class CoaTablesSeeder extends Seeder
 
             ['building_lease', 'Building Lease', 'current_liabilities', 'lease'],
 
-//            ['gst_payable', 'GST Payable', 'current_liabilities', 'tax_payable'],
-//            ['vat_payable', 'VAT Payable', 'current_liabilities', 'tax_payable'],
+            //['gst_payable', 'GST Payable', 'current_liabilities', 'tax_payable'],
+            //['vat_payable', 'VAT Payable', 'current_liabilities', 'tax_payable'],
             ['tax_payable', 'Tax Payable', 'current_liabilities', 'tax_payable'],
         ];
     }
