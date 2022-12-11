@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -7,11 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class EmployeeDesignation
+ * Class Designation
  * @package App\Models
  * @author Abdul Wadood
  */
-class EmployeeDesignation extends AbstractLogModel
+class Designation extends AbstractLogModel
 {
     protected $fillable = ['title', 'client_id'];
 

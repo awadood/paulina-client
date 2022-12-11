@@ -9,6 +9,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
+use Paulina\Boooking\Exceptions\BillableNotFoundException;
 use Paulina\Schedule\Exceptions\InvalidWorkHoursException;
 use Spatie\Permission\Exceptions\UnauthorizedException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -75,6 +76,7 @@ class Handler extends ExceptionHandler
                         }
                         return response()->json($messages, 422);
                     case $e instanceof InvalidWorkHoursException:
+                    case $e instanceof BillableNotFoundException:
                         return response()->json(['message' => $e->getMessage()], $e->getCode());
                     case $e instanceof ValidationException:
                         $validationMessages['message'] = $e->getMessage();

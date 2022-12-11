@@ -109,7 +109,7 @@ class Employee extends AbstractLogModel
      */
     public function services(): BelongsToMany
     {
-        return $this->belongsToMany(Service::class)->withTimestamps();
+        return $this->belongsToMany(Service::class);
     }
 
     /**

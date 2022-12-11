@@ -47,14 +47,6 @@ return new class extends Migration
             $table->string('code')->primary();
             $table->string('name');
         });
-        Schema::create('survey_question_types', function (Blueprint $table) {
-            $table->string('code')->primary();
-            $table->string('name');
-        });
-        Schema::create('survey_summary_action_types', function (Blueprint $table) {
-            $table->string('code')->primary();
-            $table->string('name');
-        });
         Schema::create('core_config', function (Blueprint $table) {
             $table->string('code')->primary();
             $table->string('label');
@@ -216,7 +208,7 @@ return new class extends Migration
 
             $table->foreign('client_id')->references('id')->on('clients');
         });
-        Schema::create('employee_designations', function (Blueprint $table) {
+        Schema::create('designations', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('title');
             $table->unsignedBigInteger('client_id');
@@ -264,7 +256,7 @@ return new class extends Migration
 
             $table->foreign('department_id')->references('id')->on('departments');
             $table->foreign('education_level_id')->references('id')->on('education_levels');
-            $table->foreign('designation_id')->references('id')->on('employee_designations');
+            $table->foreign('designation_id')->references('id')->on('designations');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('registered_by')->references('id')->on('users');
             $table->foreign('modified_by')->references('id')->on('users');
@@ -274,257 +266,8 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('service_id');
             $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
 
             $table->foreign('service_id')->references('id')->on('services');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_dependants', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('name');
-            $table->string('relationship');
-            $table->date('dob')->nullable();
-            $table->date('relationship_start')->nullable();
-            $table->date('relationship_end')->nullable();
-            $table->boolean('alive');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_allowances', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->unsignedBigInteger('allowance_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('allowance_id')->references('id')->on('salary_allowances');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_allowance_transactions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->smallInteger('year_month');
-            $table->unsignedBigInteger('allowance_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('allowance_id')->references('id')->on('salary_allowances');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_deductions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->unsignedBigInteger('deduction_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('deduction_id')->references('id')->on('salary_deductions');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_deduction_transactions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->smallInteger('year_month');
-            $table->unsignedBigInteger('deduction_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('deduction_id')->references('id')->on('salary_deductions');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_increments', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->unsignedBigInteger('increment_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('increment_id')->references('id')->on('salary_increments');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_increment_transactions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->smallInteger('year_month');
-            $table->unsignedBigInteger('increment_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('increment_id')->references('id')->on('salary_increments');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_bonuses', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->unsignedBigInteger('bonus_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('bonus_id')->references('id')->on('salary_bonuses');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_bonus_transactions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->smallInteger('year_month');
-            $table->unsignedBigInteger('bonus_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('bonus_id')->references('id')->on('salary_bonuses');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_gratuity_demands', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->date('demanded_at');
-            $table->text('reason');
-            $table->boolean('approved_by_manager')->default(false);
-            $table->decimal('amount_approved_by_manager')->nullable();
-            $table->boolean('approved_by_owner')->default(false);
-            $table->decimal('amount_approved_by_owner')->nullable();
-            $table->decimal('deduction_per_month');
-            $table->smallInteger('total_installments');
-            $table->timestamp('manager_approved_at')->nullable();
-            $table->timestamp('owner_approved_at')->nullable();
-            $table->smallInteger('service_duration_in_months');
-            $table->decimal('pending_loan');
-            $table->decimal('can_avail_upto');
-            $table->decimal('total_gratuity_amount');
-            $table->unsignedBigInteger('manager_id');
-            $table->unsignedBigInteger('owner_id');
-            $table->unsignedBigInteger('employee_id');
-
-            $table->foreign('manager_id')->references('id')->on('users');
-            $table->foreign('owner_id')->references('id')->on('clients');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_gratuity_transactions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->smallInteger('year_month');
-            $table->decimal('employer_contribution');
-            $table->decimal('employee_contribution');
-            $table->decimal('taken_amount');
-            $table->decimal('recovery_amount');
-            $table->boolean('recovery');
-            $table->decimal('loan_remaining_balance');
-            $table->decimal('gratuity_running_balance')->default(0);
-            $table->date('journal_tx_date')->nullable();
-            $table->integer('voucher_number')->nullable();
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_sales_commissions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('amount');
-            $table->date('commission_date');
-            $table->boolean('service_commission');
-            $table->boolean('product_commission');
-            $table->date('journal_tx_date');
-            $table->integer('voucher_number');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_leaves', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->date('from_date');
-            $table->date('to_date');
-            $table->decimal('leave_count');
-            $table->string('reason')->nullable();
-            $table->boolean('dismissed')->default(false);
-            $table->boolean('approved')->default(false);
-            $table->timestamp('approved_at')->nullable();
-            $table->text('notes')->nullable();
-            $table->boolean('adjustment_leave')->default(false);
-            $table->unsignedBigInteger('leave_id');
-            $table->unsignedBigInteger('approved_by');
-            $table->unsignedBigInteger('modified_by');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('leave_id')->references('id')->on('leaves');
-            $table->foreign('approved_by')->references('id')->on('users');
-            $table->foreign('modified_by')->references('id')->on('users');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_salaries', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('personal_pay')->default(0);
-            $table->decimal('total_increments');
-            $table->decimal('total_allowances');
-            $table->decimal('total_deductions');
-            $table->decimal('income_tax');
-            $table->decimal('revised_salary');
-            $table->decimal('running_basic_pay');
-            $table->decimal('net_salary');
-            $table->decimal('overtime_rate')->default(1);
-            $table->boolean('current')->default(true);
-            $table->text('increments_serialized')->nullable();
-            $table->text('allowances_serialized')->nullable();
-            $table->text('deductions_serialized')->nullable();
-            $table->text('income_tax_serialized')->nullable();
-            $table->string('account_number')->nullable();
-            $table->string('branch_code')->nullable();
-            $table->string('bank_name')->nullable();
-            $table->unsignedBigInteger('modified_by');
-            $table->unsignedBigInteger('employee_id');
-
-            $table->foreign('modified_by')->references('id')->on('users');
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_salary_transactions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->decimal('personal_pay')->default(0);
-            $table->decimal('total_increments');
-            $table->decimal('total_allowances');
-            $table->decimal('total_deductions');
-            $table->decimal('total_overtime');
-            $table->decimal('total_income_tax');
-            $table->decimal('net_salary');
-            $table->text('increments_serialized')->nullable();
-            $table->text('allowances_serialized')->nullable();
-            $table->text('deductions_serialized')->nullable();
-            $table->text('overtime_serialized')->nullable();
-            $table->text('income_tax_serialized')->nullable();
-            $table->text('salary_serialized');
-            $table->boolean('approved_by_manager')->default(false);
-            $table->boolean('approved_by_owner')->default(false);
-            $table->date('journal_tx_date')->nullable();
-            $table->integer('voucher_number')->nullable();
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('employee_id')->references('id')->on('employees');
-        });
-        Schema::create('employee_dates', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->date('date');
-            $table->smallInteger('notify_before_days')->default(0);
-            $table->unsignedBigInteger('date_type_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->unique(['employee_id', 'date_type_id']);
-
-            $table->foreign('employee_id')->references('id')->on('employees');
-            $table->foreign('date_type_id')->references('id')->on('date_types');
-        });
-        Schema::create('employee_documents', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('name');
-            $table->string('path');
-            $table->boolean('active')->default(true);
-            $table->unsignedBigInteger('type_id');
-            $table->unsignedBigInteger('employee_id');
-            $table->timestamps();
-
-            $table->foreign('type_id')->references('id')->on('document_types');
             $table->foreign('employee_id')->references('id')->on('employees');
         });
         Schema::create('bookings', function (Blueprint $table) {
@@ -655,91 +398,6 @@ return new class extends Migration
             $table->index(['client_id', 'created_at']);
 
             $table->foreign('client_id')->references('id')->on('clients');
-        });
-        Schema::create('survey_questionnaires', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('title');
-            $table->string('description');
-            $table->boolean('active')->default(true);
-            $table->boolean('language_rtl')->default(true);
-            $table->string('income_source_code');
-            $table->unsignedBigInteger('client_id');
-            $table->timestamps();
-
-            $table->foreign('income_source_code')->references('code')->on('income_sources');
-            $table->foreign('client_id')->references('id')->on('clients');
-        });
-        Schema::create('survey_questions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->text('question');
-            $table->boolean('active')->default(true);
-            $table->string('question_type')->default(true);
-            $table->smallInteger('sequential_order')->default(1);
-            $table->unsignedBigInteger('questionnaire_id');
-            $table->timestamps();
-
-            $table->foreign('question_type')->references('code')->on('survey_question_types');
-            $table->foreign('questionnaire_id')->references('id')->on('survey_questionnaires');
-        });
-        Schema::create('survey_question_options', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('title');
-            $table->unsignedBigInteger('question_id');
-
-            $table->foreign('question_id')->references('id')->on('survey_questions');
-        });
-        Schema::create('surveys', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('name');
-            $table->string('email');
-            $table->boolean('contact_number');
-            $table->unsignedBigInteger('questionnaire_id');
-            $table->timestamps();
-
-            $table->foreign('questionnaire_id')->references('id')->on('survey_questionnaires');
-        });
-        Schema::create('survey_responses', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->text('answer');
-            $table->unsignedBigInteger('option_id')->nullable();
-            $table->unsignedBigInteger('question_id');
-            $table->unsignedBigInteger('survey_id');
-            $table->timestamps();
-
-            $table->foreign('option_id')->references('id')->on('survey_question_options');
-            $table->foreign('question_id')->references('id')->on('survey_questions');
-            $table->foreign('survey_id')->references('id')->on('surveys');
-        });
-        Schema::create('survey_summaries', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->date('summary_date');
-            $table->smallInteger('spa_surveys');
-            $table->smallInteger('salon_surveys');
-            $table->smallInteger('spa_customer_visits')
-                ->comment('must be calculated from invoices or bookings.');
-            $table->smallInteger('salon_customer_visits')
-                ->comment('must be calculated from invoices or bookings.');
-            $table->text('summary')
-                ->comment('Summary of either our surveys or third party serveys. '
-                    . 'User will provide summary description and count of positve comments.');
-            $table->smallInteger('positive_comments');
-            $table->unsignedBigInteger('questionnaire_id')->nullable();
-            $table->unsignedBigInteger('client_id');
-            $table->timestamps();
-
-            $table->foreign('questionnaire_id')->references('id')->on('survey_questionnaires');
-            $table->foreign('client_id')->references('id')->on('clients');
-        });
-        Schema::create('survey_summary_actions', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->text('description');
-            $table->text('action_plan')->comment('action plans for each type i.e complaint/suggestions/etc');
-            $table->boolean('action_plan_executed');
-            $table->string('type_code');
-            $table->unsignedBigInteger('survey_summary_id');
-            $table->timestamps();
-
-            $table->foreign('survey_summary_id')->references('id')->on('survey_summaries');
         });
         Schema::create('product_groups', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -921,7 +579,7 @@ return new class extends Migration
         });
         Schema::create('closed_months', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->smallInteger('year_month');
+            $table->integer('year_month');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
@@ -1080,15 +738,6 @@ return new class extends Migration
         Schema::dropIfExists('product_stocks');
         Schema::dropIfExists('products');
         Schema::dropIfExists('product_groups');
-        Schema::dropIfExists('survey_responses');
-        Schema::dropIfExists('survey_question_options');
-        Schema::dropIfExists('survey_questions');
-        Schema::dropIfExists('surveys');
-        Schema::dropIfExists('survey_summary_actions');
-        Schema::dropIfExists('survey_summaries');
-        Schema::dropIfExists('survey_questionnaires');
-        Schema::dropIfExists('survey_question_types');
-        Schema::dropIfExists('survey_summary_action_types');
         Schema::dropIfExists('discounts');
         Schema::dropIfExists('coa_level_3');
         Schema::dropIfExists('coa_level_2');
@@ -1103,27 +752,10 @@ return new class extends Migration
         Schema::dropIfExists('customer_groups');
         Schema::dropIfExists('countries');
         Schema::dropIfExists('logins');
-        Schema::dropIfExists('employee_documents');
-        Schema::dropIfExists('employee_dates');
-        Schema::dropIfExists('employee_salary_transactions');
-        Schema::dropIfExists('employee_salaries');
-        Schema::dropIfExists('employee_leaves');
-        Schema::dropIfExists('employee_sales_commissions');
-        Schema::dropIfExists('employee_gratuity_transactions');
-        Schema::dropIfExists('employee_gratuity_demands');
-        Schema::dropIfExists('employee_bonus_transactions');
-        Schema::dropIfExists('employee_bonuses');
-        Schema::dropIfExists('employee_increment_transactions');
-        Schema::dropIfExists('employee_increments');
-        Schema::dropIfExists('employee_deduction_transactions');
-        Schema::dropIfExists('employee_deductions');
-        Schema::dropIfExists('employee_allowance_transactions');
-        Schema::dropIfExists('employee_allowances');
-        Schema::dropIfExists('employee_dependants');
         Schema::dropIfExists('employee_service');
         Schema::dropIfExists('employees');
         Schema::dropIfExists('education_levels');
-        Schema::dropIfExists('employee_designations');
+        Schema::dropIfExists('designations');
         Schema::dropIfExists('salary_bonuses');
         Schema::dropIfExists('salary_increments');
         Schema::dropIfExists('salary_deductions');

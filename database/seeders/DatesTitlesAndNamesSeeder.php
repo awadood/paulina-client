@@ -1,13 +1,14 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Seeders;
 
 use App\Models\DateType;
 use App\Models\Department;
+use App\Models\Designation;
 use App\Models\Discount;
 use App\Models\EducationLevel;
-use App\Models\EmployeeDesignation;
 use App\Models\Expense;
 use App\Models\Leave;
 use App\Models\LegalDate;
@@ -39,7 +40,7 @@ class DatesTitlesAndNamesSeeder extends Seeder
             DateType::truncate();
 
             Department::truncate();
-            EmployeeDesignation::truncate();
+            Designation::truncate();
             EducationLevel::truncate();
             Leave::truncate();
             SalaryAllowance::truncate();
@@ -84,7 +85,7 @@ class DatesTitlesAndNamesSeeder extends Seeder
                 ['title' => 'Graduate', 'priority' => 4],
                 ['title' => 'Post Graduate', 'priority' => 5]
             ]);
-            EmployeeDesignation::insert(
+            Designation::insert(
                 ['title' => 'Hair Stylist', 'client_id' => 1],
                 ['title' => 'Makeup Artist', 'client_id' => 1]
             );
