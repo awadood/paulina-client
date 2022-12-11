@@ -52,8 +52,7 @@ class UserTransformer extends TransformerAbstract
             $data['client'] = fractal($user->client, ClientTransformer::class)->toArray();
             $data['config'] = $this->repository->getCoreConfigData($user->client->id);
             $data['departments'] = fractal($user->client->departments, DepartmentTransformer::class)->toArray();
-            $data['designations'] =
-                fractal($user->client->employeeDesignations, DesignationTransformer::class)->toArray();
+            $data['designations'] = fractal($user->client->designations, DesignationTransformer::class)->toArray();
         }
 
         return $data;

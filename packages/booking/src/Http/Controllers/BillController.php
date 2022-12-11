@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Paulina\Booking\Http\Requests\BillRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
+use Paulina\Booking\Service\BillingService;
 use Paulina\Booking\Transformers\BillablesTransformer;
 
 /**
@@ -17,38 +18,40 @@ use Paulina\Booking\Transformers\BillablesTransformer;
  */
 class BillController extends Controller
 {
+    private BillingService $service;
+
     private IBillRepository $repository;
 
-    public function __construct(IBillRepository $repository)
+    public function __construct(BillingService $service, IBillRepository $repository)
     {
+        $this->service = $service;
         $this->repository = $repository;
     }
 
     /**
-     * Generates bill for the given booking.
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    // public function index(): JsonResponse
+    // {
+    //     return response()->json([], 201);
+    // }
+
+    /**
+     * Creates bill for a customer.
      *
      * @param \Paulina\Booking\Http\Requests\BillRequest $request
      * @param \App\Models\Booking $booking
      * @return \Illuminate\Http\JsonResponse
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    // public function createBill(BillRequest $request, Booking $booking): JsonResponse
-    // {
-    //     $this->repository->createBill((int) session('client_id'), auth()->user(), $booking, $request->all());
+    public function store(BillRequest $request): JsonResponse
+    {
+        $cashbook = $this->service->createBill((int) session('client_id'), auth()->user(), $request->validated());
 
-    //     return response()->json([], 201);
-    // }
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param \Paulina\Booking\Http\Requests\BookingRequest $request
-     * @return \Illuminate\Http\JsonResponse
-     */
-    // public function store(BookingRequest $request): JsonResponse
-    // {
-    //     return response()->json([], 201);
-    // }
+        return response()->json($cashbook, 201);
+    }
 
     /**
      * Display the specified resource.

@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class CoaLevelTwo
+ * Class CoaLevel2
  * @package App\Models
  * @author Abdul Wadood
  */
-class CoaLevelTwo extends AbstractModel
+class CoaLevel2 extends AbstractModel
 {
     protected $fillable = ['title', 'level_one_id'];
 

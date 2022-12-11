@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Repository\Contracts;
 
-use App\Models\Booking;
-use App\Models\User;
+use App\Models\Cashbook;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
@@ -16,7 +15,7 @@ use Illuminate\Database\Eloquent\Collection;
 interface IBillRepository
 {
     /**
-     * list all billable bookings on the given date with +/- 1 day for a
+     * lists all billable bookings on the given date with +/- 1 day for a
      * customer. Billable booking is defined as the payment status is UNPAID
      * and booking state is neither CANCELED nor NO_SHOW_UP
      * 
@@ -28,9 +27,18 @@ interface IBillRepository
     public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection|static;
 
     /**
+     * checks if the given IDs belong the client and the payment status is unpaid.
+     * 
      * @param int $clientId
-     * @param \App\Models\Booking $booking
-     * @param array $data
+     * @param array $bookingIds
+     * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function createBill(int $clientId, User $user, Booking $booking, array $data): void;
+    public function checkEligiblityAndAuthorization(int $clientId, array $bookingIds): Collection|static;
+
+    /**
+     * @param array $cashbookData
+     * @param array $entriesData
+     * @return \App\Models\Cashbook
+     */
+    public function createBill(array $cashbookData, array $entriesData): Cashbook;
 }

@@ -85,7 +85,7 @@ class Employee extends AbstractLogModel
      */
     public function designation(): BelongsTo
     {
-        return $this->belongsTo(EmployeeDesignation::class, 'designation_id');
+        return $this->belongsTo(Designation::class, 'designation_id');
     }
 
     /**

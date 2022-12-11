@@ -1,9 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Repository\Contracts;
 
-use App\Models\EmployeeDesignation;
+use App\Models\Designation;
 use App\Repository\Contracts\IBaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -19,8 +20,8 @@ interface IDesignationRepository extends IBaseRepository
      */
     public function list(int $clientId): Collection|static;
     /**
-     * @param EmployeeDesignation $designation
+     * @param Designation $designation
      * @param array $data
      */
-    public function update(EmployeeDesignation $designation, array $data): void;
+    public function update(Designation $designation, array $data): void;
 }

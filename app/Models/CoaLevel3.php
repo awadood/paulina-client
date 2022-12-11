@@ -7,11 +7,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class CoaLevelThree
+ * Class CoaLevel3
  * @package App\Models
  * @author Abdul Wadood
  */
-class CoaLevelThree extends AbstractModel
+class CoaLevel3 extends AbstractModel
 {
     public const PRODUCT_SALE = 'product_sale';
 

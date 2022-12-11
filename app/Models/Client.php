@@ -171,9 +171,9 @@ class Client extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function employeeDesignations(): HasMany
+    public function designations(): HasMany
     {
-        return $this->hasMany(EmployeeDesignation::class);
+        return $this->hasMany(Designation::class);
     }
 
     /**

@@ -44,39 +44,25 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function createBill(int $clientId, User $user, Booking $booking, array $data): void
+    public function checkEligiblityAndAuthorization(int $clientId, array $bookingIds): Collection|static
+    {
+        return Booking::with('service')
+            ->whereIn('id', $bookingIds)
+            ->where('client_id', $clientId)
+            ->where('payment_status', PaymentStatus::UNPAID)
+            ->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function createBill(array $cashbookData, array $entriesData): Cashbook
     {
         DB::beginTransaction();
-        $lastVoucher = Cashbook::where('client_id', $clientId)
-            ->where('tx_date', $booking->booking_date)
-            ->where('voucher_number', 'like', 'CRV%')
-            ->count();
-        $voucherNumber = implode('-', [
-            'CRV',
-            Str::upper(Carbon::parse($booking->booking_date)->format('Y-M-d')), //y-m-d
-            Str::padLeft($lastVoucher + 1, 3, '0'),
-        ]);
-        Cashbook::create([
-            'voucher_number' => $voucherNumber,
-            'narration' => trans('system.bill.narration'),
-            'tx_date' => $booking->booking_date,
-            'tx_year_month' => (int) Carbon::parse($booking->booking_date)->format('Y-m'),
-            'cheque_number' => null,
-            'bank_name' => null,
-            'bank_branch' => null,
-            'user_name' => $user->name,
-            'is_adjustment' => false,
-            'payment_option_code',
-            'user_id' => $user->id,
-            'client_id' => $clientId,
-        ]);
-        CashbookEntry::create([]);
-        CashbookEntry::create([]);
-        $booking->update([]);
-        $booking->services()->update([]);
-
+        $cashbook = Cashbook::create($cashbookData);
+        $cashbook->entries()->createMany($entriesData);
         DB::commit();
 
-        return; //$booking;
+        return $cashbook;
     }
 }

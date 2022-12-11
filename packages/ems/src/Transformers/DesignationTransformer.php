@@ -1,9 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Transformers;
 
-use App\Models\EmployeeDesignation;
+use App\Models\Designation;
 use League\Fractal\TransformerAbstract;
 
 /**
@@ -14,10 +15,10 @@ use League\Fractal\TransformerAbstract;
 class DesignationTransformer extends TransformerAbstract
 {
     /**
-     * @param \App\Models\EmployeeDesignation $designation
+     * @param \App\Models\Designation $designation
      * @return array
      */
-    public function transform(EmployeeDesignation $designation): array
+    public function transform(Designation $designation): array
     {
         return [
             'id' => $designation->id,

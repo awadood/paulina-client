@@ -559,7 +559,7 @@ return new class extends Migration
             $table->unsignedBigInteger('cashbook_id');
             $table->string('dr_id')->nullable();
             $table->string('cr_id')->nullable();
-            $table->string('payment_method_code');
+            $table->string('payment_method_code')->nullable();
             $table->unsignedBigInteger('service_id')->nullable();
             $table->unsignedBigInteger('product_id')->nullable();
             $table->unsignedBigInteger('employee_id')->nullable();

@@ -1,9 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Repository;
 
-use App\Models\EmployeeDesignation;
+use App\Models\Designation;
 use App\Repository\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
 use Paulina\Ems\Repository\Contracts\IDesignationRepository;
@@ -15,20 +16,20 @@ use Paulina\Ems\Repository\Contracts\IDesignationRepository;
  */
 class DesignationRepository extends BaseRepository implements IDesignationRepository
 {
-    protected string $model = EmployeeDesignation::class;
+    protected string $model = Designation::class;
 
     /**
      * @inheritDoc
      */
     public function list(int $clientId): Collection|static
     {
-        return EmployeeDesignation::where('client_id', $clientId)->orderBy('title')->get();
+        return Designation::where('client_id', $clientId)->orderBy('title')->get();
     }
 
     /**
      * @inheritDoc
      */
-    public function update(EmployeeDesignation $designation, array $data): void
+    public function update(Designation $designation, array $data): void
     {
         $designation->update($data);
     }

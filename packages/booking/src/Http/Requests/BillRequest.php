@@ -33,15 +33,17 @@ class BillRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'booking_id' => ['required', 'integer'],
+            'tx_date' => ['required', 'date_format:Y-m-d'],
+            'services' => ['present', 'array', new BillItemsRule()],
+            'products' => ['present', 'array'], //, new BillItemsRule()],
             'promotions' => ['required', new IntegerArrayRule()],
-            'discounts' => ['required', new IntegerArrayRule()],
+            'cash' => ['required', 'numeric'],
+            'credit_card' => ['required', 'numeric'],
+            'debit_card' => ['required', 'numeric'],
             'notes' => ['string', 'nullable'],
-            'services' => [new BillItemsRule()],
-            'products' => [new BillItemsRule()],
-            'custom_discount' => ['required', 'numeric', 'nullable'],
             'gst' => ['numeric', 'nullable'],
             'vat' => ['numeric', 'nullable'],
+            'custom_discount' => ['numeric', 'nullable'],
         ];
     }
 }

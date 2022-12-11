@@ -1,11 +1,12 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Rules\LetterSpaceNumRule;
-use App\Models\EmployeeDesignation;
+use App\Models\Designation;
 use Illuminate\Http\JsonResponse;
 use Paulina\Ems\Repository\Contracts\IDesignationRepository;
 
@@ -51,19 +52,19 @@ class DesignationController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param \App\Models\EmployeeDesignation $designation
+     * @param \App\Models\Designation $designation
      * @return \Illuminate\Http\JsonResponse
      */
-    public function show(EmployeeDesignation $designation): JsonResponse
+    public function show(Designation $designation): JsonResponse
     {
         return response()->json($designation);
     }
 
     /**
-     * @param EmployeeDesignation $designation
+     * @param Designation $designation
      * @return \Illuminate\Http\JsonResponse
      */
-    public function update(EmployeeDesignation $designation): JsonResponse
+    public function update(Designation $designation): JsonResponse
     {
         $data = $this->validatedData();
 
@@ -75,10 +76,10 @@ class DesignationController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param EmployeeDesignation $designation
+     * @param Designation $designation
      * @return \Illuminate\Http\JsonResponse
      */
-    public function destroy(EmployeeDesignation $designation): JsonResponse
+    public function destroy(Designation $designation): JsonResponse
     {
         $this->repository->destroy($designation->id);
 

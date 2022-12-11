@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @package App\Models
  * @author Abdul Wadood
  */
-class Customer extends AbstractLogModel
+class CustomerJvTransaction extends AbstractLogModel
 {
     protected $fillable = [
         'dr_amount',

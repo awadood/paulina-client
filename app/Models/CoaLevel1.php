@@ -7,11 +7,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class CoaLevelOne
+ * Class CoaLevel1
  * @package App\Models
  * @author Abdul Wadood
  */
-class CoaLevelOne extends AbstractModel
+class CoaLevel1 extends AbstractModel
 {
     protected $fillable = ['title'];
 
