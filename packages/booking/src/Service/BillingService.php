@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use Paulina\Booking\Repository\BillRepository;
 use Paulina\Booking\Transformers\BillablesTransformer;
 use Paulina\Boooking\Exceptions\BillableNotFoundException;
+use Paulina\Boooking\Exceptions\InvalidJournalException;
 
 /**
  * Class BillingService
@@ -50,7 +51,7 @@ class BillingService
 
         $creditEntries = $this->prepareCreditEntries($billableBookings, $data);
 
-        $generalJournal = collect($debitEntries)->concat($creditEntries)->toArray();
+        $generalJournal = $this->checkJournalEntriesHealth($debitEntries, $creditEntries);
 
         return $this->billRepository->createBill($cashbook, $generalJournal);
 
@@ -166,5 +167,28 @@ class BillingService
         $creditEntries = collect([])->concat($serviceEntries)->toArray();
         $creditEntries = collect($creditEntries)->concat($productEntries)->toArray();
         return $creditEntries;
+    }
+
+    /**
+     * checks if the debit and credit entries meet the journal requirements.
+     * 
+     * @param array $debitEntries
+     * @param array $creditEntries
+     * @return array
+     * @throws \Paulina\Boooking\Exceptions\InvalidJournalException
+     */
+    private function checkJournalEntriesHealth(array $debitEntries, array $creditEntries): array
+    {
+        $debit = $credit = 0;
+        foreach ($debitEntries as $entry) {
+            $debit += $entry['dr_amount'];
+        }
+        foreach ($creditEntries as $entry) {
+            $credit += $entry['cr_amount'];
+        }
+
+        if ($debit === $credit) return collect($debitEntries)->concat($creditEntries)->toArray();
+
+        throw new InvalidJournalException();
     }
 }
