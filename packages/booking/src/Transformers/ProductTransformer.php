@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Collection;
 use League\Fractal\TransformerAbstract;
 
 /**
- * Class BillablesTransformer
+ * Class ProductTransformer
  * @package Paulina\Booking\Transformers
  * @author Abdul Wadood
  */
-class BillablesTransformer extends TransformerAbstract
+class ProductTransformer extends TransformerAbstract
 {
     /**
      * @param array $bookings

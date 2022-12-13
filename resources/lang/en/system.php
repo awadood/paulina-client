@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 return [
@@ -17,7 +18,10 @@ return [
     ],
 
     'bill' => [
-        'narration' => 'System generated bill'
+        'narration' => 'System generated bill',
+        'invalid_products' => 'Illegal access to products',
+        'invalid_services' => 'Illegal access to services',
+        'no_item_found' => 'No item found for billing',
     ],
 
 ];

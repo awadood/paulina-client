@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Product;
 use App\Models\ProductGroup;
 use App\Models\ProductStock;
+use App\Models\ProductStockItem;
 use Illuminate\Database\Seeder;
 
 class ProductSeeder extends Seeder
@@ -32,6 +33,29 @@ class ProductSeeder extends Seeder
             ]);
 
             Product::factory(88)->create();
+
+            ProductStockItem::insert([
+                [
+                    'cost_price' => 400,
+                    'retail_price' => 1500,
+                    'sales_commission' => 35,
+                    'notes' => null,
+                    'quantity' => 700,
+                    'notify_stock_quantity' => 5,
+                    'product_id' => 1,
+                    'product_stock_id' => 1,
+                ],
+                [
+                    'cost_price' => 450,
+                    'retail_price' => 1600,
+                    'sales_commission' => 40,
+                    'notes' => null,
+                    'quantity' => 20,
+                    'notify_stock_quantity' => 6,
+                    'product_id' => 1,
+                    'product_stock_id' => 1,
+                ],
+            ]);
         }
     }
 }

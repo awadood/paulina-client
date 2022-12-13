@@ -14,7 +14,7 @@ use PASVL\Validation\ValidatorBuilder;
  * @package Paulina\Booking\Http\Rules
  * @author Abdul Wadood
  */
-class BillItemsRule implements Rule
+class ServiceItemsRule implements Rule
 {
     private string $message = '';
 
@@ -25,7 +25,7 @@ class BillItemsRule implements Rule
         $this->pattern = [
             '*' => [
                 "booking_id" => ':number :int :positive',
-                ":exact('service_id') or :exact('product_id')" => ':number :int :positive',
+                "service_id" => ':number :int :positive',
                 'retail_price' => ':number :positive',
                 'new_price' => ':number :positive',
                 'discount_id' => ':number? :positive',
