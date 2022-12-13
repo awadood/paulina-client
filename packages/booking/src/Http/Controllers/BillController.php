@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Customer;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BillRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Booking\Service\BillingService;
-use Paulina\Booking\Transformers\BillablesTransformer;
+use Paulina\Booking\Transformers\BookingTransformer;
 
 /**
  * Class BillController
@@ -46,9 +47,9 @@ class BillController extends Controller
      * @return \Illuminate\Http\JsonResponse
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function store(BillRequest $request): JsonResponse
+    public function store(BillRequest $request, Customer $customer): JsonResponse
     {
-        $cashbook = $this->service->createBill((int) session('client_id'), auth()->user(), $request->validated());
+        $cashbook = $this->service->createBill((int) session('client_id'), auth()->user(), $customer, $request->validated());
 
         return response()->json($cashbook, 201);
     }
@@ -76,7 +77,7 @@ class BillController extends Controller
     {
         $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
 
-        return response()->json(fractal()->item($bookings)->transformWith(new BillablesTransformer())->toArray());
+        return response()->json(fractal()->item($bookings)->transformWith(new BookingTransformer())->toArray());
     }
 
     /**

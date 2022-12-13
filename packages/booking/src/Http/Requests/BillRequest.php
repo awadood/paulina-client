@@ -6,7 +6,8 @@ namespace Paulina\Booking\Http\Requests;
 
 use App\Http\Rules\IntegerArrayRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Paulina\Booking\Http\Rules\BillItemsRule;
+use Paulina\Booking\Http\Rules\ProductItemsRule;
+use Paulina\Booking\Http\Rules\ServiceItemsRule;
 
 /**
  * Class BillRequest
@@ -34,8 +35,8 @@ class BillRequest extends FormRequest
     {
         return [
             'tx_date' => ['required', 'date_format:Y-m-d'],
-            'services' => ['present', 'array', new BillItemsRule()],
-            'products' => ['present', 'array'], //, new BillItemsRule()],
+            'services' => ['present', 'array', new ServiceItemsRule],
+            'products' => ['present', 'array', new ProductItemsRule],
             'promotions' => ['required', new IntegerArrayRule()],
             'cash' => ['required', 'numeric'],
             'credit_card' => ['required', 'numeric'],

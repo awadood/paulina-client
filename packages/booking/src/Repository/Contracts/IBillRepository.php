@@ -27,13 +27,24 @@ interface IBillRepository
     public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection|static;
 
     /**
-     * checks if the given IDs belong the client and the payment status is unpaid.
+     * checks if the given booking IDs belong to the client and the payment 
+     * status is unpaid.
      * 
      * @param int $clientId
      * @param array $bookingIds
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function checkEligiblityAndAuthorization(int $clientId, array $bookingIds): Collection|static;
+    public function findBillableBookings(int $clientId, array $bookingIds): Collection|static;
+
+    /**
+     * checks if the given product IDs belong to the client and the products 
+     * are in stock.
+     * 
+     * @param int $clientId
+     * @param array $productIds
+     * @return \Illuminate\Database\Eloquent\Collection|$this
+     */
+    public function findBillableProducts(int $clientId, array $productIds): Collection|static;
 
     /**
      * @param array $cashbookData

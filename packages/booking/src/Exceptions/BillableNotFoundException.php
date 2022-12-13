@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Boooking\Exceptions;
 
 use Exception;
+use Throwable;
 
 /**
  * Class BillableNotFoundException
@@ -13,5 +14,8 @@ use Exception;
  */
 class BillableNotFoundException extends Exception
 {
-    protected $code = 430;
+    public function __construct(string $message = "Billable service/product not found", int $code = 430, ?Throwable $previous = null)
+    {
+        parent::__construct($message, $code, $previous);
+    }
 }

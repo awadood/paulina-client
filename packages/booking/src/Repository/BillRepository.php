@@ -9,6 +9,8 @@ use App\Models\BookingState;
 use App\Models\Cashbook;
 use App\Models\CashbookEntry;
 use App\Models\PaymentStatus;
+use App\Models\ProductStock;
+use App\Models\ProductStockItemStatus;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
@@ -30,7 +32,7 @@ class BillRepository implements IBillRepository
     {
         $from = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDateString();
         $to = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDateString();
-        return Booking::with('service')
+        return Booking::with(['service', 'employee', 'customer'])
             ->where('client_id', $clientId)
             ->whereBetween('agenda_date', [$from, $to])
             ->where('customer_id', $customerId)
@@ -44,12 +46,24 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function checkEligiblityAndAuthorization(int $clientId, array $bookingIds): Collection|static
+    public function findBillableBookings(int $clientId, array $bookingIds): Collection|static
     {
-        return Booking::with('service')
+        return Booking::with(['service', 'employee', 'customer'])
             ->whereIn('id', $bookingIds)
             ->where('client_id', $clientId)
             ->where('payment_status', PaymentStatus::UNPAID)
+            ->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findBillableProducts(int $clientId, array $productIds): Collection|static
+    {
+        $stock = ProductStock::where('client_id', $clientId)->first();
+        return ProductStockItemStatus::with('product')
+            ->whereIn('product_id', $productIds)
+            ->where('product_stock_id', $stock->id)
             ->get();
     }
 

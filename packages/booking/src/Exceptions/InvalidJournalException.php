@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Boooking\Exceptions;
 
 use Exception;
+use Throwable;
 
 /**
  * Class InvalidJournalException
@@ -13,5 +14,8 @@ use Exception;
  */
 class InvalidJournalException extends Exception
 {
-    protected $code = 431;
+    public function __construct(string $message = "Invalid journal entry", int $code = 431, ?Throwable $previous = null)
+    {
+        parent::__construct($message, $code, $previous);
+    }
 }

@@ -7,15 +7,19 @@ namespace Paulina\Booking\Service;
 use App\Models\Booking;
 use App\Models\Cashbook;
 use App\Models\CoaLevel3;
+use App\Models\Customer;
 use App\Models\IncomeSource;
 use App\Models\PaymentMethod;
 use App\Models\User;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 use Paulina\Booking\Repository\BillRepository;
-use Paulina\Booking\Transformers\BillablesTransformer;
+use Paulina\Booking\Transformers\ItemStatusTransformer;
+use Paulina\Booking\Transformers\BookingTransformer;
 use Paulina\Boooking\Exceptions\BillableNotFoundException;
 use Paulina\Boooking\Exceptions\InvalidJournalException;
+use Paulina\Boooking\Exceptions\OutOfStockException;
 
 /**
  * Class BillingService
@@ -24,11 +28,11 @@ use Paulina\Boooking\Exceptions\InvalidJournalException;
  */
 class BillingService
 {
-    private BillRepository $billRepository;
+    private BillRepository $repository;
 
-    public function __construct(BillRepository $billRepository)
+    public function __construct(BillRepository $repository)
     {
-        $this->billRepository = $billRepository;
+        $this->repository = $repository;
     }
 
     /**
@@ -40,47 +44,102 @@ class BillingService
      * @param int $modifier
      * @return \App\Models\Cashbook
      */
-    public function createBill(int $clientId, User $user, array $data): Cashbook
+    public function createBill(int $clientId, User $user, Customer $customer, array $data): Cashbook
     {
-        // i need to check services and products both.
-        $billableBookings = $this->checkIfBillablesAreValid($clientId, $data);
+        if (count($data['services']) === 0 && count($data['products']) === 0) {
+            throw new BillableNotFoundException(trans('system.bill.no_item_found'));
+        }
 
-        $cashbook = $this->prepareCashbookEntry($clientId, $user, $billableBookings, $data);
+        /** @var \Illuminate\Database\Eloquent\Collection<Booking> $bookings */
+        $bookings = $this->checkIfServicesAreBillable($clientId, $data['services']);
+
+        /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $products */
+        $products = $this->checkIfProductsAreBillable($clientId, $data['products']);
+
+        //TODO check if the calculations are correct.
+
+        $cashbook = $this->prepareCashbookEntry($clientId, $user, $customer->id, $bookings, $products, $data);
 
         $debitEntries = $this->prepareDebitEntries($data);
 
-        $creditEntries = $this->prepareCreditEntries($billableBookings, $data);
+        $creditEntries = $this->prepareCreditEntries($bookings, $products, $data);
 
         $generalJournal = $this->checkJournalEntriesHealth($debitEntries, $creditEntries);
 
-        return $this->billRepository->createBill($cashbook, $generalJournal);
+        return $this->repository->createBill($cashbook, $generalJournal);
 
         //apply discounts
         //check if promotion is applicable.
     }
 
-    private function checkIfBillablesAreValid(int $clientId, array $data): array
+    private function checkIfServicesAreBillable(int $clientId, array $services): Collection|null
     {
-        $bookingIds = [];
-        foreach ($data['services'] as $service) {
-            $bookingIds[] = $service['booking_id'];
-        }
-        if (count($bookingIds) === 0) throw new BillableNotFoundException();
+        if (count($services) === 0) return [];
 
         //find valid billables
-        $billables = $this->billRepository->checkEligiblityAndAuthorization($clientId, $bookingIds);
-        if (count($billables) !== count($bookingIds)) {
-            throw new BillableNotFoundException();
+        $bookings = $this->repository->findBillableBookings($clientId, collect($services)->pluck('booking_id')->all());
+        if (count($bookings) !== count($services)) {
+            throw new BillableNotFoundException(trans('system.bill.invalid_services'));
         }
 
-        return fractal()->item($billables)->transformWith(new BillablesTransformer())->toArray();
+        return $bookings;
     }
 
-    private function prepareCashbookEntry(int $clientId, User $user, array $billables, array $data): array
+    /**
+     * Checks if the products belong to the client. It finds the product_stock_id
+     * because only one stock is supported in the system as of now. Payload's
+     * product_stock_id is not in use. It makes sure the product is in stock. If 
+     * not then throws an OutOfStockException.
+     * 
+     * @param int $clientId
+     * @return array
+     * @throws \Paulina\Boooking\Exceptions\OutOfStockException
+     */
+    private function checkIfProductsAreBillable(int $clientId, array $products): Collection|null
     {
-        $txType = $data[Str::lower(PaymentMethod::CREDIT_CARD)] > 0 || $data[Str::lower(PaymentMethod::DEBIT_CARD)] > 0
-            ? Cashbook::TX_BRV
-            : Cashbook::TX_CRV;
+        if (count($products) === 0) return null;
+
+        //check if products belong to client and are in stock
+        $stockItemStatuses = $this->repository->findBillableProducts($clientId, collect($products)->pluck('product_id')->all());
+        if (count($stockItemStatuses) !== count($products)) {
+            throw new BillableNotFoundException(trans('system.bill.invalid_products'));
+        }
+
+        $quantities = collect($products)->pluck('product_id', 'quantity')->all();
+        foreach ($stockItemStatuses as $status) {
+            foreach ($quantities as $productId => $quantity) {
+                if ($status->product_id === $productId) {
+                    if ($status->quantity < $quantity) {
+                        throw new OutOfStockException;
+                    }
+                }
+            }
+        }
+
+        return $stockItemStatuses;
+    }
+
+    /**
+     * 
+     * @param int $clientId
+     * @param \App\Models\User $user
+     * @param \Illuminate\Database\Eloquent\Collection $billables
+     * @param array $data
+     * @return array
+     */
+    private function prepareCashbookEntry(
+        int $clientId,
+        User $user,
+        int $customerId,
+        Collection $bookings,
+        Collection $products,
+        array $data
+    ): array {
+        $transformedBookings = fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray();
+        $transformedProducts = fractal()->collection($products)->transformWith(new ItemStatusTransformer())->toArray();
+        $ccKey = Str::lower(PaymentMethod::CREDIT_CARD);
+        $dcKey = Str::lower(PaymentMethod::DEBIT_CARD);
+        $txType = $data[$ccKey] > 0 || $data[$dcKey] > 0 ? Cashbook::TX_BRV : Cashbook::TX_CRV;
 
         return [
             'tx_type' => $txType,
@@ -89,11 +148,11 @@ class BillingService
             'narration' => trans('system.bill.narration'),
             'user_name' => $user->name,
             'is_adjustment' => false,   //default value
-            'bookings_serialized' => serialize($billables),
+            'bookings_serialized' => serialize($transformedBookings),
             'discount_serialized' => null,
             'promotion_serialized' => null,
-            'products_serialized' => null,
-            'customer_id' => $billables[0]['customer_id'],  //All billables must have one customer only
+            'products_serialized' => serialize($transformedProducts),
+            'customer_id' => $customerId,
             'user_id' => $user->id,
             'client_id' => $clientId,
 
@@ -105,6 +164,11 @@ class BillingService
         ];
     }
 
+    /**
+     * 
+     * @param array $data
+     * @return array
+     */
     private function prepareDebitEntries(array $data): array
     {
         $methodsAndAccountHeads = [
@@ -127,7 +191,14 @@ class BillingService
         return $debitEntries;
     }
 
-    private function prepareCreditEntries(array $billables, $data): array
+    /**
+     * 
+     * @param \Illuminate\Database\Eloquent\Collection $bookings
+     * @param \Illuminate\Database\Eloquent\Collection $products
+     * @param array $data
+     * @return array
+     */
+    private function prepareCreditEntries(Collection $bookings, Collection $products, array $data): array
     {
         $incomeAccountHeads = [
             'service_id' => [
@@ -140,11 +211,10 @@ class BillingService
         ];
 
         $serviceEntries = [];
-        $billablesCollection = collect($billables);
         foreach ($data['services'] as $service) {
-            $incomeSource = $billablesCollection->filter(function ($billable) use ($service) {
-                return $billable['service_id'] === $service['service_id'];
-            })->first()['income_source_code'];
+            $incomeSource = $bookings->filter(function ($booking) use ($service) {
+                return $booking->service_id === $service['service_id'];
+            })->first()->service->income_source_code;
 
             $entry = [];
             $entry['cr_amount'] = $service['final_price'];
