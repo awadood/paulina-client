@@ -208,7 +208,7 @@ class BillingService
     private function prepareCreditEntries(Collection $bookings, Collection $products, array $data): array
     {
         $incomeAccountHeads = [
-            'service_id' => [
+            'booking_id' => [
                 IncomeSource::SALON => CoaLevel3::SALON_SERVICE,
                 IncomeSource::SPA => CoaLevel3::SPA_SERVICE,
             ],
@@ -219,14 +219,14 @@ class BillingService
 
         $serviceEntries = [];
         foreach ($data['services'] as $service) {
-            $incomeSource = $bookings->filter(function ($booking) use ($service) {
-                return $booking->service_id === $service['service_id'];
-            })->first()->service->income_source_code;
+            $booking = $bookings->filter(function ($booking) use ($service) {
+                return $booking->id === $service['booking_id'];
+            })->first();
 
             $entry = [];
             $entry['cr_amount'] = $service['final_price'];
-            $entry['cr_id'] = $incomeAccountHeads['service_id'][$incomeSource];
-            $entry['service_id'] = $service['service_id'];
+            $entry['cr_id'] = $incomeAccountHeads['booking_id'][$booking->service->income_source_code];
+            $entry['service_id'] = $booking->service->id;
 
             $serviceEntries[] = $entry;
         }
