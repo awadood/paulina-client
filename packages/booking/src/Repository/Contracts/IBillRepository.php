@@ -49,7 +49,14 @@ interface IBillRepository
     /**
      * @param array $cashbookData
      * @param array $entriesData
+     * @param \Illuminate\Database\Eloquent\Collection $bookings
+     * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
      * @return \App\Models\Cashbook
      */
-    public function createBill(array $cashbookData, array $entriesData): Cashbook;
+    public function createBill(
+        array $cashbookData,
+        array $entriesData,
+        Collection $bookings,
+        Collection $stockItemStatuses
+    ): Cashbook;
 }

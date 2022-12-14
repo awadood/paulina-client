@@ -10,6 +10,7 @@ use App\Models\CoaLevel3;
 use App\Models\Customer;
 use App\Models\IncomeSource;
 use App\Models\PaymentMethod;
+use App\Models\PaymentStatus;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
@@ -53,32 +54,36 @@ class BillingService
         /** @var \Illuminate\Database\Eloquent\Collection<Booking> $bookings */
         $bookings = $this->checkIfServicesAreBillable($clientId, $data['services']);
 
-        /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $products */
-        $products = $this->checkIfProductsAreBillable($clientId, $data['products']);
+        /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $stockItemStatuses */
+        $stockItemStatuses = $this->checkIfProductsAreBillable($clientId, $data['products']);
 
         //TODO check if the calculations are correct.
 
-        $cashbook = $this->prepareCashbookEntry($clientId, $user, $customer->id, $bookings, $products, $data);
+        $cashbook = $this->prepareCashbookEntry($clientId, $user, $customer->id, $bookings, $stockItemStatuses, $data);
 
-        $debitEntries = $this->prepareDebitEntries($data);
+        $debitEntries = $this->prepareDebitEntries($data['payment']);
 
-        $creditEntries = $this->prepareCreditEntries($bookings, $products, $data);
+        $creditEntries = $this->prepareCreditEntries($bookings, $stockItemStatuses, $data);
 
         $generalJournal = $this->checkJournalEntriesHealth($debitEntries, $creditEntries);
 
-        return $this->repository->createBill($cashbook, $generalJournal);
+        $this->updateBookingPaymentStatus($bookings, $data['payment']);
+
+        $this->updateStockItemStatus($stockItemStatuses, $data['products']);
+
+        return $this->repository->createBill($cashbook, $generalJournal, $bookings, $stockItemStatuses);
 
         //apply discounts
         //check if promotion is applicable.
     }
 
-    private function checkIfServicesAreBillable(int $clientId, array $services): Collection|null
+    private function checkIfServicesAreBillable(int $clientId, array $services): Collection
     {
-        if (count($services) === 0) return [];
+        if (count($services) === 0) return new Collection([]);
 
         //find valid billables
         $bookings = $this->repository->findBillableBookings($clientId, collect($services)->pluck('booking_id')->all());
-        if (count($bookings) !== count($services)) {
+        if ($bookings->count() !== count($services)) {
             throw new BillableNotFoundException(trans('system.bill.invalid_services'));
         }
 
@@ -95,13 +100,13 @@ class BillingService
      * @return array
      * @throws \Paulina\Boooking\Exceptions\OutOfStockException
      */
-    private function checkIfProductsAreBillable(int $clientId, array $products): Collection|null
+    private function checkIfProductsAreBillable(int $clientId, array $products): Collection
     {
-        if (count($products) === 0) return null;
+        if (count($products) === 0) return new Collection([]);
 
         //check if products belong to client and are in stock
         $stockItemStatuses = $this->repository->findBillableProducts($clientId, collect($products)->pluck('product_id')->all());
-        if (count($stockItemStatuses) !== count($products)) {
+        if ($stockItemStatuses->count() !== count($products)) {
             throw new BillableNotFoundException(trans('system.bill.invalid_products'));
         }
 
@@ -123,7 +128,9 @@ class BillingService
      * 
      * @param int $clientId
      * @param \App\Models\User $user
-     * @param \Illuminate\Database\Eloquent\Collection $billables
+     * @param int $customerId
+     * @param \Illuminate\Database\Eloquent\Collection $bookings
+     * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
      * @param array $data
      * @return array
      */
@@ -132,14 +139,14 @@ class BillingService
         User $user,
         int $customerId,
         Collection $bookings,
-        Collection $products,
+        Collection $stockItemStatuses,
         array $data
     ): array {
         $transformedBookings = fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray();
-        $transformedProducts = fractal()->collection($products)->transformWith(new ItemStatusTransformer())->toArray();
+        $transformedProducts = fractal()->collection($stockItemStatuses)->transformWith(new ItemStatusTransformer())->toArray();
         $ccKey = Str::lower(PaymentMethod::CREDIT_CARD);
         $dcKey = Str::lower(PaymentMethod::DEBIT_CARD);
-        $txType = $data[$ccKey] > 0 || $data[$dcKey] > 0 ? Cashbook::TX_BRV : Cashbook::TX_CRV;
+        $txType = $data['payment'][$ccKey] > 0 || $data['payment'][$dcKey] > 0 ? Cashbook::TX_BRV : Cashbook::TX_CRV;
 
         return [
             'tx_type' => $txType,
@@ -148,10 +155,10 @@ class BillingService
             'narration' => trans('system.bill.narration'),
             'user_name' => $user->name,
             'is_adjustment' => false,   //default value
-            'bookings_serialized' => serialize($transformedBookings),
+            'bookings_serialized' => serialize($bookings->count() > 0 ? $transformedBookings : null),
             'discount_serialized' => null,
             'promotion_serialized' => null,
-            'products_serialized' => serialize($transformedProducts),
+            'products_serialized' => serialize($stockItemStatuses->count() > 0 ? $transformedProducts : null),
             'customer_id' => $customerId,
             'user_id' => $user->id,
             'client_id' => $clientId,
@@ -169,7 +176,7 @@ class BillingService
      * @param array $data
      * @return array
      */
-    private function prepareDebitEntries(array $data): array
+    private function prepareDebitEntries(array $paymentSummary): array
     {
         $methodsAndAccountHeads = [
             PaymentMethod::CASH => CoaLevel3::CASH_IN_HAND,
@@ -179,9 +186,9 @@ class BillingService
 
         $debitEntries = [];
         foreach ($methodsAndAccountHeads as $paymentMethod => $accountHead) {
-            if ($data[Str::lower($paymentMethod)] > 0) {
+            if ($paymentSummary[Str::lower($paymentMethod)] > 0) {
                 $debitEntries[] = [
-                    'dr_amount' => $data[Str::lower($paymentMethod)],
+                    'dr_amount' => $paymentSummary[Str::lower($paymentMethod)],
                     'dr_id' => $accountHead,
                     'payment_method_code' => $paymentMethod,
                 ];
@@ -260,5 +267,51 @@ class BillingService
         if ($debit === $credit) return collect($debitEntries)->concat($creditEntries)->toArray();
 
         throw new InvalidJournalException();
+    }
+
+    /**
+     * updates the payment status of each booking.
+     * 
+     * @param \Illuminate\Database\Eloquent\Collection $bookings
+     * @param array $paymentSummary
+     */
+    private function updateBookingPaymentStatus(Collection $bookings, array $paymentSummary)
+    {
+        if ($bookings->count() === 0) return;
+
+        $status = null;
+        if ($paymentSummary[Str::lower(PaymentMethod::CASH)] > 0) {
+            $status = PaymentStatus::PAID_CASH;
+        }
+        if ($paymentSummary[Str::lower(PaymentMethod::CREDIT_CARD)] > 0) {
+            $status = $status === PaymentStatus::PAID_CASH ? PaymentStatus::PAID_MIXED : PaymentStatus::PAID_CREDIT_CARD;
+        }
+        if ($paymentSummary[Str::lower(PaymentMethod::DEBIT_CARD)] > 0) {
+            $status = $status !== null ? PaymentStatus::PAID_MIXED : PaymentStatus::PAID_DEBIT_CARD;
+        }
+
+        foreach ($bookings as $booking) {
+            $booking->payment_status = $status;
+        }
+    }
+
+    /**
+     * decreases the available quanitity of the stock item by the quantity sold
+     * and updates low_stock and in_stock status
+     * 
+     * @param \Illuminate\Database\Eloquent\Collection $bookings
+     * @param array $paymentSummary
+     */
+    private function updateStockItemStatus(Collection $stockItemStatuses, array $soldProducts)
+    {
+        foreach ($stockItemStatuses as $itemStatus) {
+            foreach ($soldProducts as $product) {
+                if ($itemStatus->product_id === $product['product_id']) {
+                    $itemStatus->quantity -= $product['quantity'];
+                    $itemStatus->low_stock = $itemStatus->quantity <= $itemStatus->notify_stock_quantity;
+                    $itemStatus->in_stock = $itemStatus->quantity > 0;
+                }
+            }
+        }
     }
 }

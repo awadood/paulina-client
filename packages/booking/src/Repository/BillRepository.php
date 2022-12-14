@@ -70,11 +70,16 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function createBill(array $cashbookData, array $entriesData): Cashbook
+    public function createBill(array $cashbookData, array $entriesData, Collection $bookings, Collection $stockItemStatuses): Cashbook
     {
         DB::beginTransaction();
         $cashbook = Cashbook::create($cashbookData);
         $cashbook->entries()->createMany($entriesData);
+
+        foreach ($bookings as $booking) $booking->save();
+
+        foreach ($stockItemStatuses as $itemStatus) $itemStatus->save();
+
         DB::commit();
 
         return $cashbook;

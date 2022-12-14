@@ -46,13 +46,13 @@ class ProductSeeder extends Seeder
                     'product_stock_id' => 1,
                 ],
                 [
-                    'cost_price' => 450,
-                    'retail_price' => 1600,
-                    'sales_commission' => 40,
+                    'cost_price' => 300,
+                    'retail_price' => 800,
+                    'sales_commission' => 80,
                     'notes' => null,
-                    'quantity' => 20,
+                    'quantity' => 2000,
                     'notify_stock_quantity' => 6,
-                    'product_id' => 1,
+                    'product_id' => 2,
                     'product_stock_id' => 1,
                 ],
             ]);

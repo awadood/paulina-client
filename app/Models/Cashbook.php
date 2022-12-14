@@ -34,7 +34,7 @@ class Cashbook extends AbstractLogModel
         'bookings_serialized',
         'discount_serialized',
         'promotion_serialized',
-        'payment_option_code',
+        'products_serialized',
         'customer_id',
         'user_id',
         'client_id',
