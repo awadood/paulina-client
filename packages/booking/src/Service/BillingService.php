@@ -45,21 +45,21 @@ class BillingService
      * @param int $modifier
      * @return \App\Models\Cashbook
      */
-    public function createBill(int $clientId, User $user, Customer $customer, array $data): Cashbook
+    public function createBill(int $clientId, User $user, array $data): Cashbook
     {
         if (count($data['services']) === 0 && count($data['products']) === 0) {
             throw new BillableNotFoundException(trans('system.bill.no_item_found'));
         }
 
         /** @var \Illuminate\Database\Eloquent\Collection<Booking> $bookings */
-        $bookings = $this->checkIfServicesAreBillable($clientId, $data['services']);
+        $bookings = $this->checkIfServicesAreBillable($clientId, $data['customer_id'], $data['services']);
 
         /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $stockItemStatuses */
         $stockItemStatuses = $this->checkIfProductsAreBillable($clientId, $data['products']);
 
         //TODO check if the calculations are correct.
 
-        $cashbook = $this->prepareCashbookEntry($clientId, $user, $customer->id, $bookings, $stockItemStatuses, $data);
+        $cashbook = $this->prepareCashbookEntry($clientId, $user, $bookings, $stockItemStatuses, $data);
 
         $debitEntries = $this->prepareDebitEntries($data['payment']);
 
@@ -77,12 +77,12 @@ class BillingService
         //check if promotion is applicable.
     }
 
-    private function checkIfServicesAreBillable(int $clientId, array $services): Collection
+    private function checkIfServicesAreBillable(int $clientId, int $customerId, array $services): Collection
     {
         if (count($services) === 0) return new Collection([]);
 
         //find valid billables
-        $bookings = $this->repository->findBillableBookings($clientId, collect($services)->pluck('booking_id')->all());
+        $bookings = $this->repository->findBillableBookings($clientId, $customerId, collect($services)->pluck('booking_id')->all());
         if ($bookings->count() !== count($services)) {
             throw new BillableNotFoundException(trans('system.bill.invalid_services'));
         }
@@ -128,7 +128,6 @@ class BillingService
      * 
      * @param int $clientId
      * @param \App\Models\User $user
-     * @param int $customerId
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
      * @param array $data
@@ -137,7 +136,6 @@ class BillingService
     private function prepareCashbookEntry(
         int $clientId,
         User $user,
-        int $customerId,
         Collection $bookings,
         Collection $stockItemStatuses,
         array $data
@@ -159,7 +157,7 @@ class BillingService
             'discount_serialized' => null,
             'promotion_serialized' => null,
             'products_serialized' => serialize($stockItemStatuses->count() > 0 ? $transformedProducts : null),
-            'customer_id' => $customerId,
+            'customer_id' => $data['customer_id'],
             'user_id' => $user->id,
             'client_id' => $clientId,
 

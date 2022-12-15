@@ -25,8 +25,6 @@ class ServiceItemsRule implements Rule
         $this->pattern = [
             '*' => [
                 "booking_id" => ':number :int :positive',
-                'retail_price' => ':number :positive',
-                'new_price' => ':number :positive',
                 'discount_id' => ':number? :positive',
                 'final_price' => ':number :positive',
             ],

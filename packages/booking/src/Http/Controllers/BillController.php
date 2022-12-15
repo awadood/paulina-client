@@ -47,9 +47,9 @@ class BillController extends Controller
      * @return \Illuminate\Http\JsonResponse
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    public function store(BillRequest $request, Customer $customer): JsonResponse
+    public function store(BillRequest $request): JsonResponse
     {
-        $cashbook = $this->service->createBill((int) session('client_id'), auth()->user(), $customer, $request->validated());
+        $cashbook = $this->service->createBill((int) session('client_id'), auth()->user(), $request->validated());
 
         return response()->json($cashbook, 201);
     }
@@ -73,11 +73,11 @@ class BillController extends Controller
      * @param int $customerId
      * @return \Illuminate\Http\JsonResponse
      */
-    public function showBillables(string $agendaDate, int $customerId): JsonResponse
+    public function showBillableBookings(string $agendaDate, int $customerId): JsonResponse
     {
         $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
 
-        return response()->json(fractal()->item($bookings)->transformWith(new BookingTransformer())->toArray());
+        return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
     }
 
     /**

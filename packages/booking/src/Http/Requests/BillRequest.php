@@ -45,6 +45,8 @@ class BillRequest extends FormRequest
             'gst' => ['numeric', 'nullable'],
             'vat' => ['numeric', 'nullable'],
             'custom_discount' => ['numeric', 'nullable'],
+            'customer_id' => ['required', 'integer'],
+            'notes' => ['present', 'string', 'nullable'],
         ];
     }
 }

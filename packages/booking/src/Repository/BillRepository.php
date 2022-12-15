@@ -46,12 +46,13 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findBillableBookings(int $clientId, array $bookingIds): Collection|static
+    public function findBillableBookings(int $clientId, int $customerId, array $bookingIds): Collection|static
     {
         return Booking::with(['service', 'employee', 'customer'])
             ->whereIn('id', $bookingIds)
             ->where('client_id', $clientId)
             ->where('payment_status', PaymentStatus::UNPAID)
+            ->where('customer_id', $customerId)
             ->get();
     }
 

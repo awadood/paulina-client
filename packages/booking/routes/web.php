@@ -52,9 +52,9 @@ Route::middleware(['web', 'auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/bills/{agendaDate}/billables/{customerId}', [BillController::class, 'showBillables'])
+    Route::get('/bills/{agendaDate}/{customerId}', [BillController::class, 'showBillableBookings'])
         ->name(config('permission.route.client.bill-show-billables'));
 
-    Route::post('/bookings/create/bill/{customer}', [BillController::class, 'store'])
+    Route::post('/bills', [BillController::class, 'store'])
         ->name(config('permission.route.client.create-bill'));
 });

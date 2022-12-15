@@ -31,10 +31,11 @@ interface IBillRepository
      * status is unpaid.
      * 
      * @param int $clientId
+     * @param int $customerId
      * @param array $bookingIds
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function findBillableBookings(int $clientId, array $bookingIds): Collection|static;
+    public function findBillableBookings(int $clientId, int $customerId, array $bookingIds): Collection|static;
 
     /**
      * checks if the given product IDs belong to the client and the products 
