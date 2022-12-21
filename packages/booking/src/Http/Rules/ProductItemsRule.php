@@ -25,10 +25,7 @@ class ProductItemsRule implements Rule
         $this->pattern = [
             '*' => [
                 "product_id" => ':number :int :positive',
-                "product_stock_id" => ':number :int :positive',
                 "quantity" => ':number :int :positive',
-                'retail_price' => ':number :positive',
-                'new_price' => ':number :positive',
                 'discount_id' => ':number? :int :positive',
                 'final_price' => ':number :positive',
             ],

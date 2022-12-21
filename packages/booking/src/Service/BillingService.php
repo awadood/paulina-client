@@ -258,9 +258,12 @@ class BillingService
         foreach ($debitEntries as $entry) {
             $debit += $entry['dr_amount'];
         }
+        $debit = round($debit, 2);
+
         foreach ($creditEntries as $entry) {
             $credit += $entry['cr_amount'];
         }
+        $credit = round($credit, 2);
 
         if ($debit === $credit) return collect($debitEntries)->concat($creditEntries)->toArray();
 

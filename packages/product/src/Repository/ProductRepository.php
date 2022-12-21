@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Product\Repository;
@@ -23,7 +24,7 @@ class ProductRepository extends BaseRepository implements IProductRepository
      */
     public function list(int $clientId): Collection|static
     {
-        $stock = ProductStock::where('client_id', 1)->first();
+        $stock = ProductStock::where('client_id', $clientId)->first();
         return Product::with('stockItemStatus')->with('group')
             ->select('products.*')
             ->leftJoin('product_stock_item_statuses', function ($join) use ($stock) {
