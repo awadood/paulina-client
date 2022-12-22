@@ -7,20 +7,21 @@ namespace Paulina\Booking\Service;
 use App\Models\Booking;
 use App\Models\Cashbook;
 use App\Models\CoaLevel3;
-use App\Models\Customer;
 use App\Models\IncomeSource;
 use App\Models\PaymentMethod;
 use App\Models\PaymentStatus;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Paulina\Booking\Repository\BillRepository;
 use Paulina\Booking\Transformers\ItemStatusTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
-use Paulina\Boooking\Exceptions\BillableNotFoundException;
-use Paulina\Boooking\Exceptions\InvalidJournalException;
-use Paulina\Boooking\Exceptions\OutOfStockException;
+use Paulina\Booking\Exceptions\BillableNotFoundException;
+use Paulina\Booking\Exceptions\InvalidJournalException;
+use Paulina\Booking\Exceptions\OutOfStockException;
+use Paulina\Booking\Exceptions\PriceMismatchException;
 
 /**
  * Class BillingService
@@ -57,8 +58,9 @@ class BillingService
         /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $stockItemStatuses */
         $stockItemStatuses = $this->checkIfProductsAreBillable($clientId, $data['products']);
 
-        //TODO check if the calculations are correct.
+        $this->checkIfPriceCalculationIsCorrect($stockItemStatuses, $data['products']);
 
+        die;
         $cashbook = $this->prepareCashbookEntry($clientId, $user, $bookings, $stockItemStatuses, $data);
 
         $debitEntries = $this->prepareDebitEntries($data['payment']);
@@ -77,6 +79,17 @@ class BillingService
         //check if promotion is applicable.
     }
 
+    /**
+     * Checks if the services belong to the client. It ensures the services are
+     * are billable. A service is a billable if the payment status is unpaid.
+     * If the number of <var>$services</var> is not equal to that of found in
+     * database, then, BillableNotFoundException is thrown.
+     * 
+     * @param int $clientId
+     * @param int $customerId
+     * @return array
+     * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
+     */
     private function checkIfServicesAreBillable(int $clientId, int $customerId, array $services): Collection
     {
         if (count($services) === 0) return new Collection([]);
@@ -91,10 +104,8 @@ class BillingService
     }
 
     /**
-     * Checks if the products belong to the client. It finds the product_stock_id
-     * because only one stock is supported in the system as of now. Payload's
-     * product_stock_id is not in use. It makes sure the product is in stock. If 
-     * not then throws an OutOfStockException.
+     * Checks if the products belong to the client. It makes sure the product 
+     * is in stock. If not then throws an OutOfStockException.
      * 
      * @param int $clientId
      * @return array
@@ -115,13 +126,35 @@ class BillingService
             foreach ($quantities as $productId => $quantity) {
                 if ($status->product_id === $productId) {
                     if ($status->quantity < $quantity) {
-                        throw new OutOfStockException;
+                        throw new OutOfStockException(trans('system.product.out_of_stock'));
                     }
                 }
             }
         }
 
         return $stockItemStatuses;
+    }
+
+    /**
+     * The price calculation for products only is verified because A user has
+     * support to change the service price, therefore, there is no need to
+     * validate price calculation for bookings.
+     * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
+     * @param array $products
+     * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
+     */
+    private function checkIfPriceCalculationIsCorrect(Collection $stockItemStatuses, array $products)
+    {
+        foreach ($stockItemStatuses as $stockItem) {
+            $product = Arr::first($products, function ($value, $key) use ($stockItem) {
+                return $value['product_id'] === $stockItem->product_id;
+            });
+
+            $validPrice = $product['quantity'] * $stockItem->retail_price;
+            if (round($validPrice, 2) !== round($product['final_price'], 2)) {
+                throw new PriceMismatchException(trans('system.bill.price_mismatch'));
+            }
+        }
     }
 
     /**
@@ -267,7 +300,7 @@ class BillingService
 
         if ($debit === $credit) return collect($debitEntries)->concat($creditEntries)->toArray();
 
-        throw new InvalidJournalException();
+        throw new InvalidJournalException(trans('system.bill.invalid_journal'));
     }
 
     /**

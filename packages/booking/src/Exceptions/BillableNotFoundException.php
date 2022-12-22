@@ -2,20 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Paulina\Boooking\Exceptions;
+namespace Paulina\Booking\Exceptions;
 
-use Exception;
-use Throwable;
+use RuntimeException;
 
 /**
  * Class BillableNotFoundException
- * @package Paulina\Boooking\Exceptions
+ * @package Paulina\Booking\Exceptions
  * @author Abdul Wadood
  */
-class BillableNotFoundException extends Exception
+class BillableNotFoundException extends RuntimeException
 {
-    public function __construct(string $message = "Billable service/product not found", int $code = 430, ?Throwable $previous = null)
-    {
-        parent::__construct($message, $code, $previous);
-    }
+    protected $code = 430;
 }

@@ -2,20 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Paulina\Boooking\Exceptions;
+namespace Paulina\Booking\Exceptions;
 
-use Exception;
-use Throwable;
+use RuntimeException;
 
 /**
  * Class InvalidJournalException
- * @package Paulina\Boooking\Exceptions
+ * @package Paulina\Booking\Exceptions
  * @author Abdul Wadood
  */
-class InvalidJournalException extends Exception
+class InvalidJournalException extends RuntimeException
 {
-    public function __construct(string $message = "Invalid journal entry", int $code = 431, ?Throwable $previous = null)
-    {
-        parent::__construct($message, $code, $previous);
-    }
+    protected $code = 431;
 }
