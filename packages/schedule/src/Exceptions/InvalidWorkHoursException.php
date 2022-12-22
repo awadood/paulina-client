@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Paulina\Schedule\Exceptions;
 
-use RuntimeException;
+use Exception;
 
 /**
  * Class InvalidWorkHours
  * @package Paulina\Schedule\Exceptions
  * @author Abdul Wadood
  */
-class InvalidWorkHoursException extends RuntimeException
+class InvalidWorkHoursException extends Exception
 {
     protected $code = 423;
 }

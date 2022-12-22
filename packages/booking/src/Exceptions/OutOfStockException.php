@@ -2,16 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Paulina\Booking\Exceptions;
+namespace Paulina\Boooking\Exceptions;
 
-use RuntimeException;
+use Exception;
+use Throwable;
 
 /**
  * Class OutOfStockException
- * @package Paulina\Booking\Exceptions
+ * @package Paulina\Boooking\Exceptions
  * @author Abdul Wadood
  */
-class OutOfStockException extends RuntimeException
+class OutOfStockException extends Exception
 {
-    protected $code = 432;
+    public function __construct(string $message = "Product out of stock", int $code = 432, ?Throwable $previous = null)
+    {
+        parent::__construct($message, $code, $previous);
+    }
 }

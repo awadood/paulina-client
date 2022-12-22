@@ -9,10 +9,7 @@ use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
-use Paulina\Booking\Exceptions\BillableNotFoundException;
-use Paulina\Booking\Exceptions\InvalidJournalException;
-use Paulina\Booking\Exceptions\OutOfStockException;
-use Paulina\Booking\Exceptions\PriceMismatchException;
+use Paulina\Boooking\Exceptions\BillableNotFoundException;
 use Paulina\Schedule\Exceptions\InvalidWorkHoursException;
 use Spatie\Permission\Exceptions\UnauthorizedException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -59,11 +56,6 @@ class Handler extends ExceptionHandler
             //
         });
 
-        /**
-         * Custom exceptions uses a coding scheme. If exception belongs to 
-         * validation then exception code is between 423 and 429. Other
-         * system level exception codes ranges between 430 and 499.
-         */
         $this->renderable(function (Throwable $e, $request) {
             if ($request->wantsJson()) {
                 //ModelNotFoundException is never rendered because it is already mapped.
@@ -85,9 +77,6 @@ class Handler extends ExceptionHandler
                         return response()->json($messages, 422);
                     case $e instanceof InvalidWorkHoursException:
                     case $e instanceof BillableNotFoundException:
-                    case $e instanceof InvalidJournalException:
-                    case $e instanceof OutOfStockException:
-                    case $e instanceof PriceMismatchException:
                         return response()->json(['message' => $e->getMessage()], $e->getCode());
                     case $e instanceof ValidationException:
                         $validationMessages['message'] = $e->getMessage();
