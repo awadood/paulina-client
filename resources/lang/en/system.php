@@ -6,7 +6,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Gender Language Lines
+    | System Level Language Lines
     |--------------------------------------------------------------------------
     |
     */
@@ -22,6 +22,10 @@ return [
         'invalid_products' => 'Illegal access to products',
         'invalid_services' => 'Illegal access to services',
         'no_item_found' => 'No item found for billing',
+        'invalid_journal' => 'Invalid journal entry',
+        'price_mismatch' => 'Price for billable items in payload mismatches with system\'s price',
     ],
-
+    'product' => [
+        'out_of_stock' => 'Product is out of stock'
+    ],
 ];
