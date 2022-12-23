@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Discount\Repository;
@@ -22,7 +23,21 @@ class DiscountRepository extends BaseRepository implements IDiscountRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Discount::where('client_id', $clientId)->orderBy('active', 'desc')->orderBy('name')->get();
+        return Discount::with('customerGroup')->where('client_id', $clientId)->orderBy('active', 'desc')->orderBy('name')->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function listApplicable(int $clientId, ?int $customerGroupId): Collection|static
+    {
+        return Discount::with('customerGroup')
+            ->where('client_id', $clientId)
+            ->where('active', true)
+            ->whereNull('customer_group_id')
+            ->orWhere('customer_group_id', $customerGroupId)
+            ->orderBy('name')
+            ->get();
     }
 
     /**

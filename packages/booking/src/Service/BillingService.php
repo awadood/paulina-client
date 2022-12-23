@@ -62,7 +62,7 @@ class BillingService
 
         $cashbook = $this->prepareCashbookEntry($clientId, $user, $bookings, $stockItemStatuses, $data);
 
-        $debitEntries = $this->prepareDebitEntries($data['payment']);
+        $debitEntries = $this->prepareDebitEntries($data['payment'], $data['discount'], $data['promotion']);
 
         $creditEntries = $this->prepareCreditEntries($bookings, $stockItemStatuses, $data);
 
@@ -204,9 +204,11 @@ class BillingService
     /**
      * 
      * @param array $data
+     * @param array|null $discount
+     * @param array|null $promotion
      * @return array
      */
-    private function prepareDebitEntries(array $paymentSummary): array
+    private function prepareDebitEntries(array $paymentVia, ?array $discount, ?array $promotion): array
     {
         $methodsAndAccountHeads = [
             PaymentMethod::CASH => CoaLevel3::CASH_IN_HAND,
@@ -216,13 +218,29 @@ class BillingService
 
         $debitEntries = [];
         foreach ($methodsAndAccountHeads as $paymentMethod => $accountHead) {
-            if ($paymentSummary[Str::lower($paymentMethod)] > 0) {
+            if ($paymentVia[Str::lower($paymentMethod)] > 0) {
                 $debitEntries[] = [
-                    'dr_amount' => $paymentSummary[Str::lower($paymentMethod)],
+                    'dr_amount' => $paymentVia[Str::lower($paymentMethod)],
                     'dr_id' => $accountHead,
                     'payment_method_code' => $paymentMethod,
                 ];
             }
+        }
+
+        if ($discount) {
+            $debitEntries[] = [
+                'dr_amount' => $discount['amount'],
+                'dr_id' => CoaLevel3::DISCOUNT,
+                'discount_id' => $discount['id']
+            ];
+        }
+
+        if ($promotion) {
+            $debitEntries[] = [
+                'dr_amount' => $promotion['amount'],
+                'dr_id' => CoaLevel3::PROMOTION,
+                'promotion_id' => $promotion['id']
+            ];
         }
 
         return $debitEntries;
@@ -299,7 +317,7 @@ class BillingService
 
         if ($debit === $credit) return collect($debitEntries)->concat($creditEntries)->toArray();
 
-        throw new InvalidJournalException(trans('system.bill.invalid_journal'));
+        throw new InvalidJournalException(trans('system.bill.invalid_journal', ['debit' => $debit, 'credit' => $credit]));
     }
 
     /**

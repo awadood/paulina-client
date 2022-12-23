@@ -26,7 +26,6 @@ class ProductItemsRule implements Rule
             '*' => [
                 "product_id" => ':number :int :positive',
                 "quantity" => ':number :int :positive',
-                'discount_id' => ':number? :int :positive',
                 'final_price' => ':number :positive',
             ],
         ];

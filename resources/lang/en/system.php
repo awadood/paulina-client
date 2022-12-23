@@ -22,7 +22,7 @@ return [
         'invalid_products' => 'Illegal access to products',
         'invalid_services' => 'Illegal access to services',
         'no_item_found' => 'No item found for billing',
-        'invalid_journal' => 'Invalid journal entry',
+        'invalid_journal' => 'Invalid journal entry debit=:debit and credit=:credit',
         'price_mismatch' => 'Price for billable items in payload mismatches with system\'s price',
     ],
     'product' => [
