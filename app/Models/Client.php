@@ -243,8 +243,8 @@ class Client extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function bookingServices(): HasMany
+    public function cashbooks(): HasMany
     {
-        return $this->hasMany(Booking::class);
+        return $this->hasMany(Cashbook::class);
     }
 }

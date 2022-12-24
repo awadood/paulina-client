@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,7 +10,8 @@ use Illuminate\Support\Facades\Schema;
  * Create clients and packages table
  * @author Abdul Wadood
  */
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      *
@@ -38,9 +40,7 @@ return new class extends Migration {
 
             $table->foreign('package_id')->references('id')->on('packages');
         });
-
-
-        Schema::create('client_branches', function (Blueprint $table) {
+        Schema::create('client_outlets', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
             $table->string('office');
@@ -74,7 +74,7 @@ return new class extends Migration {
     public function down()
     {
         Schema::dropIfExists('client_renewals');
-        Schema::dropIfExists('client_branches');
+        Schema::dropIfExists('client_outlets');
         Schema::dropIfExists('clients');
         Schema::dropIfExists('packages');
     }

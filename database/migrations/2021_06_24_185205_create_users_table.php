@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Carbon\Carbon;
@@ -10,7 +11,8 @@ use Illuminate\Support\Facades\Schema;
  * Creates user tables
  * @author Abdul Wadood
  */
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      *
@@ -38,12 +40,14 @@ return new class extends Migration {
             $table->string('user_status_code');
             $table->boolean('is_client')->default(false);
             $table->unsignedBigInteger('client_id')->nullable();
+            $table->unsignedBigInteger('outlet_id')->nullable();
             $table->timestamps();
 
             $table->unique('email');
 
             $table->foreign('user_status_code')->references('code')->on('user_statuses');
             $table->foreign('client_id')->references('id')->on('clients');
+            $table->foreign('outlet_id')->references('id')->on('client_outlets');
         });
 
         Schema::create('password_resets', function (Blueprint $table) {
