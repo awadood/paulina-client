@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -6,11 +7,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class ClientBranch
+ * Class ClientOutlet
  * @package App\Models
  * @author Abdul Wadood
  */
-class ClientBranch extends AbstractLogModel
+class ClientOutlet extends AbstractLogModel
 {
     protected $fillable = [
         'name',

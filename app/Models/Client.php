@@ -43,9 +43,9 @@ class Client extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function branches(): HasMany
+    public function outlets(): HasMany
     {
-        return $this->hasMany(ClientBranch::class);
+        return $this->hasMany(ClientOutlet::class);
     }
 
     /**
