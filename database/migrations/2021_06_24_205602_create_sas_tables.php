@@ -526,7 +526,7 @@ return new class extends Migration
         Schema::create('cashbooks', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->integer('voucher_number');
-            $table->string('tx_type');
+            $table->string('tx_type')->nullable()->comment('i should remove it. BRV/CRV can be in a single voucher');
             $table->date('tx_date');
             $table->integer('tx_year_month');
             $table->text('narration');

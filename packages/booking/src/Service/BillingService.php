@@ -174,9 +174,19 @@ class BillingService
     ): array {
         $transformedBookings = fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray();
         $transformedProducts = fractal()->collection($stockItemStatuses)->transformWith(new ItemStatusTransformer())->toArray();
+        $cKey = Str::lower(PaymentMethod::CASH);
         $ccKey = Str::lower(PaymentMethod::CREDIT_CARD);
         $dcKey = Str::lower(PaymentMethod::DEBIT_CARD);
-        $txType = $data['payment'][$ccKey] > 0 || $data['payment'][$dcKey] > 0 ? Cashbook::TX_BRV : Cashbook::TX_CRV;
+        $txType = null;
+        if ($data['payment'][$cKey] > 0 && !$data['payment'][$ccKey] && !$data['payment'][$dcKey]) {
+            $txType = PaymentMethod::CASH;
+        }
+        if ($data['payment'][$ccKey] > 0 && !$data['payment'][$cKey] && !$data['payment'][$dcKey]) {
+            $txType = PaymentMethod::CREDIT_CARD;
+        }
+        if ($data['payment'][$dcKey] > 0 && !$data['payment'][$ccKey] && !$data['payment'][$cKey]) {
+            $txType = PaymentMethod::DEBIT_CARD;
+        }
 
         return [
             'tx_type' => $txType,
@@ -192,12 +202,7 @@ class BillingService
             'customer_id' => $data['customer_id'],
             'user_id' => $user->id,
             'client_id' => $clientId,
-
-            //the following will probably be never used
-            'voucher_number' => null, //auto-generated
-            'cheque_number' => null,
-            'bank_name' => null,
-            'bank_branch' => null,
+            // voucher_number, cheque_number, bank_name, bank_branch will probably be never used
         ];
     }
 
