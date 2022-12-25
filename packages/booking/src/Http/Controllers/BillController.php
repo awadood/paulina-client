@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Customer;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BillRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;

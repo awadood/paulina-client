@@ -77,7 +77,11 @@ class BillRepository implements IBillRepository
         $cashbook = Cashbook::create($cashbookData);
         $cashbook->entries()->createMany($entriesData);
 
-        foreach ($bookings as $booking) $booking->save();
+        foreach ($bookings as $booking) {
+            $booking->tx_date = $cashbook->tx_date;
+            $booking->voucher_number = $cashbook->voucher_number;
+            $booking->save();
+        }
 
         foreach ($stockItemStatuses as $itemStatus) $itemStatus->save();
 

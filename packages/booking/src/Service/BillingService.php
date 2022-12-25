@@ -73,9 +73,6 @@ class BillingService
         $this->updateStockItemStatus($stockItemStatuses, $data['products']);
 
         return $this->repository->createBill($cashbook, $generalJournal, $bookings, $stockItemStatuses);
-
-        //apply discounts
-        //check if promotion is applicable.
     }
 
     /**
@@ -179,13 +176,10 @@ class BillingService
         $dcKey = Str::lower(PaymentMethod::DEBIT_CARD);
         $txType = null;
         if ($data['payment'][$cKey] > 0 && !$data['payment'][$ccKey] && !$data['payment'][$dcKey]) {
-            $txType = PaymentMethod::CASH;
+            $txType = Cashbook::TX_CRV;
         }
-        if ($data['payment'][$ccKey] > 0 && !$data['payment'][$cKey] && !$data['payment'][$dcKey]) {
-            $txType = PaymentMethod::CREDIT_CARD;
-        }
-        if ($data['payment'][$dcKey] > 0 && !$data['payment'][$ccKey] && !$data['payment'][$cKey]) {
-            $txType = PaymentMethod::DEBIT_CARD;
+        if (($data['payment'][$ccKey] > 0 || $data['payment'][$dcKey] > 0) && !$data['payment'][$cKey]) {
+            $txType = Cashbook::TX_BRV;
         }
 
         return [
