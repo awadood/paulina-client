@@ -397,7 +397,8 @@ return [
             'change-booking-state' => 'Change Booking State',
             'change-payment-status' => 'Change Payment Status',
             'bill-show-billables' => 'Find Billable Bookings',
-            'create-bill' => 'Create Bill',
+            'bill-create' => 'Create Bill',
+            'bill-refund' => 'Refund Item',
         ],
     ],
 ];

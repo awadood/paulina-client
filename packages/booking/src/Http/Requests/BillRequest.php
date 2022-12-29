@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Http\Requests;
 
-use App\Http\Rules\IntegerArrayRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Paulina\Booking\Http\Rules\ProductItemsRule;
 use Paulina\Booking\Http\Rules\ServiceItemsRule;
