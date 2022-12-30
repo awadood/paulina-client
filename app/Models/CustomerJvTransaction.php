@@ -17,8 +17,8 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class CustomerJvTransaction extends AbstractLogModel
 {
     protected $fillable = [
-        'dr_amount',
-        'cr_amount',
+        'debit',
+        'credit',
         'tx_date',
         'voucher_number',
         'notes',
@@ -29,8 +29,8 @@ class CustomerJvTransaction extends AbstractLogModel
     ];
 
     protected $casts = [
-        'dr_amount' => 'float',
-        'cr_amount' => 'float',
+        'debit' => 'float',
+        'credit' => 'float',
     ];
 
     // Relationships

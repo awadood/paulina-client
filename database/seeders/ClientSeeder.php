@@ -1,10 +1,11 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Seeders;
 
 use App\Models\Client;
-use App\Models\ClientBranch;
+use App\Models\ClientOutlet;
 use App\Models\ProductStock;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
@@ -24,7 +25,7 @@ class ClientSeeder extends Seeder
     public function run()
     {
         if (env('APP_ENV') !== 'production') {
-            ClientBranch::truncate();
+            ClientOutlet::truncate();
             Client::truncate();
             ProductStock::truncate();
 
@@ -44,7 +45,7 @@ class ClientSeeder extends Seeder
                 ]
             ]);
 
-            ClientBranch::create([
+            ClientOutlet::create([
                 'name' => 'Client Breanch Dev',
                 'office' => 'Client',
                 'street' => 'street',

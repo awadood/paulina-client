@@ -14,8 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CashbookEntry extends AbstractLogModel
 {
     protected $fillable = [
-        'dr_amount',
-        'cr_amount',
+        'debit',
+        'credit',
         'cashbook_id',
         'dr_id',
         'cr_id',
@@ -28,8 +28,8 @@ class CashbookEntry extends AbstractLogModel
     ];
 
     protected $casts = [
-        'dr_amount' => 'float',
-        'cr_amount' => 'float',
+        'debit' => 'float',
+        'credit' => 'float',
     ];
 
     // Relationships

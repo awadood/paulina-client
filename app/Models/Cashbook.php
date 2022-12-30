@@ -41,8 +41,8 @@ class Cashbook extends AbstractLogModel
     ];
 
     protected $casts = [
-        'dr_amount' => 'float',
-        'cr_amount' => 'float',
+        'debit' => 'float',
+        'credit' => 'float',
     ];
 
     // Lifecycle

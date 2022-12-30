@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\CoaLevelOne;
-use App\Models\CoaLevelThree;
-use App\Models\CoaLevelTwo;
+use App\Models\CoaLevel1;
+use App\Models\CoaLevel2;
+use App\Models\CoaLevel3;
 use Illuminate\Database\Seeder;
 
 /**
@@ -23,20 +23,20 @@ class CoaTablesSeeder extends Seeder
      */
     public function run()
     {
-        CoaLevelThree::truncate();
-        CoaLevelTwo::truncate();
-        CoaLevelOne::truncate();
+        CoaLevel3::truncate();
+        CoaLevel2::truncate();
+        CoaLevel1::truncate();
 
         foreach ($this->coaLevelOne() as $head) {
-            CoaLevelOne::create($head);
+            CoaLevel1::create($head);
         }
 
         foreach ($this->coaLevelTwo() as $head) {
-            CoaLevelTwo::create(['id' => $head[0], 'title' => $head[1], 'level_one_id' => $head[2]]);
+            CoaLevel2::create(['id' => $head[0], 'title' => $head[1], 'level_one_id' => $head[2]]);
         }
 
         foreach ($this->coaLevelThree() as $head) {
-            CoaLevelThree::create([
+            CoaLevel3::create([
                 'id' => $head[0],
                 'title' => $head[1],
                 'level_one_id' => $head[2],

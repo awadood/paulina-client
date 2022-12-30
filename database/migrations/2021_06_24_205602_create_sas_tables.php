@@ -319,8 +319,8 @@ return new class extends Migration
         });
         Schema::create('customer_jv_transactions', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->decimal('dr_amount');
-            $table->decimal('cr_amount');
+            $table->decimal('debit');
+            $table->decimal('credit');
             $table->date('tx_date');
             $table->integer('voucher_number');
             $table->text('notes');
@@ -554,8 +554,8 @@ return new class extends Migration
         });
         Schema::create('cashbook_entries', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->decimal('dr_amount')->default(0);
-            $table->decimal('cr_amount')->default(0);
+            $table->decimal('debit')->default(0);
+            $table->decimal('credit')->default(0);
             $table->unsignedBigInteger('cashbook_id');
             $table->string('dr_id')->nullable();
             $table->string('cr_id')->nullable();
