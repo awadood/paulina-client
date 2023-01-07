@@ -25,6 +25,7 @@ class Booking extends AbstractLogModel
         'start_time',
         'end_time',
         'reserved_duration',
+        'final_price',
         'current_state',
         'payment_status',
         'employee_id',

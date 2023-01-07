@@ -19,26 +19,23 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('packages', function (Blueprint $table) {
+        // TODO the history of plans availed by clients will be maintained
+        Schema::create('plans', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            $table->smallInteger('duration');
-            //$table->unsignedBigInteger('modified_by');//TODO I wll not use user_id here. consider admin_users
             $table->timestamps();
-
-            //$table->foreign('modified_by')->references('id')->on('users');
         });
         Schema::create('clients', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
             $table->string('contact_person');
             $table->string('contact_number');
-            $table->timestamp('package_expiry')->useCurrent();
+            $table->timestamp('plan_expiry')->useCurrent();
             $table->text('notes')->nullable();
-            $table->unsignedBigInteger('package_id');
+            $table->unsignedBigInteger('plan_id');
             $table->timestamps();
 
-            $table->foreign('package_id')->references('id')->on('packages');
+            $table->foreign('plan_id')->references('id')->on('plans');
         });
         Schema::create('client_outlets', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -76,6 +73,6 @@ return new class extends Migration
         Schema::dropIfExists('client_renewals');
         Schema::dropIfExists('client_outlets');
         Schema::dropIfExists('clients');
-        Schema::dropIfExists('packages');
+        Schema::dropIfExists('plans');
     }
 };

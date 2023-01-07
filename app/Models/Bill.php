@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * Class Booking
+ * @package App\Models
+ * @author Abdul Wadood
+ */
+class Booking extends AbstractLogModel
+{
+    protected $fillable = [
+        'billing_date',
+        'tx_year_month',
+        'subtotal',
+        'discount',
+        'promotion',
+        'tax',
+        'previous_balance',
+        'total',
+        'cash',
+        'credit_card',
+        'debit_card',
+        'balance',
+        'adjust_balance',
+        'notes',
+        'user_name',
+        'bookings_serialized',
+        'discount_serialized',
+        'promotion_serialized',
+        'products_serialized',
+        'taxes_serialized',
+        'package_serialized',
+        'package_id',
+        'customer_id',
+        'user_id',
+        'client_id',
+    ];
+
+    // Relationships
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function customer(): BelongsTo
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function package(): BelongsTo
+    {
+        return $this->belongsTo(Package::class);
+    }
+}

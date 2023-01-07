@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Seeders;
@@ -23,8 +24,7 @@ class PackageSeeder extends Seeder
         Package::truncate();
 
         Package::create([
-            'name' => 'Trial Version',
-            'duration' => 15,
+            'name' => 'Bridal Package',
         ]);
     }
 }

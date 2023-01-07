@@ -22,8 +22,9 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(CoreConfigSeeder::class);
         $this->call(AllStatusesSeeder::class);
-        $this->call(PackageSeeder::class);
+        $this->call(PlanSeeder::class);
         $this->call(ClientSeeder::class);
+        $this->call(PackageSeeder::class);
         $this->call(UserTableSeeder::class);
         $this->call(CoaTablesSeeder::class);
         $this->call(RolesAndPermissionsSeeder::class);

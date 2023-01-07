@@ -1,7 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
+
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * Class Package
@@ -21,10 +24,10 @@ class Package extends AbstractLogModel
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function clients(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function client(): BelongsTo
     {
-        return $this->hasMany(Client::class);
+        return $this->belongsTo(Client::class);
     }
 }

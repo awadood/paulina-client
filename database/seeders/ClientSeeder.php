@@ -34,14 +34,14 @@ class ClientSeeder extends Seeder
                     'name' => 'Client Dev 1',
                     'contact_person' => 'Client1',
                     'contact_number' => '923001234567',
-                    'package_expiry' => Carbon::now(),
-                    'package_id' => 1,
+                    'plan_expiry' => Carbon::now(),
+                    'plan_id' => 1,
                 ], [
                     'name' => 'Client Dev 2',
                     'contact_person' => 'Client2',
                     'contact_number' => '923001234567',
-                    'package_expiry' => Carbon::now(),
-                    'package_id' => 1,
+                    'plan_expiry' => Carbon::now(),
+                    'plan_id' => 1,
                 ]
             ]);
 

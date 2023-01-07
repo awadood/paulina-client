@@ -18,8 +18,8 @@ class BookingSeeder extends Seeder
      */
     public function run()
     {
-        Booking::truncate();
-        BookingStatus::truncate();
+        // Booking::truncate();
+        // BookingStatus::truncate();
 
         $days = 9;
         $date = (new Carbon())->subDays($days / 2);

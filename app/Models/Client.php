@@ -18,8 +18,8 @@ class Client extends AbstractLogModel
         'name',
         'contact_person',
         'contact_number',
-        'package_expiry',
-        'package_id',
+        'plan_expiry',
+        'plan_id',
     ];
 
     // Relationships
@@ -27,9 +27,9 @@ class Client extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function package(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function plan(): BelongsTo
     {
-        return $this->belongsTo(Package::class);
+        return $this->belongsTo(Plan::class);
     }
 
     /**
@@ -246,5 +246,13 @@ class Client extends AbstractLogModel
     public function cashbooks(): HasMany
     {
         return $this->hasMany(Cashbook::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function packages(): HasMany
+    {
+        return $this->hasMany(Package::class);
     }
 }

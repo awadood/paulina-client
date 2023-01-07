@@ -38,7 +38,7 @@ class BookingTransformer extends TransformerAbstract
             'service_name' => $booking->service->name,
             'income_source_code' => $booking->service->income_source_code,
             'retail_price' => $booking->service->retail_price,
-            'final_price' => $booking->service->retail_price,
+            'final_price' => $booking->final_price ?? $booking->service->retail_price,
             'customer_id' => $booking->customer->id,
             'customer_name' => $booking->customer->name,
             'contact_number' => $booking->customer->contact_number,
