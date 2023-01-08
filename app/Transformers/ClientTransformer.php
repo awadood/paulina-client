@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Transformers;
@@ -21,9 +22,9 @@ class ClientTransformer extends TransformerAbstract
             'name' => $client->name,
             'contact_person' => $client->contact_person,
             'contact_number' => $client->contact_number,
-            'package_id' => $client->package_id,
-            'package_name' => $client->package->name,
-            'package_expiry' => (new Carbon($client->package_expiry))->toDateTimeString()
+            'plan_id' => $client->plan_id,
+            'plan_name' => $client->plan->name,
+            'plan_expiry' => (new Carbon($client->plan_expiry))->toDateTimeString()
         ];
     }
 }

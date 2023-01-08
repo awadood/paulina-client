@@ -7,11 +7,11 @@ namespace Paulina\Booking\Exceptions;
 use RuntimeException;
 
 /**
- * Class NoVoucherFoundException
+ * Class UndefinedTransactionTypeException
  * @package Paulina\Booking\Exceptions
  * @author Abdul Wadood
  */
-class NoVoucherFoundException extends RuntimeException
+class UndefinedTransactionTypeException extends RuntimeException
 {
-    protected $code = 432;
+    protected $code = 434;
 }

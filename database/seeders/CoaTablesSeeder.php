@@ -27,190 +27,189 @@ class CoaTablesSeeder extends Seeder
         CoaLevel2::truncate();
         CoaLevel1::truncate();
 
-        foreach ($this->coaLevelOne() as $head) {
-            CoaLevel1::create($head);
+        $level1 = [];
+        $level2 = [];
+        $level3 = [];
+        foreach ($this->accountHeads() as $l1) {
+            $level1[] = ['id' => $l1['id'], 'title' => $l1['title']];
+            /** @var array $l1 */
+            foreach ($l1['levelTwo'] as $l2) {
+                $level2[] = ['id' => $l2['id'], 'title' => $l2['title'], 'level_one_id' => $l1['id']];
+                /** @var array $l2 */
+                foreach ($l2['levelThree'] as $l3) {
+                    $level3[] = ['id' => $l3['id'], 'title' => $l3['title'], 'level_two_id' => $l2['id'], 'level_one_id' => $l1['id']];
+                }
+            }
         }
 
-        foreach ($this->coaLevelTwo() as $head) {
-            CoaLevel2::create(['id' => $head[0], 'title' => $head[1], 'level_one_id' => $head[2]]);
-        }
-
-        foreach ($this->coaLevelThree() as $head) {
-            CoaLevel3::create([
-                'id' => $head[0],
-                'title' => $head[1],
-                'level_one_id' => $head[2],
-                'level_two_id' => $head[3],
-            ]);
-        }
+        CoaLevel1::insert($level1);
+        CoaLevel2::insert($level2);
+        CoaLevel3::insert($level3);
     }
 
     /**
      * @return \string[][]
      */
-    private function coaLevelOne(): array
+    private function accountHeads(): array
     {
         return [
-            ['id' => 'income', 'title' => 'Income'],
-            ['id' => 'other_income', 'title' => 'Other Income'],
-            ['id' => 'expenditure', 'title' => 'Expenditure'],
-            ['id' => 'non_current_assets', 'title' => 'Non Current Assets'],
-            ['id' => 'current_assets', 'title' => 'Current Assets'],
-            ['id' => 'equity', 'title' => 'Equity'],
-            ['id' => 'non_current_liabilities', 'title' => 'Non Current Liabilities'],
-            ['id' => 'current_liabilities', 'title' => 'Current Liabilities'],
-        ];
-    }
+            ['id' => 'income', 'title' => 'Income', 'levelTwo' => [
+                ['id' => 'salon_income', 'title' => 'Salon Income', 'levelThree' => [
+                    ['id' => 'salon_service', 'title' => 'Salon Service'],
+                ]],
+                ['id' => 'spa_income', 'title' => 'Spa Income', 'levelThree' => [
+                    ['id' => 'spa_service', 'title' => 'Spa Service'],
+                ]],
+            ]],
 
-    /**
-     * @return \string[][]
-     */
-    private function coaLevelTwo(): array
-    {
-        return [
-            ['product_sale', 'Product Sale', 'income'],
-            ['salon_income', 'Salon Income', 'income'],
-            ['spa_income', 'Spa Income', 'income'],
+            ['id' => 'other_income', 'title' => 'Other Income', 'levelTwo' => [
+                ['id' => 'packages_income', 'title' => 'Packages Income', 'levelThree' => [
+                    ['id' => 'package_sale', 'title' => 'Package Sale'],
+                ]],
+                ['id' => 'products_income', 'title' => 'Products Income', 'levelThree' => [
+                    ['id' => 'product_sale', 'title' => 'Product Sale'],
+                ]],
+            ]],
 
-            ['additional_charges', 'Additional Charges', 'other_income'],
+            ['id' => 'expenditure', 'title' => 'Expenditure', 'levelTwo' => [
+                ['id' => 'administrative_expenses', 'title' => 'Administrative Expenses', 'levelThree' => [
+                    ['id' => 'administrative_charges',   'title' => 'Administrative Charges'],
+                    ['id' => 'audit_fee',                'title' => 'Audit Fee'],
+                    ['id' => 'bank_charges_credit_card', 'title' => 'Bank Charges Credit Card'],
+                    ['id' => 'bank_charges_debit_card',  'title' => 'Bank Charges Debit Card'],
+                    ['id' => 'bank_charges_others',      'title' => 'Bank Charges Others'],
+                    ['id' => 'bonuses',                  'title' => 'Bonuses'],
+                    ['id' => 'depreciation',             'title' => 'Depreciation'],
+                    ['id' => 'electricity',              'title' => 'Electricity'],
+                    ['id' => 'employees_overtime',       'title' => 'Employees Overtime'],
+                    ['id' => 'fare_charges',             'title' => 'Fare Charges'],
+                    ['id' => 'fuel_charges',             'title' => 'Fuel Charges'],
+                    ['id' => 'gratuity',                 'title' => 'Gratuity'],
+                    ['id' => 'interest_of_gratuity',     'title' => 'Interest of Gratuity'],
+                    ['id' => 'legal_charges',            'title' => 'Legal Charges'],
+                    ['id' => 'medical_expenses',         'title' => 'Medical Expenses'],
+                    ['id' => 'miscellaneous',            'title' => 'Miscellaneous'],
+                    ['id' => 'printing_and_stationery',  'title' => 'Printing And Stationery'],
+                    ['id' => 'rent',                     'title' => 'Rent'],
+                    ['id' => 'service_charges',          'title' => 'Service Charges'],
+                    ['id' => 'salaries_and_wages',       'title' => 'Salaries And Wages'],
+                    ['id' => 'uniforms',                 'title' => 'Uniforms'],
+                ]],
+                ['id' => 'commissions', 'title' => 'Commissions', 'levelThree' => [
+                    ['id' => 'product_sales_commission',    'title' => 'Product Sale Commission'],
+                    ['id' => 'salon_service_commission',    'title' => 'Salon Service Commission'],
+                    ['id' => 'spa_service_commission',      'title' => 'Spa Service Commission'],
+                ]],
+                ['id' => 'discount_packages', 'title' => 'Discount Packages', 'levelThree' => [
+                    ['id' => 'discount', 'title' => 'Discount'],
+                ]],
+                ['id' => 'loss_on_disposal', 'title' => 'Disposal Of Fixed Assets', 'levelThree' => [
+                    ['id' => 'disposal_of_fixed_assets', 'title' => 'Disposal Of Fixed Assets'],
+                ]],
+                ['id' => 'marketing_expenses', 'title' => 'Marketing Expenses', 'levelThree' => [
+                    ['id' => 'marketing_projects', 'title' => 'Marketing Projects'],
+                ]],
+                ['id' => 'prior_year_adjustment', 'title' => 'Prior Year Adjustment', 'levelThree' => [
+                    ['id' => 'prior_year_adjustment', 'title' => 'Prior Year Adjustment'],
+                ]],
+                ['id' => 'promotions', 'title' => 'Promotions', 'levelThree' => [
+                    ['id' => 'promotion', 'title' => 'Promotion'],
+                ]],
+                ['id' => 'repair_and_maintenance', 'title' => 'Repair And Maintenance', 'levelThree' => [
+                    ['id' => 'building_expense',     'title' => 'Building Expense'],
+                    ['id' => 'computers',            'title' => 'Computers'],
+                    ['id' => 'electric_equipments',  'title' => 'Electric Equipments'],
+                    ['id' => 'furniture',            'title' => 'Furniture'],
+                    ['id' => 'gas_equipments',       'title' => 'Gas Equipments'],
+                    ['id' => 'generators',           'title' => 'Generators'],
+                    ['id' => 'kitchen_equipments',   'title' => 'Kitchen Equipments'],
+                    ['id' => 'sanitary',             'title' => 'Sanitary'],
+                    ['id' => 'telephone_equipments', 'title' => 'Telephone Equipments'],
+                    ['id' => 'vehicle',              'title' => 'Vehicle'],
+                ]],
+            ]],
 
-            ['administrative_expenses', 'Administrative Expenses', 'expenditure'],
-            ['commissions', 'Commissions', 'expenditure'],
-            ['discount_packages', 'Discount Packages', 'expenditure'],
-            ['loss_on_disposal', 'Disposal Of Fixed Assets', 'expenditure'],
-            ['prior_year_adjustment', 'Prior Year Adjustment', 'expenditure'],
-            ['promotions', 'Promotions', 'expenditure'],
-            ['repair_and_maintenance', 'Repair And Maintenance', 'expenditure'],
+            ['id' => 'non_current_assets', 'title' => 'Non Current Assets', 'levelTwo' => [
+                ['id' => 'employee_gratuity_fund', 'title' => 'Employee Gratuity Fund', 'levelThree' => [
+                    ['id' => 'employee_gratuity_fund', 'title' => 'Employee Gratuity Fund'],
+                ]],
+                ['id' => 'interest', 'title' => 'Interest', 'levelThree' => [
+                    ['id' => 'interest_on_gratuity_fund', 'title' => 'Interest On Gratuity Fund'],
+                ]],
+                ['id' => 'property_and_equipment', 'title' => 'Property And Equipment', 'levelThree' => [
+                    ['id' => 'building',             'title' => 'Building'],
+                    ['id' => 'computer_equipments',  'title' => 'Computer Equipments'],
+                    ['id' => 'furniture_or_fixture', 'title' => 'Furniture or Fixture'],
+                    ['id' => 'office_equipments',    'title' => 'Office Equipments'],
+                    ['id' => 'sale_of_fixed_assets', 'title' => 'Sale of Fixed Assets'],
+                    ['id' => 'vehicles',             'title' => 'Vehicles'],
+                ]],
+            ]],
 
-            ['employee_gratuity_fund', 'Employee Gratuity Fund', 'non_current_assets'],
-            ['interest', 'Interest', 'non_current_assets'],
-            ['property_and_equipment', 'Property And Equipment', 'non_current_assets'],
+            ['id' => 'current_assets', 'title' => 'Current Assets', 'levelTwo' => [
+                ['id' => 'advances_and_deposits', 'title' => 'Advances And Deposits', 'levelThree' => [
+                    ['id' => 'advance_to_staff', 'title' => 'Advance to Staff'],
+                ]],
+                ['id' => 'cash_balances', 'title' => 'Cash Balances', 'levelThree' => [
+                    ['id' => 'cash_in_drawer',  'title' => 'Cash in Drawer'],
+                    ['id' => 'petty_cash',      'title' => 'Petty Cash'],
+                ]],
+                ['id' => 'bank_balances', 'title' => 'Bank Balances', 'levelThree' => [
+                    ['id' => 'cheque',          'title' => 'Cheque'],
+                    ['id' => 'credit_card',     'title' => 'Credit Card'],
+                    ['id' => 'debit_card',      'title' => 'Debit Card'],
+                    ['id' => 'online_transfer', 'title' => 'Online Transfer'],
+                ]],
+                ['id' => 'receivables_from_customers', 'title' => 'Receivables From Customers', 'levelThree' => [
+                    ['id' => 'consider_doubtful',            'title' => 'Consider Doubtful'],
+                    ['id' => 'consider_good',                'title' => 'Consider Good'],
+                    ['id' => 'considered_bad_debts',         'title' => 'Considered Bad Debts'],
+                    ['id' => 'provision_for_doubtful_debts', 'title' => 'Provision For Doubtful Debts'],
+                    ['id' => 'unpaid_cheque',                'title' => 'Unpaid Cheque'],
+                ]],
+                ['id' => 'stock_and_stores', 'title' => 'Stock And Stores', 'levelThree' => [
+                    ['id' => 'products',         'title' => 'Products'],
+                    ['id' => 'salon_equipments', 'title' => 'Salon Equipments'],
+                    ['id' => 'spa_equipments',   'title' => 'Spa Equipments'],
+                    ['id' => 'stationary',       'title' => 'Stationary'],
+                ]],
+            ]],
 
-            ['advances_and_deposits_and_prepayments', 'Advances And Deposits And Prepayments', 'current_assets'],
-            ['cash_and_bank_balances', 'Cash And Bank Balances', 'current_assets'],
-            ['receivables_from_customers', 'Receivables From Customers', 'current_assets'],
-            ['stock_and_stores', 'Stock And Stores', 'current_assets'],
+            ['id' => 'equity', 'title' => 'Equity', 'levelTwo' => [
+                ['id' => 'capital', 'title' => 'Capital', 'levelThree' => [
+                    ['id' => 'opening_balance',                 'title' => 'Opening Balance'],
+                    ['id' => 'surplus_or_deficit_for_the_year', 'title' => 'Surplus or Deficit for the year'],
+                ]],
+                ['id' => 'reserves', 'title' => 'Reserves', 'levelThree' => [
+                    ['id' => 'capital_reserve', 'title' => 'Capital Reserve'],
+                    ['id' => 'other_reserve',   'title' => 'Other Reserve'],
+                ]],
+            ]],
 
-            ['capital', 'Capital', 'equity'],
-            ['reserves', 'Reserves', 'equity'],
+            ['id' => 'non_current_liabilities', 'title' => 'Non Current Liabilities', 'levelTwo' => [
+                ['id' => 'staff_gratuity', 'title' => 'Staff Gratuity', 'levelThree' => [
+                    ['id' => 'opening_balance_of_gratuity', 'title' => 'Opening Balance of Gratuity'],
+                    ['id' => 'opening_balance_of_interest', 'title' => 'Opening Balance of Interest'],
+                    ['id' => 'interest_for_the_year',       'title' => 'Interest for the year'],
+                    ['id' => 'provision_for_the_year',      'title' => 'Provision for the year'],
+                ]],
+            ]],
 
-            ['staff_gratuity', 'Staff Gratuity', 'non_current_liabilities'],
+            ['id' => 'current_liabilities', 'title' => 'Current Liabilities', 'levelTwo' => [
+                ['id' => 'creditors_and_accrual_and_others', 'title' => 'Creditors And Accrual And Others', 'levelThree' => [
+                    ['id' => 'audit_fee_payable',   'title' => 'Audit Fee Payable'],
+                    ['id' => 'staff_bonus_payable', 'title' => 'Staff Bonus Payable'],
+                ]],
+                ['id' => 'lease', 'title' => 'Lease', 'levelThree' => [
+                    ['id' => 'building_lease', 'title' => 'Building Lease'],
+                ]],
+                ['id' => 'tax_payable', 'title' => 'Tax Payable', 'levelThree' => [
+                    ['id' => 'gst_payable',         'title' => 'GST Payable'],
+                    ['id' => 'vat_payable',         'title' => 'VAT Payable'],
+                    ['id' => 'other_taxes_payable', 'title' => 'Other Taxes Payable'],
+                ]],
+            ]],
 
-            ['creditors_and_accrual_and_others', 'Creditors And Accrual And Others', 'current_liabilities'],
-            ['lease', 'Lease', 'current_liabilities'],
-            ['tax_payable', 'Tax Payable', 'current_liabilities'],
-        ];
-    }
-
-    /**
-     * @return \string[][]
-     */
-    private function coaLevelThree(): array
-    {
-        return [
-            ['product_sale', 'Product Sale', 'income', 'product_sale'],
-
-            ['salon_service', 'Salon Service', 'income', 'salon_income'],
-
-            ['spa_service', 'Spa Service', 'income', 'spa_income'],
-
-            ['additional_charges', 'Additional Charges', 'other_income', 'additional_charges'],
-
-            ['administrative_charges', 'Administrative Charges', 'expenditure', 'administrative_expenses'],
-            ['audit_fee', 'Audit Fee', 'expenditure', 'administrative_expenses'],
-            ['bank_charges_credit_card', 'Bank Charges Credit Card', 'expenditure', 'administrative_expenses'],
-            ['bank_charges_debit_card', 'Bank Charges Debit Card', 'expenditure', 'administrative_expenses'],
-            ['bank_charges_Others', 'Bank Charges Others', 'expenditure', 'administrative_expenses'],
-            ['bonuses', 'Bonuses', 'expenditure', 'administrative_expenses'],
-            ['depreciation', 'Depreciation', 'expenditure', 'administrative_expenses'],
-            ['electricity', 'Electricity', 'expenditure', 'administrative_expenses'],
-            ['employees_overtime', 'Employees Overtime', 'expenditure', 'administrative_expenses'],
-            ['fare_charges', 'Fare Charges', 'expenditure', 'administrative_expenses'],
-            ['fuel_charges', 'Fuel Charges', 'expenditure', 'administrative_expenses'],
-            ['gratuity', 'Gratuity', 'expenditure', 'administrative_expenses'],
-            ['interest_of_gratuity', 'Interest of Gratuity', 'expenditure', 'administrative_expenses'],
-            ['legal_charges', 'Legal Charges', 'expenditure', 'administrative_expenses'],
-            ['marketing', 'Marketing', 'expenditure', 'administrative_expenses'],
-            ['medical_expenses', 'Medical Expenses', 'expenditure', 'administrative_expenses'],
-            ['miscellaneous', 'Miscellaneous', 'expenditure', 'administrative_expenses'],
-            ['printing_and_stationery', 'Printing And Stationery', 'expenditure', 'administrative_expenses'],
-            ['rent', 'Rent', 'expenditure', 'administrative_expenses'],
-            ['service_charges', 'Service Charges', 'expenditure', 'administrative_expenses'],
-            ['salaries_and_wages', 'Salaries And Wages', 'expenditure', 'administrative_expenses'],
-            ['uniforms', 'Uniforms', 'expenditure', 'administrative_expenses'],
-
-            ['product_sales_commission', 'Product Sale Commission', 'expenditure', 'commissions'],
-            ['salon_service_commission', 'Salon Service Commission', 'expenditure', 'commissions'],
-            ['spa_service_commission', 'Spa Service Commission', 'expenditure', 'commissions'],
-
-            ['custom_discount', 'Custom Discount', 'expenditure', 'discount_packages'],
-            ['discount', 'Discount', 'expenditure', 'discount_packages'],
-
-            ['disposal_of_fixed_assets', 'Disposal Of Fixed Assets', 'expenditure', 'loss_on_disposal'],
-
-            ['prior_year_adjustment', 'Prior Year Adjustment', 'expenditure', 'prior_year_adjustment'],
-
-            ['promotion', 'Promotion', 'expenditure', 'promotions'],
-
-            ['building_expense', 'Building Expense', 'expenditure', 'repair_and_maintenance'],
-            ['computers', 'Computers', 'expenditure', 'repair_and_maintenance'],
-            ['electric_equipments', 'Electric Equipments', 'expenditure', 'repair_and_maintenance'],
-            ['furniture', 'Furniture', 'expenditure', 'repair_and_maintenance'],
-            ['gas_equipments', 'Gas Equipments', 'expenditure', 'repair_and_maintenance'],
-            ['generators', 'Generators', 'expenditure', 'repair_and_maintenance'],
-            ['kitchen_equipments', 'Kitchen Equipments', 'expenditure', 'repair_and_maintenance'],
-            ['sanitary', 'Sanitary', 'expenditure', 'repair_and_maintenance'],
-            ['telephone_equipments', 'Telephone Equipments', 'expenditure', 'repair_and_maintenance'],
-            ['vehicle', 'Vehicle', 'expenditure', 'repair_and_maintenance'],
-
-            ['employee_gratuity_fund', 'Employee Gratuity Fund', 'non_current_assets', 'employee_gratuity_fund'],
-
-            ['interest_on_gratuity_fund', 'Interest On Gratuity Fund', 'non_current_assets', 'interest'],
-
-            ['building', 'Building', 'non_current_assets', 'property_and_equipment'],
-            ['computer_equipments', 'Computer Equipments', 'non_current_assets', 'property_and_equipment'],
-            ['furniture_or_fixture', 'Furniture or Fixture', 'non_current_assets', 'property_and_equipment'],
-            ['office_equipments', 'Office Equipments', 'non_current_assets', 'property_and_equipment'],
-            ['sale_of_fixed_assets', 'Sale of Fixed Assets', 'non_current_assets', 'property_and_equipment'],
-            ['vehicles', 'Vehicles', 'non_current_assets', 'property_and_equipment'],
-
-            ['advance_to_staff', 'Advance to Staff', 'current_assets', 'advances_and_deposits_and_prepayments'],
-
-            ['cash_at_bank', 'Cash at Bank', 'current_assets', 'cash_and_bank_balances'],
-            ['cash_in_hand', 'Cash in hand', 'current_assets', 'cash_and_bank_balances'],
-            ['online_transfer', 'Online Transfer', 'current_assets', 'cash_and_bank_balances'],
-            ['petty_cash', 'Petty Cash', 'current_assets', 'cash_and_bank_balances'],
-
-            ['consider_doubtful', 'Consider Doubtful', 'current_assets', 'receivables_from_customers'],
-            ['consider_good', 'Consider Good', 'current_assets', 'receivables_from_customers'],
-            ['considered_bad_debts', 'Considered Bad Debts', 'current_assets', 'receivables_from_customers'],
-            ['provision_for_doubtful_debts', 'Provision For Doubtful Debts', 'current_assets', 'receivables_from_customers'],
-            ['unpaid_cheque', 'Unpaid Cheque', 'current_assets', 'receivables_from_customers'],
-
-            ['products', 'Products', 'current_assets', 'stock_and_stores'],
-            ['salon_equipments', 'Salon Equipments', 'current_assets', 'stock_and_stores'],
-            ['spa_equipments', 'Spa Equipments', 'current_assets', 'stock_and_stores'],
-            ['stationary', 'Stationary', 'current_assets', 'stock_and_stores'],
-
-            ['opening_balance', 'Opening Balance', 'equity', 'capital'],
-            ['surplus_or_deficit_for_the_year', 'Surplus or Deficit for the year', 'equity', 'capital'],
-
-            ['capital_reserve', 'Capital Reserve', 'equity', 'reserves'],
-            ['other_reserve', 'Other Reserve', 'equity', 'reserves'],
-
-            ['opening_balance_of_gratuity', 'Opening Balance of Gratuity', 'non_current_liabilities', 'staff_gratuity'],
-            ['opening_balance_of_interest', 'Opening Balance of Interest', 'non_current_liabilities', 'staff_gratuity'],
-            ['interest_for_the_year', 'Interest for the year', 'non_current_liabilities', 'staff_gratuity'],
-            ['provision_for_the_year', 'Provision for the year', 'non_current_liabilities', 'staff_gratuity'],
-
-            ['audit_fee_payable', 'Audit Fee Payable', 'current_liabilities', 'creditors_and_accrual_and_others'],
-            ['staff_bonus_payable', 'Staff Bonus Payable', 'current_liabilities', 'creditors_and_accrual_and_others'],
-
-            ['building_lease', 'Building Lease', 'current_liabilities', 'lease'],
-
-            //['gst_payable', 'GST Payable', 'current_liabilities', 'tax_payable'],
-            //['vat_payable', 'VAT Payable', 'current_liabilities', 'tax_payable'],
-            ['tax_payable', 'Tax Payable', 'current_liabilities', 'tax_payable'],
         ];
     }
 }

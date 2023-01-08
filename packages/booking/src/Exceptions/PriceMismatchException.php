@@ -13,5 +13,5 @@ use RuntimeException;
  */
 class PriceMismatchException extends RuntimeException
 {
-    protected $code = 434;
+    protected $code = 433;
 }

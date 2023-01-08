@@ -13,6 +13,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class CoaLevel1 extends AbstractModel
 {
+    public const INCOME = 'income';
+    public const OTHER_INCOME = 'other_income';
+    public const EXPENDITURE = 'expenditure';
+    public const NON_CURRENT_ASSETS = 'non_current_assets';
+    public const CURRENT_ASSETS = 'current_assets';
+    public const EQUITY = 'equity';
+    public const NON_CURRENT_LIABILITIES = 'non_current_liabilities';
+    public const CURRENT_LIABILITIES = 'current_liabilities';
+
     protected $fillable = ['title'];
 
     protected $table = 'coa_level_1';
