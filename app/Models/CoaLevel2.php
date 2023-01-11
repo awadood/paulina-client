@@ -16,9 +16,9 @@ class CoaLevel2 extends AbstractModel
 {
     public const SALON_INCOME = 'salon_income';
     public const SPA_INCOME = 'spa_income';
+    public const PACKAGE_INCOME = 'package_income';
 
-    public const PACKAGES_INCOME = 'packages_income';
-    public const PRODUCTS_INCOME = 'products_income';
+    public const PRODUCT_INCOME = 'product_income';
 
     public const ADMINISTRATIVE_EXPENSES = 'administrative_expenses';
     public const COMMISSIONS = 'commissions';

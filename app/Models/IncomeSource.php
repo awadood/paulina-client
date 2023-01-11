@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -13,6 +14,7 @@ class IncomeSource extends AbstractModel
     public const SALON = 'SALON';
     public const SPA = 'SPA';
     public const PRODUCT = 'PRODUCT';
+    public const PACKAGE = 'PACKAGE';
 
     protected $fillable = ['code', 'name'];
 

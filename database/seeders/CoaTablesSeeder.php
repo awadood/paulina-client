@@ -60,13 +60,13 @@ class CoaTablesSeeder extends Seeder
                 ['id' => 'spa_income', 'title' => 'Spa Income', 'levelThree' => [
                     ['id' => 'spa_service', 'title' => 'Spa Service'],
                 ]],
+                ['id' => 'package_income', 'title' => 'Package Income', 'levelThree' => [
+                    ['id' => 'package_sale', 'title' => 'Package Sale'],
+                ]],
             ]],
 
             ['id' => 'other_income', 'title' => 'Other Income', 'levelTwo' => [
-                ['id' => 'packages_income', 'title' => 'Packages Income', 'levelThree' => [
-                    ['id' => 'package_sale', 'title' => 'Package Sale'],
-                ]],
-                ['id' => 'products_income', 'title' => 'Products Income', 'levelThree' => [
+                ['id' => 'product_income', 'title' => 'Product Income', 'levelThree' => [
                     ['id' => 'product_sale', 'title' => 'Product Sale'],
                 ]],
             ]],
@@ -151,7 +151,7 @@ class CoaTablesSeeder extends Seeder
                     ['id' => 'advance_to_staff', 'title' => 'Advance to Staff'],
                 ]],
                 ['id' => 'cash_balances', 'title' => 'Cash Balances', 'levelThree' => [
-                    ['id' => 'cash_in_drawer',  'title' => 'Cash in Drawer'],
+                    ['id' => 'cash_in_hand',  'title' => 'Cash in Hand'],
                     ['id' => 'petty_cash',      'title' => 'Petty Cash'],
                 ]],
                 ['id' => 'bank_balances', 'title' => 'Bank Balances', 'levelThree' => [

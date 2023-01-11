@@ -81,7 +81,7 @@ class CoaLevel3 extends AbstractModel
 
     public const ADVANCE_TO_STAFF = 'advance_to_staff';
 
-    public const CASH_IN_DRAWER = 'cash_in_drawer';
+    public const CASH_IN_HAND = 'cash_in_hand';
     public const PETTY_CASH = 'petty_cash';
 
     public const CHEQUE = 'cheque';

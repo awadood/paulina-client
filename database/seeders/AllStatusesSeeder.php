@@ -42,6 +42,7 @@ class AllStatusesSeeder extends Seeder
             ['code' => IncomeSource::SALON, 'name' => 'Salon'],
             ['code' => IncomeSource::SPA, 'name' => 'Spa'],
             ['code' => IncomeSource::PRODUCT, 'name' => 'Product'],
+            ['code' => IncomeSource::PACKAGE, 'name' => 'Package'],
         ]);
 
         MaritalStatus::truncate();
