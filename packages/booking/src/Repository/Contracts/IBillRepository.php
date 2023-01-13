@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Repository\Contracts;
 
-use App\Models\Cashbook;
+use App\Models\Bill;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class IBillRepository
@@ -52,12 +53,12 @@ interface IBillRepository
      * @param array $entriesData
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
-     * @return \App\Models\Cashbook
+     * @return \App\Models\Bill
      */
     public function createBill(
-        array $cashbookData,
-        array $entriesData,
+        array $billData,
+        array $vouchersData,
         Collection $bookings,
         Collection $stockItemStatuses
-    ): Cashbook;
+    ): Bill;
 }

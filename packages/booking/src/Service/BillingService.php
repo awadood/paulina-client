@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Service;
 
+use App\Models\Bill;
 use App\Models\Booking;
 use App\Models\Cashbook;
 use App\Models\CoaLevel3;
@@ -33,8 +34,9 @@ use Paulina\Booking\Repository\Contracts\IBillRepository;
  */
 class BillingService
 {
-    private const VOUCHER_RECEIPT = 'CRV_OR_BRV';
-    private const VOUCHER_JV = 'JV';
+    private const VOUCHER_RECEIPT_ONLY = 'CRV_OR_BRV';
+    private const VOUCHER_JV_ONLY = 'JV';
+    private const VOUCHER_JV_WITH_ARREAR = 'JV_WITH_ARREAR';
 
     private IBillRepository $repository;
     private ICoreConfigDataRepository $coreConfigRepository;
@@ -56,9 +58,9 @@ class BillingService
      * @param string $statusCode
      * @param string|null $notes
      * @param int $modifier
-     * @return \App\Models\Cashbook
+     * @return \App\Models\Bill
      */
-    public function createBill(int $clientId, User $user, array $data): Cashbook
+    public function createBill(int $clientId, User $user, array $data): Bill
     {
         if (count($data['services']) === 0 && count($data['products']) === 0) {
             throw new BillableNotFoundException(trans('system.bill.no_item_found'));
@@ -70,22 +72,24 @@ class BillingService
         $bookings = $this->checkIfServicesAreBillable($clientId, $data['customer_id'], $data['services']);
         $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
 
-        /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $stockItemStatuses */
-        $stockItemStatuses = $this->checkIfProductsAreBillable($clientId, $data['products']);
-        $this->updateStockItemStatus($stockItemStatuses, $data['products']);
+        /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $itemStatuses */
+        $itemStatuses = $this->checkIfProductsAreBillable($clientId, $data['products']);
+        $this->updateStockItemStatus($itemStatuses, $data['products']);
 
-        $this->checkIfPriceCalculationIsCorrect($stockItemStatuses, $data['products']);
-        $this->checkIfTaxCalculationIsCorrect($stockItemStatuses, $data['products']);
+        $this->checkIfPriceCalculationIsCorrect($itemStatuses, $data['products']);
+        $this->checkIfTaxCalculationIsCorrect($itemStatuses, $data['products']);
 
-        $bill = $this->prepareBill($clientId, $user, $bookings, $stockItemStatuses, $data);
+        $bill = $this->prepareBill($clientId, $user, $bookings, $itemStatuses, $data);
 
+        $voucherCategory = $this->determineVoucherCategory($data['summary']['total'], $data['payment']);
         $vouchers = [];
-        switch ($this->determineVoucherType($data['payment'])) {
-            case static::VOUCHER_RECEIPT:
-                $vouchers[] = $this->prepareReceiptVoucher($clientId, $user, $bookings, $stockItemStatuses, $data);
+        switch ($voucherCategory) {
+            case static::VOUCHER_RECEIPT_ONLY:
+                $vouchers[] = $this->prepareReceiptVoucher($clientId, $user, $bookings, $itemStatuses, $data);
                 break;
-            case static::VOUCHER_JV:
-                $vouchers = $this->prepareJvVouchers($clientId, $user, $bookings, $stockItemStatuses, $data);
+            case static::VOUCHER_JV_ONLY:
+            case static::VOUCHER_JV_WITH_ARREAR:
+                $vouchers = $this->prepareJvVouchers($clientId, $user, $voucherCategory, $bookings, $itemStatuses, $data);
                 break;
             default:
                 throw new UndefinedTransactionTypeException;
@@ -93,7 +97,7 @@ class BillingService
 
         $this->verifyGeneralJournalHealth($vouchers);
 
-        return $this->repository->createBill([], [], $bookings, $stockItemStatuses);
+        return $this->repository->createBill($bill, $vouchers, $bookings, $itemStatuses);
     }
 
     /**
@@ -289,20 +293,18 @@ class BillingService
      * @param array $payment
      * @return string either <code>VOUCHER_JV</code> or <code>VOUCHER_RECEIPT</code>
      */
-    private function determineVoucherType(array $payment): string
+    private function determineVoucherCategory(float $total, array $payment): string
     {
-        $paymentMethods = [];
-        if ($payment[Str::lower(PaymentMethod::CASH)] > 0) {
-            $paymentMethods[] = PaymentMethod::CASH;
-        }
-        if ($payment[Str::lower(PaymentMethod::CREDIT_CARD)] > 0) {
-            $paymentMethods[] = PaymentMethod::CREDIT_CARD;
-        }
-        if ($payment[Str::lower(PaymentMethod::DEBIT_CARD)] > 0) {
-            $paymentMethods[] = PaymentMethod::DEBIT_CARD;
+        $receivedAmount = $payment['cash'] + $payment['credit_card'] + $payment['debit_card'];
+        if ($total !== round($receivedAmount, 2)) {
+            return static::VOUCHER_JV_WITH_ARREAR;
         }
 
-        return $payment['adjust_balance'] || count($paymentMethods) > 1 ? static::VOUCHER_JV : static::VOUCHER_RECEIPT;
+        $paymentMethodCount =  $payment['cash'] > 0 ? 1 : 0;
+        $paymentMethodCount += $payment['credit_card'] > 0 ? 1 : 0;
+        $paymentMethodCount += $payment['debit_card'] > 0 ? 1 : 0;
+
+        return $paymentMethodCount > 1 ? static::VOUCHER_JV_ONLY : static::VOUCHER_RECEIPT_ONLY;
     }
 
     /**
@@ -321,13 +323,13 @@ class BillingService
         $txType = $data['payment']['cash'] > 0 ? Cashbook::TX_CRV : Cashbook::TX_BRV;
         $cashbook = $this->prepareCashbook($clientId, $user, $txType, $data);
 
-        $entries1 = $this->debitCashBalance($data['payment']);
+        $entries1 = $this->debitCashBalance($data['payment']['cash']);
         $entries2 = $this->debitBankBalances($data['payment']);
         $entries3 = $this->debitExpenditures($data);
         $entries4 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
 
         $entries = collect($entries1)->concat($entries2)->concat($entries3)->concat($entries4);
-        return [['cashbook' => $cashbook, 'entries' => $entries->toArray()]];
+        return ['cashbook' => $cashbook, 'entries' => $entries->toArray()];
     }
 
     /**
@@ -335,43 +337,85 @@ class BillingService
      *
      * @param int $clientId
      * @param \App\Models\User $user
+     * @param string $voucherType
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array $data
      * @return array
      * @throws
      */
-    private function prepareJvVouchers(int $clientId, User $user, Collection $bookings, Collection $products, array $data): array
-    {
+    private function prepareJvVouchers(
+        int $clientId,
+        User $user,
+        string $voucherCategory,
+        Collection $bookings,
+        Collection $products,
+        array $data
+    ): array {
         $vouchers = [];
 
-        //prepare cashbook, journel entries, and add to vouchers
+        //prepare jv cashbook, journel entries, and add to vouchers
         $cashbook = $this->prepareCashbook($clientId, $user, Cashbook::TX_JV, $data);
         $entries1 = $this->debitReceivable($data['summary']['total']);
         $entries2 = $this->debitExpenditures($data);
         $entries3 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
-        $entries = collect($entries1)->concat($entries2)->concat($entries3);
-        $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries->toArray()];
+        $entries = collect($entries1)->concat($entries2)->concat($entries3)->toArray();
+        $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
+        $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
 
-        //prepare cashbook, journel entries, and add to vouchers
+        //prepare crv cashbook, journel entries, and add to vouchers
         if ($data['payment']['cash'] > 0) {
             $cashbook = $this->prepareCashbook($clientId, $user, Cashbook::TX_CRV, $data);
             $entries1 = $this->debitCashBalance($data['payment']['cash']);
             $entries2 = $this->creditReceivable($data['payment']['cash']);
-            $entries = collect($entries1)->concat($entries2);
-            $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries->toArray()];
+            $entries = collect($entries1)->concat($entries2)->toArray();
+            $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
+            $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
         }
 
-        //prepare cashbook, journel entries, and add to vouchers
+        //prepare brv cashbook, journel entries, and add to vouchers
         if ($data['payment']['credit_card'] > 0 || $data['payment']['debit_card'] > 0) {
             $cashbook = $this->prepareCashbook($clientId, $user, Cashbook::TX_BRV, $data);
             $entries1 = $this->debitBankBalances($data['payment']);
-            $entries2 = $this->creditReceivable(collect($entries)->sum('debit'));
-            $entries = collect($entries1)->concat($entries2);
-            $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries->toArray()];
+            $entries2 = $this->creditReceivable(collect($entries1)->sum('debit'));
+            $entries = collect($entries1)->concat($entries2)->toArray();
+            $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
+            $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
         }
 
         return $vouchers;
+    }
+
+    /**
+     * It looks for CONSIDER_GOOD head in the general journel i.e $entries to
+     * prepare data for customer_arrears. It is believed to have only one
+     * CONSIDER_GOOD in a single voucher. If it is found more than once, only
+     * the last found value of CONSIDER_GOOD will added to arrears.
+     *
+     * @param array $cashbook
+     * @param array $entries
+     * @param string $voucherCategory
+     * @return null|array an arrear against a single voucher or a null
+     */
+    private function prepareCustomerArrear(array $cashbook, array $entries, string $voucherCategory): ?array
+    {
+        if ($voucherCategory != static::VOUCHER_JV_WITH_ARREAR) {
+            return null;
+        }
+
+        $arrear = ['is_adjustment' => $cashbook['is_adjustment'], 'customer_id' => $cashbook['customer_id']];
+        foreach ($entries as $journel) {
+            if (Arr::exists($journel, 'dr_id') && $journel['dr_id'] === CoaLevel3::CONSIDER_GOOD) {
+                $arrear['receivable_amount'] = $journel['debit'];
+                $arrear['received_amount'] = 0;
+            }
+            if (Arr::exists($journel, 'cr_id') && $journel['cr_id'] === CoaLevel3::CONSIDER_GOOD) {
+                $arrear['receivable_amount'] = 0;
+                $arrear['received_amount'] = $journel['credit'];
+            }
+        }
+
+        return $arrear;
     }
 
     /**
@@ -398,6 +442,10 @@ class BillingService
 
     private function debitCashBalance(float $amount): array
     {
+        if ($amount == 0) {
+            return [];
+        }
+
         return [['debit' => $amount, 'dr_id' => CoaLevel3::CASH_IN_HAND]];
     }
 
@@ -409,7 +457,7 @@ class BillingService
             $debit = round($payment['credit_card'] - $expense, 2);
             $entries[] = ['debit' => $debit, 'dr_id' => CoaLevel3::CREDIT_CARD];
             if ($expense) {
-                $entries[] = ['debit' => $debit, 'dr_id' => CoaLevel3::BANK_CHARGES_CREDIT_CARD];
+                $entries[] = ['debit' => $expense, 'dr_id' => CoaLevel3::BANK_CHARGES_CREDIT_CARD];
             }
         }
 
@@ -418,7 +466,7 @@ class BillingService
             $debit = round($payment['debit_card'] - $expense, 2);
             $entries[] = ['debit' => $debit, 'dr_id' => CoaLevel3::DEBIT_CARD];
             if ($expense) {
-                $entries[] = ['debit' => $debit, 'dr_id' => CoaLevel3::BANK_CHARGES_DEBIT_CARD];
+                $entries[] = ['debit' => $expense, 'dr_id' => CoaLevel3::BANK_CHARGES_DEBIT_CARD];
             }
         }
 
@@ -479,7 +527,7 @@ class BillingService
             })->first();
 
             $entry = [];
-            $entry['credit'] = $stockStatus->retail_price;
+            $entry['credit'] = $product['final_price'];
             $entry['cr_id'] = CoaLevel3::PRODUCT_SALE;
             $entry['product_id'] = $stockStatus->product_id;
 
@@ -496,11 +544,6 @@ class BillingService
         return [['credit' => $amount, 'cr_id' => CoaLevel3::CONSIDER_GOOD]];
     }
 
-    private function addArrears(): array
-    {
-        return [];
-    }
-
     /**
      * ensures the debit amount equals credit amount for each voucher
      *
@@ -513,7 +556,7 @@ class BillingService
             $credit = collect($voucher['entries'])->sum('credit');
             $debit = collect($voucher['entries'])->sum('debit');
 
-            if ($credit !== $debit) {
+            if (round($credit, 2) !== round($debit, 2)) {
                 $message = trans('system.bill.invalid_journal', ['debit' => $debit, 'credit' => $credit]);
                 throw new InvalidJournalException($message);
             }

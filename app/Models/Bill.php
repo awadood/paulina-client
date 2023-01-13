@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class Booking
+ * Class Bill
  * @package App\Models
  * @author Abdul Wadood
  */
-class Booking extends AbstractLogModel
+class Bill extends AbstractLogModel
 {
     protected $fillable = [
         'billing_date',
@@ -74,5 +74,13 @@ class Booking extends AbstractLogModel
     public function package(): BelongsTo
     {
         return $this->belongsTo(Package::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function cashbooks(): HasMany
+    {
+        return $this->hasMany(Cashbook::class);
     }
 }

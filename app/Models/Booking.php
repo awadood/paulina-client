@@ -17,8 +17,6 @@ class Booking extends AbstractLogModel
     protected $fillable = [
         'customer_name',
         'contact_number',
-        'tx_date',
-        'voucher_number',
         'agenda_date',
         'walked_in',
         'employee_preferred',
@@ -28,6 +26,7 @@ class Booking extends AbstractLogModel
         'final_price',
         'current_state',
         'payment_status',
+        'bill_id',
         'employee_id',
         'service_id',
         'customer_id',

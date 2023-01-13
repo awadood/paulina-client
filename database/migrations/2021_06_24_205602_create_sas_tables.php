@@ -290,7 +290,7 @@ return new class extends Migration
             $table->decimal('debit_card');
             $table->decimal('balance');
             $table->boolean('adjust_balance');
-            $table->text('notes');
+            $table->text('notes')->nullable();
             $table->string('user_name');
             $table->text('bookings_serialized')->nullable()->comment('It is an array of bookings');
             $table->text('discount_serialized')->nullable();
@@ -298,7 +298,7 @@ return new class extends Migration
             $table->text('products_serialized')->nullable()->comment('It is an array of products');
             $table->text('taxes_serialized')->nullable()->comment('It is an array of products');
             $table->text('package_serialized')->nullable();
-            $table->unsignedBigInteger('package_id');
+            $table->unsignedBigInteger('package_id')->nullable();
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('client_id');

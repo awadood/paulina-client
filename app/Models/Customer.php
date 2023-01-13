@@ -83,6 +83,14 @@ class Customer extends AbstractLogModel
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function arrears(): HasMany
+    {
+        return $this->hasMany(CustomerArrear::class);
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
     public function profile(): HasOne

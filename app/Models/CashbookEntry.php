@@ -16,10 +16,9 @@ class CashbookEntry extends AbstractLogModel
     protected $fillable = [
         'debit',
         'credit',
-        'cashbook_id',
         'dr_id',
         'cr_id',
-        'payment_method_code',
+        'cashbook_id',
         'service_id',
         'product_id',
         'employee_id',

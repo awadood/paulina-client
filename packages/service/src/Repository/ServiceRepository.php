@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Service\Repository;
@@ -22,7 +23,7 @@ class ServiceRepository extends BaseRepository implements IServiceRepository
      */
     public function list(int $clientId): Collection|static
     {
-        return Service::where('client_id', $clientId)->orderBy('name')->get();
+        return Service::with('group')->where('client_id', $clientId)->orderBy('name')->get();
     }
 
     /**

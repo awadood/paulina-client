@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Class Cashbook
@@ -21,20 +22,18 @@ class Cashbook extends AbstractLogModel
     public const TX_JV = 'JV';
 
     protected $fillable = [
-        'voucher_number',
         'tx_type',
         'tx_date',
+        'voucher_number',
         'tx_year_month',
         'narration',
         'cheque_number',
         'bank_name',
         'bank_branch',
-        'user_name',
         'is_adjustment',
-        'bookings_serialized',
-        'discount_serialized',
-        'promotion_serialized',
-        'products_serialized',
+        'user_name',
+        'payment_method_code',
+        'bill_id',
         'customer_id',
         'user_id',
         'client_id',
@@ -79,17 +78,25 @@ class Cashbook extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function paymentMethod(): BelongsTo
+    public function customer(): BelongsTo
     {
-        return $this->belongsTo(PaymentMethod::class);
+        return $this->belongsTo(Customer::class);
     }
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function customer(): BelongsTo
+    public function bill(): BelongsTo
     {
-        return $this->belongsTo(Customer::class);
+        return $this->belongsTo(Bill::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function paymentMethod(): BelongsTo
+    {
+        return $this->belongsTo(PaymentMethod::class);
     }
 
     /**
@@ -98,5 +105,13 @@ class Cashbook extends AbstractLogModel
     public function entries(): HasMany
     {
         return $this->hasMany(CashbookEntry::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function arrear(): HasOne
+    {
+        return $this->hasOne(CustomerArrear::class);
     }
 }
