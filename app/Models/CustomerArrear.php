@@ -19,6 +19,7 @@ class CustomerArrear extends AbstractLogModel
         'receivable_amount',
         'is_adjustment',
         'cashbook_id',
+        'bill_id',
         'customer_id',
     ];
 
@@ -35,6 +36,14 @@ class CustomerArrear extends AbstractLogModel
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function bill(): BelongsTo
+    {
+        return $this->belongsTo(Bill::class);
     }
 
     /**

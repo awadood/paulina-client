@@ -563,7 +563,6 @@ return new class extends Migration
             $table->string('bank_branch')->nullable();
             $table->boolean('is_adjustment')->default(false);
             $table->string('user_name');
-            $table->string('payment_method_code');
             $table->unsignedBigInteger('bill_id')->nullable();
             $table->unsignedBigInteger('customer_id');
             $table->unsignedBigInteger('user_id');
@@ -575,7 +574,6 @@ return new class extends Migration
             $table->index(['client_id', 'customer_id']);
             $table->index(['client_id', 'tx_year_month']);
 
-            $table->foreign('payment_method_code')->references('code')->on('payment_methods');
             $table->foreign('bill_id')->references('id')->on('bills');
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('user_id')->references('id')->on('users');
@@ -609,13 +607,16 @@ return new class extends Migration
             $table->decimal('received_amount');
             $table->decimal('receivable_amount');
             $table->boolean('is_adjustment')->default(false);
-            $table->integer('cashbook_id');
+            $table->unsignedBigInteger('cashbook_id');
+            $table->unsignedBigInteger('bill_id');
             $table->unsignedBigInteger('customer_id');
             $table->timestamps();
 
             $table->index('customer_id', null, 'hash');
+            $table->index('bill_id', null, 'hash');
 
             $table->foreign('cashbook_id')->references('id')->on('cashbooks');
+            $table->foreign('bill_id')->references('id')->on('bills');
             $table->foreign('customer_id')->references('id')->on('customers');
         });
         Schema::create('closed_months', function (Blueprint $table) {

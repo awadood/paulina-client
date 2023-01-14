@@ -83,4 +83,12 @@ class Bill extends AbstractLogModel
     {
         return $this->hasMany(Cashbook::class);
     }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function arrears(): HasMany
+    {
+        return $this->hasMany(CustomerArrear::class);
+    }
 }

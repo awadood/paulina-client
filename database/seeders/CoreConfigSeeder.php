@@ -75,7 +75,7 @@ class CoreConfigSeeder extends Seeder
             [
                 'code' => 'CREDIT_CARD_RATE',
                 'label' => 'Bank charges of sales on credit card',
-                'default_value' => '0',
+                'default_value' => '0.03',
                 'required_by_client' => false,
                 'active' => true,
                 'notes' => 'These are the deduction charges by the bank on each transaction of credit card',
@@ -83,7 +83,7 @@ class CoreConfigSeeder extends Seeder
             [
                 'code' => 'DEBIT_CARD_RATE',
                 'label' => 'Bank charges of sales on debit card',
-                'default_value' => '0',
+                'default_value' => '0.08',
                 'required_by_client' => false,
                 'active' => true,
                 'notes' => 'These are the deduction charges by the bank on each transaction of debit card',
@@ -91,7 +91,7 @@ class CoreConfigSeeder extends Seeder
             [
                 'code' => 'GST_RATE',
                 'label' => 'GST Rate',
-                'default_value' => '0',
+                'default_value' => '17',
                 'required_by_client' => false,
                 'active' => true,
                 'notes' => 'General sales tax rate',
@@ -99,7 +99,7 @@ class CoreConfigSeeder extends Seeder
             [
                 'code' => 'VAT_RATE',
                 'label' => 'VAT Rate',
-                'default_value' => '0',
+                'default_value' => '6',
                 'required_by_client' => false,
                 'active' => true,
                 'notes' => 'Value added tax rate',

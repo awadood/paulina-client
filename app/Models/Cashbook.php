@@ -53,6 +53,7 @@ class Cashbook extends AbstractLogModel
         static::creating(function ($model) {
             $model->voucher_number = Cashbook::where('client_id', $model->client_id)
                 ->where('tx_date', $model->tx_date)
+                ->where('tx_type', $model->tx_type)
                 ->max('voucher_number') + 1;
         });
     }
@@ -89,14 +90,6 @@ class Cashbook extends AbstractLogModel
     public function bill(): BelongsTo
     {
         return $this->belongsTo(Bill::class);
-    }
-
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
-     */
-    public function paymentMethod(): BelongsTo
-    {
-        return $this->belongsTo(PaymentMethod::class);
     }
 
     /**
