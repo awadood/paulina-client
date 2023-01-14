@@ -4,18 +4,17 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Repository;
 
+use App\Models\Bill;
 use App\Models\Booking;
 use App\Models\BookingState;
 use App\Models\Cashbook;
-use App\Models\CashbookEntry;
 use App\Models\PaymentStatus;
 use App\Models\ProductStock;
 use App\Models\ProductStockItemStatus;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 
 /**
@@ -71,15 +70,25 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function createBill(array $cashbookData, array $entriesData, Collection $bookings, Collection $stockItemStatuses): Cashbook
+    public function createBill(array $billData, array $vouchersData, Collection $bookings, Collection $stockItemStatuses): Bill
     {
         DB::beginTransaction();
-        $cashbook = Cashbook::create($cashbookData);
-        $cashbook->entries()->createMany($entriesData);
+
+        /** @var \App\Models\Bill $bill */
+        $bill = Bill::create($billData);
+
+        foreach ($vouchersData as $voucher) {
+            /** @var \App\Models\Cashbook $cashbook */
+            $cashbook = $bill->cashbooks()->create($voucher['cashbook']);
+            $cashbook->entries()->createMany($voucher['entries']);
+            if ($voucher['arrear']) {
+                $voucher['arrear']['bill_id'] = $bill->id;
+                $cashbook->arrear()->create($voucher['arrear']);
+            }
+        }
 
         foreach ($bookings as $booking) {
-            $booking->tx_date = $cashbook->tx_date;
-            $booking->voucher_number = $cashbook->voucher_number;
+            $booking->bill_id = $bill->id;
             $booking->save();
         }
 
@@ -87,6 +96,6 @@ class BillRepository implements IBillRepository
 
         DB::commit();
 
-        return $cashbook;
+        return $bill;
     }
 }

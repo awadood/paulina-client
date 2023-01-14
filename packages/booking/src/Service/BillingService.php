@@ -81,11 +81,11 @@ class BillingService
 
         $bill = $this->prepareBill($clientId, $user, $bookings, $itemStatuses, $data);
 
-        $voucherCategory = $this->determineVoucherCategory($data['summary']['total'], $data['payment']);
+        $voucherCategory = $this->determineVoucherCategory($data['total'], $data['payment']);
         $vouchers = [];
         switch ($voucherCategory) {
             case static::VOUCHER_RECEIPT_ONLY:
-                $vouchers[] = $this->prepareReceiptVoucher($clientId, $user, $bookings, $itemStatuses, $data);
+                $vouchers[] = $this->prepareReceiptVoucher($clientId, $user, $voucherCategory, $bookings, $itemStatuses, $data);
                 break;
             case static::VOUCHER_JV_ONLY:
             case static::VOUCHER_JV_WITH_ARREAR:
@@ -256,12 +256,12 @@ class BillingService
         return [
             'billing_date' => $data['tx_date'],
             'tx_year_month' => (int) Carbon::parse($data['tx_date'])->format('Ym'),
-            'subtotal' => $data['summary']['subtotal'],
-            'discount' => $data['summary']['discount'],
-            'promotion' => $data['summary']['promotion'],
-            'tax' => $data['summary']['tax'],
-            'previous_balance' => $data['summary']['pending'],
-            'total' => $data['summary']['total'],
+            'subtotal' => $data['subtotal'],
+            'discount' => $data['discount'] ? $data['discount']['amount'] : 0,
+            'promotion' => $data['promotion'] ? $data['promotion']['amount'] : 0,
+            'tax' => 0,
+            'previous_balance' => $data['pending'],
+            'total' => $data['total'],
             'cash' => $data['payment']['cash'],
             'credit_card' => $data['payment']['credit_card'],
             'debit_card' => $data['payment']['debit_card'],
@@ -312,14 +312,21 @@ class BillingService
      *
      * @param int $clientId
      * @param \App\Models\User $user
+     * @param string $voucherCategory
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array $data
      * @return array
      * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
      */
-    private function prepareReceiptVoucher(int $clientId, User $user, Collection $bookings, Collection $products, array $data): array
-    {
+    private function prepareReceiptVoucher(
+        int $clientId,
+        User $user,
+        string $voucherCategory,
+        Collection $bookings,
+        Collection $products,
+        array $data
+    ): array {
         $txType = $data['payment']['cash'] > 0 ? Cashbook::TX_CRV : Cashbook::TX_BRV;
         $cashbook = $this->prepareCashbook($clientId, $user, $txType, $data);
 
@@ -328,8 +335,10 @@ class BillingService
         $entries3 = $this->debitExpenditures($data);
         $entries4 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
 
-        $entries = collect($entries1)->concat($entries2)->concat($entries3)->concat($entries4);
-        return ['cashbook' => $cashbook, 'entries' => $entries->toArray()];
+        $entries = collect($entries1)->concat($entries2)->concat($entries3)->concat($entries4)->toArray();
+        $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
+
+        return ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
     }
 
     /**
@@ -337,7 +346,7 @@ class BillingService
      *
      * @param int $clientId
      * @param \App\Models\User $user
-     * @param string $voucherType
+     * @param string $voucherCategory
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array $data
@@ -356,7 +365,7 @@ class BillingService
 
         //prepare jv cashbook, journel entries, and add to vouchers
         $cashbook = $this->prepareCashbook($clientId, $user, Cashbook::TX_JV, $data);
-        $entries1 = $this->debitReceivable($data['summary']['total']);
+        $entries1 = $this->debitReceivable($data['total']);
         $entries2 = $this->debitExpenditures($data);
         $entries3 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
         $entries = collect($entries1)->concat($entries2)->concat($entries3)->toArray();
@@ -476,17 +485,17 @@ class BillingService
     private function debitExpenditures(array $data): array
     {
         $entries = [];
-        if (Arr::exists($data, 'discount')) {
+        if ($data['discount']) {
             $discount = $data['discount'];
             $entries[] = ['debit' => $discount['amount'], 'dr_id' => CoaLevel3::DISCOUNT, 'discount_id' => $discount['id']];
         }
 
-        if (Arr::exists($data, 'promotion')) {
+        if ($data['promotion']) {
             $promotion = $data['promotion'];
             $entries[] = ['debit' => $promotion['amount'], 'dr_id' => CoaLevel3::PROMOTION, 'promotion_id' => $promotion['id']];
         }
 
-        // if (Arr::exists($data, 'package')) {
+        // if ($data['package']) {
         //     $package = $data['package'];
         //     $entries[] = ['debit' => $package['amount'], 'dr_id' => CoaLevel3::package, 'package_id' => $package['id']];
         // }
