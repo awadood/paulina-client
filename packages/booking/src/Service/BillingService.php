@@ -9,12 +9,15 @@ use App\Models\Booking;
 use App\Models\Cashbook;
 use App\Models\CoaLevel3;
 use App\Models\CoreConfig;
+use App\Models\Discount;
 use App\Models\IncomeSource;
 use App\Models\PaymentMethod;
 use App\Models\PaymentStatus;
+use App\Models\Promotion;
 use App\Models\User;
 use App\Repository\Contracts\ICoreConfigDataRepository;
 use Carbon\Carbon;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -26,9 +29,16 @@ use Paulina\Booking\Exceptions\OutOfStockException;
 use Paulina\Booking\Exceptions\PriceMismatchException;
 use Paulina\Booking\Exceptions\UndefinedTransactionTypeException;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
+use Paulina\Booking\Service\Verifiers\BookingVerifier;
+use Paulina\Booking\Service\Verifiers\DiscountVerifier;
+use Paulina\Booking\Service\Verifiers\ProductVerifier;
+use Paulina\Booking\Service\Verifiers\PromotionVerifier;
 
 /**
- * Class BillingService
+ * BillingService assists preparing the data for inserting into database. It
+ * applies validation checks over the calculation and ensures the legal access
+ * of models.
+ *
  * @package Paulina\Booking\Service
  * @author Abdul Wadood
  */
@@ -41,18 +51,38 @@ class BillingService
     private IBillRepository $repository;
     private ICoreConfigDataRepository $coreConfigRepository;
 
+    private BookingVerifier $bookingVerifier;
+    private DiscountVerifier $discountVerifier;
+    private ProductVerifier $productVerifier;
+    private PromotionVerifier $promotionVerifier;
+
     private array $coreConfig;
+    private int $clientId;
+    private User $authUser;
 
     // TODO I should consider loading all needed data from db first. if need throw authorized exception.
 
-    public function __construct(IBillRepository $repository, ICoreConfigDataRepository $coreConfigRepository)
-    {
+    public function __construct(
+        IBillRepository $repository,
+        ICoreConfigDataRepository $coreConfigRepository,
+        BookingVerifier $bookingVerifier,
+        DiscountVerifier $discountVerifier,
+        ProductVerifier $productVerifier,
+        PromotionVerifier $promotionVerifier
+    ) {
         $this->repository = $repository;
         $this->coreConfigRepository = $coreConfigRepository;
+        $this->bookingVerifier = $bookingVerifier;
+        $this->discountVerifier = $discountVerifier;
+        $this->productVerifier = $productVerifier;
+        $this->promotionVerifier = $promotionVerifier;
     }
 
     /**
-     * It adds a new booking status of an booking service
+     * It creates a bill for the sold services and/or products. The process
+     * involves inserting records into the tables: bills, cashbooks,
+     * cashbook_entries, customer_arrears, and updates payment information
+     * of the bookings, and product_stock_item_statuses.
      *
      * @param Booking $booking
      * @param string $statusCode
@@ -67,17 +97,21 @@ class BillingService
         }
 
         $this->coreConfig = $this->coreConfigRepository->getCoreConfigData($clientId);
+        $this->clientId = $clientId;
+        $this->authUser = $user;
 
         /** @var \Illuminate\Database\Eloquent\Collection<Booking> $bookings */
-        $bookings = $this->checkIfServicesAreBillable($clientId, $data['customer_id'], $data['services']);
+        $bookings = $this->verifyBillableServices($clientId, $data['customer_id'], $data['services']);
         $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
 
         /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $itemStatuses */
-        $itemStatuses = $this->checkIfProductsAreBillable($clientId, $data['products']);
+        $itemStatuses = $this->verifyBillableProducts($clientId, $data['products']);
         $this->updateStockItemStatus($itemStatuses, $data['products']);
 
-        $this->checkIfPriceCalculationIsCorrect($itemStatuses, $data['products']);
-        $this->checkIfTaxCalculationIsCorrect($itemStatuses, $data['products']);
+        $this->verifyPriceCalculation($itemStatuses, $data['products']);
+        $discount = $this->verifyDiscountCalculation($data['discount']);
+        $promotion = $this->verifyPromotionCalculation($data['promotion']);
+        $taxes = $this->verifyTaxCalculation($data['tax']);
 
         $bill = $this->prepareBill($clientId, $user, $bookings, $itemStatuses, $data);
 
@@ -85,7 +119,7 @@ class BillingService
         $vouchers = [];
         switch ($voucherCategory) {
             case static::VOUCHER_RECEIPT_ONLY:
-                $vouchers[] = $this->prepareReceiptVoucher($clientId, $user, $voucherCategory, $bookings, $itemStatuses, $data);
+                $vouchers[] = $this->prepareReceiptVoucher($clientId, $user, $bookings, $itemStatuses, $data);
                 break;
             case static::VOUCHER_JV_ONLY:
             case static::VOUCHER_JV_WITH_ARREAR:
@@ -101,17 +135,17 @@ class BillingService
     }
 
     /**
-     * Checks if the services belong to the client. It ensures the services are
+     * Ensures the services belong to the client. It ensures the services are
      * are billable. A service is a billable if the payment status is unpaid.
      * If the number of <var>$services</var> is not equal to that of found in
      * database, then, BillableNotFoundException is thrown.
      * 
      * @param int $clientId
      * @param int $customerId
-     * @return array
+     * @return \Illuminate\Database\Eloquent\Collection the billable bookings
      * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
      */
-    private function checkIfServicesAreBillable(int $clientId, int $customerId, array $services): Collection
+    private function verifyBillableServices(int $clientId, int $customerId, array $services): Collection
     {
         if (count($services) === 0) return new Collection([]);
 
@@ -125,14 +159,14 @@ class BillingService
     }
 
     /**
-     * Checks if the products belong to the client. It makes sure the product 
+     * Ensures the products belong to the client. It makes sure the product 
      * is in stock. If not then throws an OutOfStockException.
      * 
      * @param int $clientId
      * @return array
      * @throws \Paulina\Boooking\Exceptions\OutOfStockException
      */
-    private function checkIfProductsAreBillable(int $clientId, array $products): Collection
+    private function verifyBillableProducts(int $clientId, array $products): Collection
     {
         if (count($products) === 0) return new Collection([]);
 
@@ -160,11 +194,12 @@ class BillingService
      * The price calculation for products only is verified because A user has
      * support to change the service price, therefore, there is no need to
      * validate price calculation for bookings.
+     *
      * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
      * @param array $products
      * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
      */
-    private function checkIfPriceCalculationIsCorrect(Collection $stockItemStatuses, array $products)
+    private function verifyPriceCalculation(Collection $stockItemStatuses, array $products)
     {
         foreach ($stockItemStatuses as $stockItem) {
             $product = Arr::first($products, function ($value, $key) use ($stockItem) {
@@ -179,18 +214,60 @@ class BillingService
     }
 
     /**
-     * Validates if the tax is calculated correctly.
+     * Only one discount can be applied to a bill. It ensures the discount belongs
+     * to the client and the discount amount is calculated correctly.
      *
-     * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
-     * @param array $products
+     * @param array|null $appliedDiscount contains id and amount for the discount
      * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
      */
-    private function checkIfTaxCalculationIsCorrect(Collection $stockItemStatuses, array $products)
+    private function verifyDiscountCalculation(?array $appliedDiscount, float $subtotal): ?Discount
     {
+        if (!$appliedDiscount) {
+            return null;
+        }
+
+        $discount = $this->repository->findBillableDiscount($this->clientId, $appliedDiscount['id']);
+        if (!$discount) {
+            throw new AuthorizationException;
+        }
+
+        // if (round())
     }
 
     /**
-     * updates the payment status of each booking.
+     * Only one promotion can be applied to a bill. It ensures the promotion
+     * is applicable and belongs to the client and the promotion amount is
+     * calculated correctly.
+     *
+     * @param array|null $appliedPromotion contains id and amount for the promotion
+     * @return \App\Models\Promotion|null the applied promotion or null
+     * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
+     */
+    private function verifyPromotionCalculation(?array $appliedPromotion): ?Promotion
+    {
+        if (!$appliedPromotion) {
+            return null;
+        }
+    }
+
+    /**
+     * It ensures the taxes GST, VAT and other taxes are calculated correctly.
+     * The other taxes must belong to the client.
+     *
+     * @param array|null $appliedTaxes
+     * @return \Illuminate\Database\Eloquent\Collection<Tax>|null the list of
+     * other taxes if applied otherwise null.
+     * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
+     */
+    private function verifyTaxCalculation(?array $appliedTaxes)
+    {
+        if (!$appliedTaxes) {
+            return null;
+        }
+    }
+
+    /**
+     * updates the payment status and final price of each booking.
      * 
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param array $paymentSummary
@@ -241,7 +318,8 @@ class BillingService
     }
 
     /**
-     * 
+     * prepares the data ready to be inserted into bills table.
+     *
      * @param int $clientId
      * @param \App\Models\User $user
      * @param \Illuminate\Database\Eloquent\Collection $bookings
@@ -270,10 +348,10 @@ class BillingService
             'notes' => $data['notes'],
             'user_name' => $user->name,
             'bookings_serialized' => $bookings->count() > 0 ? serialize($transformedBookings->toArray()) : null,
-            'discount_serialized' => null,
-            'promotion_serialized' => null,
             'products_serialized' => $products->count() > 0 ? serialize($transformedProducts->toArray()) : null,
             'taxes_serialized' => null,
+            'discount_serialized' => null,
+            'promotion_serialized' => null,
             'package_serialized' => null,
             'package_id' => null,
             'customer_id' => $data['customer_id'],
@@ -308,7 +386,9 @@ class BillingService
     }
 
     /**
-     * Checks if the services belong to the client. It ensures the services are
+     * It prepares data for a single voucher that is either CRV or BRV. The
+     * prepared data is ready to be inserted into cashbooks, cashbook_entries
+     * tables.
      *
      * @param int $clientId
      * @param \App\Models\User $user
@@ -316,13 +396,12 @@ class BillingService
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array $data
-     * @return array
+     * @return array contains two keys cashbook and entries
      * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
      */
     private function prepareReceiptVoucher(
         int $clientId,
         User $user,
-        string $voucherCategory,
         Collection $bookings,
         Collection $products,
         array $data
@@ -335,14 +414,16 @@ class BillingService
         $entries3 = $this->debitExpenditures($data);
         $entries4 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
 
-        $entries = collect($entries1)->concat($entries2)->concat($entries3)->concat($entries4)->toArray();
-        $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
+        $entries = collect($entries1)->concat($entries2)->concat($entries3)->concat($entries4);
 
-        return ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
+        return ['cashbook' => $cashbook, 'entries' => $entries->toArray(), 'arrear' => null];
     }
 
     /**
-     * Checks if the services belong to the client. It ensures the services are
+     * It prepares data for a JV voucher. A JV voucher is created when payment
+     * is made using multiple payment methods. The combination of JV, CRV and
+     * BRV vouchers are created in this case. The prepared data is ready to be
+     * inserted into cashbooks, cashbook_entries, and customer_arrears tables.
      *
      * @param int $clientId
      * @param \App\Models\User $user
@@ -350,7 +431,7 @@ class BillingService
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array $data
-     * @return array
+     * @return array contains three keys cashbook, entries and arrear
      * @throws
      */
     private function prepareJvVouchers(
@@ -396,10 +477,10 @@ class BillingService
     }
 
     /**
-     * It looks for CONSIDER_GOOD head in the general journel i.e $entries to
-     * prepare data for customer_arrears. It is believed to have only one
-     * CONSIDER_GOOD in a single voucher. If it is found more than once, only
-     * the last found value of CONSIDER_GOOD will added to arrears.
+     * It looks for CONSIDER_GOOD head in the general journel to prepare data
+     * for customer_arrears. It is believed to have only one CONSIDER_GOOD in
+     * a single voucher. If it is found more than once then only the last found
+     * value of CONSIDER_GOOD will added to arrears.
      *
      * @param array $cashbook
      * @param array $entries
@@ -428,11 +509,13 @@ class BillingService
     }
 
     /**
-     * 
+     * prepares the data for a single record of cashbook table.
+     *
      * @param int $clientId
      * @param \App\Models\User $user
+     * @param string $txType transaction type
      * @param array $data
-     * @return array
+     * @return array the data for cashbook table
      */
     private function prepareCashbook(int $clientId, User $user, string $txType, array $data): array
     {
@@ -449,6 +532,13 @@ class BillingService
         ];
     }
 
+    /**
+     * prepares the data for a single debit entry into cashbook_entries table.
+     * It caters only CASH_IN_HAND head of chart of account.
+     *
+     * @param float $amount
+     * @return array the data for cashbook_entries table or an empty
+     */
     private function debitCashBalance(float $amount): array
     {
         if ($amount == 0) {
@@ -458,6 +548,15 @@ class BillingService
         return [['debit' => $amount, 'dr_id' => CoaLevel3::CASH_IN_HAND]];
     }
 
+    /**
+     * prepares the data for a debit entries into cashbook_entries table. It caters
+     * all the heads of "Bank Balances". Currently, it takes CREDIT_CARD and
+     * DEBIT_CARD into consideration. It also prepares entries for bank charges
+     * if any charges for the use credit card or debit card are configured.
+     *
+     * @param array $payment contains information e.g cash, credit_card or etc.
+     * @return array the data for cashbook_entries table or an empty
+     */
     private function debitBankBalances(array $payment): array
     {
         $entries = [];
@@ -482,6 +581,14 @@ class BillingService
         return $entries;
     }
 
+    /**
+     * It caters DISCOUNT, PROMOTION heads of chart of account as of now. If
+     * discount or a promotion is applied then prepares the data for the debit
+     * entries into cashbook_entries table.
+     *
+     * @param array $data
+     * @return array the data for cashbook_entries table or an empty
+     */
     private function debitExpenditures(array $data): array
     {
         $entries = [];
@@ -503,11 +610,30 @@ class BillingService
         return $entries;
     }
 
+    /**
+     * It caters CONSIDER_GOOD head of chart of account only and prepares the
+     * data for a debit entry into cashbook_entries table.
+     *
+     * @param float $amount
+     * @return array the data for cashbook_entries table
+     */
     private function debitReceivable(float $amount): array
     {
         return [['debit' => $amount, 'dr_id' => CoaLevel3::CONSIDER_GOOD]];
     }
 
+    /**
+     * It caters the income and liabilities heads of chart of account which
+     * are SALON_SERVICE, SPA_SERVICE, PRODUCT_SALE, GST_PAYABLE, VAT_PAYABLE,
+     * and OTHER_TAXES_PAYABLE. If no liability is increased then, it does not
+     * add the data for payable heads. It prepares the data if a product or a
+     * service is sold. Only a sold item can increase the liability.
+     *
+     * @param \Illuminate\Database\Eloquent\Collection $bookings
+     * @param \Illuminate\Database\Eloquent\Collection $products
+     * @param array $data
+     * @return array the data for cashbook_entries table
+     */
     private function creditIncomeAndLiabilities(Collection $bookings, Collection $products, array $data): array
     {
         $salonOrSpaHeads = [
@@ -548,6 +674,13 @@ class BillingService
         return collect($serviceEntries)->concat($productEntries)->toArray();
     }
 
+    /**
+     * It caters CONSIDER_GOOD head of chart of account only and prepares the
+     * data for a credit entry into cashbook_entries table.
+     *
+     * @param float $amount
+     * @return array the data for cashbook_entries table
+     */
     private function creditReceivable(float $amount): array
     {
         return [['credit' => $amount, 'cr_id' => CoaLevel3::CONSIDER_GOOD]];
