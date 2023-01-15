@@ -9,15 +9,12 @@ use App\Models\Booking;
 use App\Models\Cashbook;
 use App\Models\CoaLevel3;
 use App\Models\CoreConfig;
-use App\Models\Discount;
 use App\Models\IncomeSource;
 use App\Models\PaymentMethod;
 use App\Models\PaymentStatus;
-use App\Models\Promotion;
 use App\Models\User;
 use App\Repository\Contracts\ICoreConfigDataRepository;
 use Carbon\Carbon;
-use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -25,14 +22,13 @@ use Paulina\Booking\Transformers\ItemStatusTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
 use Paulina\Booking\Exceptions\BillableNotFoundException;
 use Paulina\Booking\Exceptions\InvalidJournalException;
-use Paulina\Booking\Exceptions\OutOfStockException;
-use Paulina\Booking\Exceptions\PriceMismatchException;
 use Paulina\Booking\Exceptions\UndefinedTransactionTypeException;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Booking\Service\Verifiers\BookingVerifier;
 use Paulina\Booking\Service\Verifiers\DiscountVerifier;
 use Paulina\Booking\Service\Verifiers\ProductVerifier;
 use Paulina\Booking\Service\Verifiers\PromotionVerifier;
+use Paulina\Booking\Service\Verifiers\TaxVerifier;
 
 /**
  * BillingService assists preparing the data for inserting into database. It
@@ -55,12 +51,11 @@ class BillingService
     private DiscountVerifier $discountVerifier;
     private ProductVerifier $productVerifier;
     private PromotionVerifier $promotionVerifier;
+    private TaxVerifier $taxVerifier;
 
     private array $coreConfig;
     private int $clientId;
     private User $authUser;
-
-    // TODO I should consider loading all needed data from db first. if need throw authorized exception.
 
     public function __construct(
         IBillRepository $repository,
@@ -68,7 +63,8 @@ class BillingService
         BookingVerifier $bookingVerifier,
         DiscountVerifier $discountVerifier,
         ProductVerifier $productVerifier,
-        PromotionVerifier $promotionVerifier
+        PromotionVerifier $promotionVerifier,
+        TaxVerifier $taxVerifier
     ) {
         $this->repository = $repository;
         $this->coreConfigRepository = $coreConfigRepository;
@@ -76,6 +72,7 @@ class BillingService
         $this->discountVerifier = $discountVerifier;
         $this->productVerifier = $productVerifier;
         $this->promotionVerifier = $promotionVerifier;
+        $this->taxVerifier = $taxVerifier;
     }
 
     /**
@@ -101,17 +98,17 @@ class BillingService
         $this->authUser = $user;
 
         /** @var \Illuminate\Database\Eloquent\Collection<Booking> $bookings */
-        $bookings = $this->verifyBillableServices($clientId, $data['customer_id'], $data['services']);
-        $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
+        $bookings = $this->bookingVerifier->verify($clientId, $data['customer_id'], $data['services']);
 
         /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $itemStatuses */
-        $itemStatuses = $this->verifyBillableProducts($clientId, $data['products']);
-        $this->updateStockItemStatus($itemStatuses, $data['products']);
+        $itemStatuses = $this->productVerifier->verify($clientId, $data['products']);
 
-        $this->verifyPriceCalculation($itemStatuses, $data['products']);
-        $discount = $this->verifyDiscountCalculation($data['discount']);
-        $promotion = $this->verifyPromotionCalculation($data['promotion']);
-        $taxes = $this->verifyTaxCalculation($data['tax']);
+        $discount = $this->discountVerifier->verify($clientId, $data['subtotal'], $data['discount']);
+        $promotion = $this->promotionVerifier->verify($clientId, $data['promotion'], $data['services'], $data['products']);
+        $taxes = $this->taxVerifier->verify($data['gst'], $data['vat'], $data['taxes']);
+
+        $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
+        $this->updateStockItemStatus($itemStatuses, $data['products']);
 
         $bill = $this->prepareBill($clientId, $user, $bookings, $itemStatuses, $data);
 
@@ -129,141 +126,9 @@ class BillingService
                 throw new UndefinedTransactionTypeException;
         }
 
-        $this->verifyGeneralJournalHealth($vouchers);
+        $this->checkGeneralJournalHealth($vouchers);
 
         return $this->repository->createBill($bill, $vouchers, $bookings, $itemStatuses);
-    }
-
-    /**
-     * Ensures the services belong to the client. It ensures the services are
-     * are billable. A service is a billable if the payment status is unpaid.
-     * If the number of <var>$services</var> is not equal to that of found in
-     * database, then, BillableNotFoundException is thrown.
-     * 
-     * @param int $clientId
-     * @param int $customerId
-     * @return \Illuminate\Database\Eloquent\Collection the billable bookings
-     * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
-     */
-    private function verifyBillableServices(int $clientId, int $customerId, array $services): Collection
-    {
-        if (count($services) === 0) return new Collection([]);
-
-        //find valid billables
-        $bookings = $this->repository->findBillableBookings($clientId, $customerId, collect($services)->pluck('booking_id')->all());
-        if ($bookings->count() !== count($services)) {
-            throw new BillableNotFoundException(trans('system.bill.invalid_services'));
-        }
-
-        return $bookings;
-    }
-
-    /**
-     * Ensures the products belong to the client. It makes sure the product 
-     * is in stock. If not then throws an OutOfStockException.
-     * 
-     * @param int $clientId
-     * @return array
-     * @throws \Paulina\Boooking\Exceptions\OutOfStockException
-     */
-    private function verifyBillableProducts(int $clientId, array $products): Collection
-    {
-        if (count($products) === 0) return new Collection([]);
-
-        //check if products belong to client and are in stock
-        $stockItemStatuses = $this->repository->findBillableProducts($clientId, collect($products)->pluck('product_id')->all());
-        if ($stockItemStatuses->count() !== count($products)) {
-            throw new BillableNotFoundException(trans('system.bill.invalid_products'));
-        }
-
-        $quantities = collect($products)->pluck('product_id', 'quantity')->all();
-        foreach ($stockItemStatuses as $status) {
-            foreach ($quantities as $productId => $quantity) {
-                if ($status->product_id === $productId) {
-                    if ($status->quantity < $quantity) {
-                        throw new OutOfStockException(trans('system.product.out_of_stock'));
-                    }
-                }
-            }
-        }
-
-        return $stockItemStatuses;
-    }
-
-    /**
-     * The price calculation for products only is verified because A user has
-     * support to change the service price, therefore, there is no need to
-     * validate price calculation for bookings.
-     *
-     * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
-     * @param array $products
-     * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
-     */
-    private function verifyPriceCalculation(Collection $stockItemStatuses, array $products)
-    {
-        foreach ($stockItemStatuses as $stockItem) {
-            $product = Arr::first($products, function ($value, $key) use ($stockItem) {
-                return $value['product_id'] === $stockItem->product_id;
-            });
-
-            $validPrice = $product['quantity'] * $stockItem->retail_price;
-            if (round($validPrice, 2) !== round($product['final_price'], 2)) {
-                throw new PriceMismatchException(trans('system.bill.price_mismatch'));
-            }
-        }
-    }
-
-    /**
-     * Only one discount can be applied to a bill. It ensures the discount belongs
-     * to the client and the discount amount is calculated correctly.
-     *
-     * @param array|null $appliedDiscount contains id and amount for the discount
-     * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
-     */
-    private function verifyDiscountCalculation(?array $appliedDiscount, float $subtotal): ?Discount
-    {
-        if (!$appliedDiscount) {
-            return null;
-        }
-
-        $discount = $this->repository->findBillableDiscount($this->clientId, $appliedDiscount['id']);
-        if (!$discount) {
-            throw new AuthorizationException;
-        }
-
-        // if (round())
-    }
-
-    /**
-     * Only one promotion can be applied to a bill. It ensures the promotion
-     * is applicable and belongs to the client and the promotion amount is
-     * calculated correctly.
-     *
-     * @param array|null $appliedPromotion contains id and amount for the promotion
-     * @return \App\Models\Promotion|null the applied promotion or null
-     * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
-     */
-    private function verifyPromotionCalculation(?array $appliedPromotion): ?Promotion
-    {
-        if (!$appliedPromotion) {
-            return null;
-        }
-    }
-
-    /**
-     * It ensures the taxes GST, VAT and other taxes are calculated correctly.
-     * The other taxes must belong to the client.
-     *
-     * @param array|null $appliedTaxes
-     * @return \Illuminate\Database\Eloquent\Collection<Tax>|null the list of
-     * other taxes if applied otherwise null.
-     * @throws \Paulina\Boooking\Exceptions\PriceMismatchException
-     */
-    private function verifyTaxCalculation(?array $appliedTaxes)
-    {
-        if (!$appliedTaxes) {
-            return null;
-        }
     }
 
     /**
@@ -399,13 +264,8 @@ class BillingService
      * @return array contains two keys cashbook and entries
      * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
      */
-    private function prepareReceiptVoucher(
-        int $clientId,
-        User $user,
-        Collection $bookings,
-        Collection $products,
-        array $data
-    ): array {
+    private function prepareReceiptVoucher(int $clientId, User $user, Collection $bookings, Collection $products, array $data): array
+    {
         $txType = $data['payment']['cash'] > 0 ? Cashbook::TX_CRV : Cashbook::TX_BRV;
         $cashbook = $this->prepareCashbook($clientId, $user, $txType, $data);
 
@@ -692,7 +552,7 @@ class BillingService
      * @param array $vouchers
      * @throws \Paulina\Boooking\Exceptions\InvalidJournalException
      */
-    private function verifyGeneralJournalHealth(array $vouchers)
+    private function checkGeneralJournalHealth(array $vouchers)
     {
         foreach ($vouchers as $voucher) {
             $credit = collect($voucher['entries'])->sum('credit');

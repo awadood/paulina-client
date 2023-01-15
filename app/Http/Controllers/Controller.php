@@ -53,7 +53,7 @@ abstract class Controller extends BaseController
         foreach ($parameters as $parameter) {
             if ($parameter instanceof Model && $parameter->client_id !== null) {
                 if ($parameter->client_id !== (int) session('client_id')) {
-                    throw new AuthorizationException();
+                    throw new AuthorizationException;
                 }
             }
         }
