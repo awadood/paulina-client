@@ -25,13 +25,13 @@ class TaxVerifier
 
     /**
      *
-     * @param float $gst
-     * @param float $vat
+     * @param float $gstRate
+     * @param float $vatRate
      * @param array $otherTaxesToApply
-     * @return \Illuminate\Database\Eloquent\Collection<Tax>|null the other
+     * @return \Illuminate\Database\Eloquent\array|null the other
      * taxes if applied otherwise null.
      */
-    public function verify(float $gst, float $vat, array $otherTaxesToApply): ?Collection
+    public function verify(float $gstRate, float $vatRate, array $taxesToApply): ?array
     {
         return null;
     }

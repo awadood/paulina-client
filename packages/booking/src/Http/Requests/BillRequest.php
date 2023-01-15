@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Booking\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Paulina\Booking\Http\Rules\OtherTaxRule;
 use Paulina\Booking\Http\Rules\ProductItemsRule;
 use Paulina\Booking\Http\Rules\ServiceItemsRule;
 
@@ -41,22 +42,18 @@ class BillRequest extends FormRequest
             'promotion' => ['present', 'nullable'],
             'promotion.id' => ['exclude_if:promotion,null', 'required', 'integer', 'gt:0'],
             'promotion.amount' => ['exclude_if:promotion,null', 'required', 'numeric', 'gt:0'],
-            'tax' => ['present', 'nullable'],
-            'tax.id' => ['exclude_if:tax,null', 'required', 'integer', 'gt:0'],
-            'tax.amount' => ['exclude_if:tax,null', 'required', 'numeric', 'gt:0'],
+            'taxes' => ['present', 'array', new OtherTaxRule],
             'payment.adjust_balance' => ['required', 'boolean'],
             'payment.cash' => ['required', 'numeric', 'gte:0'],
             'payment.credit_card' => ['required', 'numeric', 'gte:0'],
             'payment.debit_card' => ['required', 'numeric', 'gte:0'],
             'payment.balance' => ['required', 'numeric'],
-            'tx_date' => ['required', 'date_format:Y-m-d'],
             'subtotal' => ['required', 'numeric', 'gte:0'],
             'pending' => ['required', 'numeric', 'gte:0'],
             'total' => ['required', 'numeric', 'gte:0'],
+            'tx_date' => ['required', 'date_format:Y-m-d'],
             'customer_id' => ['required', 'integer'],
             'notes' => ['string', 'nullable'],
-            'gst' => ['numeric', 'nullable'],
-            'vat' => ['numeric', 'nullable'],
         ];
     }
 }

@@ -23,9 +23,9 @@ interface IBillRepository
      * @param int $clientId
      * @param string $agendaDate
      * @param int $customerId
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection|static;
+    public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection;
 
     /**
      * checks if the given booking IDs belong to the client and the payment 
@@ -34,9 +34,9 @@ interface IBillRepository
      * @param int $clientId
      * @param int $customerId
      * @param array $bookingIds
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function findBillableBookings(int $clientId, int $customerId, array $bookingIds): Collection|static;
+    public function findBillableBookings(int $clientId, int $customerId, array $bookingIds): Collection;
 
     /**
      * checks if the given product IDs belong to the client and the products 
@@ -44,13 +44,31 @@ interface IBillRepository
      * 
      * @param int $clientId
      * @param array $productIds
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function findBillableProducts(int $clientId, array $productIds): Collection|static;
+    public function findBillableProducts(int $clientId, array $productIds): Collection;
 
     /**
-     * @param array $cashbookData
-     * @param array $entriesData
+     * checks if the given discount ID belong to the client and is active
+     *
+     * @param int $clientId
+     * @param int $discountId
+     * @return \Illuminate\Database\Eloquent\Model|null
+     */
+    public function findBillableDiscount(int $clientId, int $discountId): ?Model;
+
+    /**
+     * checks if the given promotion ID belong to the client.
+     *
+     * @param int $clientId
+     * @param int $promotionId
+     * @return \Illuminate\Database\Eloquent\Collection|null
+     */
+    public function findBillablePromotion(int $clientId, int $promotionId): ?Model;
+
+    /**
+     * @param array $billData
+     * @param array $vouchersData
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $stockItemStatuses
      * @return \App\Models\Bill

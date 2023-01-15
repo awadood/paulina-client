@@ -8,9 +8,11 @@ use App\Models\Bill;
 use App\Models\Booking;
 use App\Models\BookingState;
 use App\Models\Cashbook;
+use App\Models\Discount;
 use App\Models\PaymentStatus;
 use App\Models\ProductStock;
 use App\Models\ProductStockItemStatus;
+use App\Models\Promotion;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -27,7 +29,7 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection|static
+    public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection
     {
         $from = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDateString();
         $to = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDateString();
@@ -45,7 +47,7 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findBillableBookings(int $clientId, int $customerId, array $bookingIds): Collection|static
+    public function findBillableBookings(int $clientId, int $customerId, array $bookingIds): Collection
     {
         return Booking::with(['service', 'employee', 'customer'])
             ->whereIn('id', $bookingIds)
@@ -58,13 +60,29 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findBillableProducts(int $clientId, array $productIds): Collection|static
+    public function findBillableProducts(int $clientId, array $productIds): Collection
     {
         $stock = ProductStock::where('client_id', $clientId)->first();
         return ProductStockItemStatus::with('product')
             ->whereIn('product_id', $productIds)
             ->where('product_stock_id', $stock->id)
             ->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findBillableDiscount(int $clientId, int $discountId): ?Model
+    {
+        return Discount::where('id', $discountId)->where('client_id', $clientId)->where('active', true)->get()->first();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findBillablePromotion(int $clientId, int $promotionId): ?Model
+    {
+        return Promotion::where('id', $promotionId)->where('client_id', $clientId)->where('active', true)->get()->first();
     }
 
     /**

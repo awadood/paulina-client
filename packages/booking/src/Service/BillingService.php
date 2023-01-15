@@ -9,9 +9,11 @@ use App\Models\Booking;
 use App\Models\Cashbook;
 use App\Models\CoaLevel3;
 use App\Models\CoreConfig;
+use App\Models\Discount;
 use App\Models\IncomeSource;
 use App\Models\PaymentMethod;
 use App\Models\PaymentStatus;
+use App\Models\Promotion;
 use App\Models\User;
 use App\Repository\Contracts\ICoreConfigDataRepository;
 use Carbon\Carbon;
@@ -29,6 +31,8 @@ use Paulina\Booking\Service\Verifiers\DiscountVerifier;
 use Paulina\Booking\Service\Verifiers\ProductVerifier;
 use Paulina\Booking\Service\Verifiers\PromotionVerifier;
 use Paulina\Booking\Service\Verifiers\TaxVerifier;
+use Paulina\Discount\Transformers\DiscountTransformer;
+use Paulina\Promotion\Transformers\PromotionTransformer;
 
 /**
  * BillingService assists preparing the data for inserting into database. It
@@ -53,9 +57,8 @@ class BillingService
     private PromotionVerifier $promotionVerifier;
     private TaxVerifier $taxVerifier;
 
-    private array $coreConfig;
-    private int $clientId;
     private User $authUser;
+    private array $coreConfig;
 
     public function __construct(
         IBillRepository $repository,
@@ -93,34 +96,42 @@ class BillingService
             throw new BillableNotFoundException(trans('system.bill.no_item_found'));
         }
 
-        $this->coreConfig = $this->coreConfigRepository->getCoreConfigData($clientId);
-        $this->clientId = $clientId;
         $this->authUser = $user;
+        $this->coreConfig = $this->coreConfigRepository->getCoreConfigData($clientId);
 
         /** @var \Illuminate\Database\Eloquent\Collection<Booking> $bookings */
         $bookings = $this->bookingVerifier->verify($clientId, $data['customer_id'], $data['services']);
 
-        /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $itemStatuses */
-        $itemStatuses = $this->productVerifier->verify($clientId, $data['products']);
+        /** @var \Illuminate\Database\Eloquent\Collection<ProductStockItemStatus> $products */
+        $products = $this->productVerifier->verify($clientId, $data['products']);
 
+        /** @var \App\Models\Discount $discount */
         $discount = $this->discountVerifier->verify($clientId, $data['subtotal'], $data['discount']);
+
+        /** @var \App\Models\Promotion $promotion */
         $promotion = $this->promotionVerifier->verify($clientId, $data['promotion'], $data['services'], $data['products']);
-        $taxes = $this->taxVerifier->verify($data['gst'], $data['vat'], $data['taxes']);
+
+        /** @var array $taxes contains keys named as gst, vat, other */
+        $taxes = $this->taxVerifier->verify(
+            floatval($this->coreConfig[CoreConfig::GST_RATE]),
+            floatval($this->coreConfig[CoreConfig::VAT_RATE]),
+            $data['taxes']
+        );
 
         $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
-        $this->updateStockItemStatus($itemStatuses, $data['products']);
+        $this->updateStockItemStatus($products, $data['products']);
 
-        $bill = $this->prepareBill($clientId, $user, $bookings, $itemStatuses, $data);
+        $bill = $this->prepareBill($clientId, $bookings, $products, $discount, $promotion, $taxes, $data);
 
         $voucherCategory = $this->determineVoucherCategory($data['total'], $data['payment']);
         $vouchers = [];
         switch ($voucherCategory) {
             case static::VOUCHER_RECEIPT_ONLY:
-                $vouchers[] = $this->prepareReceiptVoucher($clientId, $user, $bookings, $itemStatuses, $data);
+                $vouchers[] = $this->prepareReceiptVoucher($clientId, $bookings, $products, $data);
                 break;
             case static::VOUCHER_JV_ONLY:
             case static::VOUCHER_JV_WITH_ARREAR:
-                $vouchers = $this->prepareJvVouchers($clientId, $user, $voucherCategory, $bookings, $itemStatuses, $data);
+                $vouchers = $this->prepareJvVouchers($clientId, $voucherCategory, $bookings, $products, $data);
                 break;
             default:
                 throw new UndefinedTransactionTypeException;
@@ -128,7 +139,7 @@ class BillingService
 
         $this->checkGeneralJournalHealth($vouchers);
 
-        return $this->repository->createBill($bill, $vouchers, $bookings, $itemStatuses);
+        return $this->repository->createBill($bill, $vouchers, $bookings, $products);
     }
 
     /**
@@ -186,16 +197,27 @@ class BillingService
      * prepares the data ready to be inserted into bills table.
      *
      * @param int $clientId
-     * @param \App\Models\User $user
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
+     * @param \App\Models\Discount|null $discount
+     * @param \App\Models\Promotion|null $promotion
+     * @param array $taxes
      * @param array $data
      * @return array
      */
-    private function prepareBill(int $clientId, User $user, Collection $bookings, Collection $products, array $data): array
-    {
-        $transformedBookings = fractal()->collection($bookings)->transformWith(new BookingTransformer());
-        $transformedProducts = fractal()->collection($products)->transformWith(new ItemStatusTransformer());
+    private function prepareBill(
+        int $clientId,
+        Collection $bookings,
+        Collection $products,
+        ?Discount $discount,
+        ?Promotion $promotion,
+        ?array $taxes,
+        array $data
+    ): array {
+        $transformedBookings = fractal()->collection($bookings)->transformWith(new BookingTransformer);
+        $transformedProducts = fractal()->collection($products)->transformWith(new ItemStatusTransformer);
+        $transformedDiscount = fractal()->item($discount)->transformWith(new DiscountTransformer);
+        $transformedPromotion = fractal()->item($promotion)->transformWith(new PromotionTransformer);
         return [
             'billing_date' => $data['tx_date'],
             'tx_year_month' => (int) Carbon::parse($data['tx_date'])->format('Ym'),
@@ -211,16 +233,16 @@ class BillingService
             'balance' => $data['payment']['balance'],
             'adjust_balance' => $data['payment']['adjust_balance'],
             'notes' => $data['notes'],
-            'user_name' => $user->name,
+            'user_name' => $this->authUser->name,
             'bookings_serialized' => $bookings->count() > 0 ? serialize($transformedBookings->toArray()) : null,
             'products_serialized' => $products->count() > 0 ? serialize($transformedProducts->toArray()) : null,
-            'taxes_serialized' => null,
-            'discount_serialized' => null,
-            'promotion_serialized' => null,
+            'taxes_serialized' => $taxes ? serialize($taxes) : null,
+            'discount_serialized' => $discount ? serialize($transformedDiscount->toArray()) : null,
+            'promotion_serialized' => $promotion ? serialize($transformedPromotion->toArray()) : null,
             'package_serialized' => null,
             'package_id' => null,
             'customer_id' => $data['customer_id'],
-            'user_id' => $user->id,
+            'user_id' => $this->authUser->id,
             'client_id' => $clientId,
         ];
     }
@@ -256,7 +278,6 @@ class BillingService
      * tables.
      *
      * @param int $clientId
-     * @param \App\Models\User $user
      * @param string $voucherCategory
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
@@ -264,10 +285,10 @@ class BillingService
      * @return array contains two keys cashbook and entries
      * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
      */
-    private function prepareReceiptVoucher(int $clientId, User $user, Collection $bookings, Collection $products, array $data): array
+    private function prepareReceiptVoucher(int $clientId, Collection $bookings, Collection $products, array $data): array
     {
         $txType = $data['payment']['cash'] > 0 ? Cashbook::TX_CRV : Cashbook::TX_BRV;
-        $cashbook = $this->prepareCashbook($clientId, $user, $txType, $data);
+        $cashbook = $this->prepareCashbook($clientId, $txType, $data);
 
         $entries1 = $this->debitCashBalance($data['payment']['cash']);
         $entries2 = $this->debitBankBalances($data['payment']);
@@ -286,7 +307,6 @@ class BillingService
      * inserted into cashbooks, cashbook_entries, and customer_arrears tables.
      *
      * @param int $clientId
-     * @param \App\Models\User $user
      * @param string $voucherCategory
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
@@ -296,7 +316,6 @@ class BillingService
      */
     private function prepareJvVouchers(
         int $clientId,
-        User $user,
         string $voucherCategory,
         Collection $bookings,
         Collection $products,
@@ -305,7 +324,7 @@ class BillingService
         $vouchers = [];
 
         //prepare jv cashbook, journel entries, and add to vouchers
-        $cashbook = $this->prepareCashbook($clientId, $user, Cashbook::TX_JV, $data);
+        $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_JV, $data);
         $entries1 = $this->debitReceivable($data['total']);
         $entries2 = $this->debitExpenditures($data);
         $entries3 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
@@ -315,7 +334,7 @@ class BillingService
 
         //prepare crv cashbook, journel entries, and add to vouchers
         if ($data['payment']['cash'] > 0) {
-            $cashbook = $this->prepareCashbook($clientId, $user, Cashbook::TX_CRV, $data);
+            $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_CRV, $data);
             $entries1 = $this->debitCashBalance($data['payment']['cash']);
             $entries2 = $this->creditReceivable($data['payment']['cash']);
             $entries = collect($entries1)->concat($entries2)->toArray();
@@ -325,7 +344,7 @@ class BillingService
 
         //prepare brv cashbook, journel entries, and add to vouchers
         if ($data['payment']['credit_card'] > 0 || $data['payment']['debit_card'] > 0) {
-            $cashbook = $this->prepareCashbook($clientId, $user, Cashbook::TX_BRV, $data);
+            $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_BRV, $data);
             $entries1 = $this->debitBankBalances($data['payment']);
             $entries2 = $this->creditReceivable(collect($entries1)->sum('debit'));
             $entries = collect($entries1)->concat($entries2)->toArray();
@@ -372,22 +391,21 @@ class BillingService
      * prepares the data for a single record of cashbook table.
      *
      * @param int $clientId
-     * @param \App\Models\User $user
      * @param string $txType transaction type
      * @param array $data
      * @return array the data for cashbook table
      */
-    private function prepareCashbook(int $clientId, User $user, string $txType, array $data): array
+    private function prepareCashbook(int $clientId, string $txType, array $data): array
     {
         return [
             'tx_type' => $txType,
             'tx_date' => $data['tx_date'],
             'tx_year_month' => (int) Carbon::parse($data['tx_date'])->format('Ym'),
             'narration' => trans('system.bill.narration'),
-            'user_name' => $user->name,
+            'user_name' => $this->authUser->name,
             'is_adjustment' => false,   //default value
             'customer_id' => $data['customer_id'],
-            'user_id' => $user->id,
+            'user_id' => $this->authUser->id,
             'client_id' => $clientId,
         ];
     }
