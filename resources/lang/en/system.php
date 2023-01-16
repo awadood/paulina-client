@@ -23,7 +23,7 @@ return [
         'invalid_services' => 'Illegal access to services',
         'no_item_found' => 'No item found for billing',
         'invalid_journal' => 'Invalid journal entry debit=:debit and credit=:credit',
-        'price_mismatch' => 'Value for :item in payload :payloadAmount mismatches with system\'s calculated :systemAmount',
+        'calc_mismatch' => 'Value for :item in payload :payloadAmount mismatches with system\'s calculated :systemAmount',
     ],
     'product' => [
         'out_of_stock' => 'Product is out of stock'

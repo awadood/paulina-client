@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Paulina\Booking\Exceptions\BillableNotFoundException;
 use Paulina\Booking\Exceptions\OutOfStockException;
-use Paulina\Booking\Exceptions\PriceMismatchException;
+use Paulina\Booking\Exceptions\CalcMismatchException;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 
 /**
@@ -120,7 +120,7 @@ class ProductVerifier
                     'payloadAmount' => round($product['final_price'], 2),
                     'systemAmount' => round($validPrice, 2),
                 ];
-                throw new PriceMismatchException(trans('system.bill.price_mismatch', $args));
+                throw new CalcMismatchException(trans('system.bill.calc_mismatch', $args));
             }
         }
     }

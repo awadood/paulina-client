@@ -7,7 +7,7 @@ namespace Paulina\Booking\Service\Verifiers;
 use App\Models\Discount;
 use App\Models\DiscountType;
 use Illuminate\Auth\Access\AuthorizationException;
-use Paulina\Booking\Exceptions\PriceMismatchException;
+use Paulina\Booking\Exceptions\CalcMismatchException;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 
 /**
@@ -62,7 +62,7 @@ class DiscountVerifier
                 'payloadAmount' => round($discountToApply['amount'], 2),
                 'systemAmount' => round($amount, 2)
             ];
-            throw new PriceMismatchException(trans('system.bill.price_mismatch', $args));
+            throw new CalcMismatchException(trans('system.bill.calc_mismatch', $args));
         }
 
         return $discount;

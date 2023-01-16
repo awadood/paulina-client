@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Paulina\Booking\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Paulina\Booking\Http\Rules\OtherTaxRule;
 use Paulina\Booking\Http\Rules\ProductItemsRule;
 use Paulina\Booking\Http\Rules\ServiceItemsRule;
 
@@ -42,7 +41,7 @@ class BillRequest extends FormRequest
             'promotion' => ['present', 'nullable'],
             'promotion.id' => ['exclude_if:promotion,null', 'required', 'integer', 'gt:0'],
             'promotion.amount' => ['exclude_if:promotion,null', 'required', 'numeric', 'gt:0'],
-            'taxes' => ['present', 'array', new OtherTaxRule],
+            'tax' => ['present', 'nullable', 'numeric', 'gte:0'],
             'payment.adjust_balance' => ['required', 'boolean'],
             'payment.cash' => ['required', 'numeric', 'gte:0'],
             'payment.credit_card' => ['required', 'numeric', 'gte:0'],

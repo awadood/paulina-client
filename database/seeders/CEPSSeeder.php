@@ -9,6 +9,7 @@ use App\Models\CustomerGroup;
 use App\Models\Employee;
 use App\Models\Service;
 use App\Models\ServiceGroup;
+use App\Models\Tax;
 use Illuminate\Database\Seeder;
 
 /**
@@ -49,6 +50,13 @@ class CEPSSeeder extends Seeder
                 $employee->services()->sync($services);
             }
             Employee::where('id', '<=', 3)->update(['specialist' => true, 'client_id' => 1]);
+
+            Tax::create([
+                'name' => 'POS tax',
+                'amount' => 1,
+                'is_percentage' => false,
+                'client_id' => 1,
+            ]);
         }
     }
 }

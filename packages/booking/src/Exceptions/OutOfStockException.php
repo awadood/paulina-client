@@ -13,5 +13,5 @@ use RuntimeException;
  */
 class OutOfStockException extends RuntimeException
 {
-    protected $code = 432;
+    protected $code = 433;
 }

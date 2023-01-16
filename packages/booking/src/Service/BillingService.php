@@ -31,6 +31,7 @@ use Paulina\Booking\Service\Verifiers\DiscountVerifier;
 use Paulina\Booking\Service\Verifiers\ProductVerifier;
 use Paulina\Booking\Service\Verifiers\PromotionVerifier;
 use Paulina\Booking\Service\Verifiers\TaxVerifier;
+use Paulina\Booking\Transformers\TaxTransformer;
 use Paulina\Discount\Transformers\DiscountTransformer;
 use Paulina\Promotion\Transformers\PromotionTransformer;
 
@@ -84,11 +85,10 @@ class BillingService
      * cashbook_entries, customer_arrears, and updates payment information
      * of the bookings, and product_stock_item_statuses.
      *
-     * @param Booking $booking
-     * @param string $statusCode
-     * @param string|null $notes
-     * @param int $modifier
-     * @return \App\Models\Bill
+     * @param int $clientId
+     * @param \App\Models\User $user
+     * @param array $data
+     * @return array
      */
     public function createBill(int $clientId, User $user, array $data): Bill
     {
@@ -111,12 +111,8 @@ class BillingService
         /** @var \App\Models\Promotion $promotion */
         $promotion = $this->promotionVerifier->verify($clientId, $data['promotion'], $data['services'], $data['products']);
 
-        /** @var array $taxes contains keys named as gst, vat, other */
-        $taxes = $this->taxVerifier->verify(
-            floatval($this->coreConfig[CoreConfig::GST_RATE]),
-            floatval($this->coreConfig[CoreConfig::VAT_RATE]),
-            $data['taxes']
-        );
+        /** @var array $taxes contains keys named as gst, vat, other, models */
+        $taxes = $this->taxVerifier->verify($clientId, $this->coreConfig, $data);
 
         $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
         $this->updateStockItemStatus($products, $data['products']);
@@ -127,11 +123,11 @@ class BillingService
         $vouchers = [];
         switch ($voucherCategory) {
             case static::VOUCHER_RECEIPT_ONLY:
-                $vouchers[] = $this->prepareReceiptVoucher($clientId, $bookings, $products, $data);
+                $vouchers[] = $this->prepareReceiptVoucher($clientId, $bookings, $products, $taxes, $data);
                 break;
             case static::VOUCHER_JV_ONLY:
             case static::VOUCHER_JV_WITH_ARREAR:
-                $vouchers = $this->prepareJvVouchers($clientId, $voucherCategory, $bookings, $products, $data);
+                $vouchers = $this->prepareJvVouchers($clientId, $voucherCategory, $bookings, $products, $taxes, $data);
                 break;
             default:
                 throw new UndefinedTransactionTypeException;
@@ -224,7 +220,7 @@ class BillingService
             'subtotal' => $data['subtotal'],
             'discount' => $data['discount'] ? $data['discount']['amount'] : 0,
             'promotion' => $data['promotion'] ? $data['promotion']['amount'] : 0,
-            'tax' => 0,
+            'tax' => $data['tax'] ?? 0,
             'previous_balance' => $data['pending'],
             'total' => $data['total'],
             'cash' => $data['payment']['cash'],
@@ -281,19 +277,25 @@ class BillingService
      * @param string $voucherCategory
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
+     * @param array|null $taxes
      * @param array $data
      * @return array contains two keys cashbook and entries
      * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
      */
-    private function prepareReceiptVoucher(int $clientId, Collection $bookings, Collection $products, array $data): array
-    {
+    private function prepareReceiptVoucher(
+        int $clientId,
+        Collection $bookings,
+        Collection $products,
+        ?array $taxes,
+        array $data
+    ): array {
         $txType = $data['payment']['cash'] > 0 ? Cashbook::TX_CRV : Cashbook::TX_BRV;
         $cashbook = $this->prepareCashbook($clientId, $txType, $data);
 
         $entries1 = $this->debitCashBalance($data['payment']['cash']);
         $entries2 = $this->debitBankBalances($data['payment']);
         $entries3 = $this->debitExpenditures($data);
-        $entries4 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
+        $entries4 = $this->creditIncomeAndLiabilities($bookings, $products, $taxes, $data);
 
         $entries = collect($entries1)->concat($entries2)->concat($entries3)->concat($entries4);
 
@@ -310,6 +312,7 @@ class BillingService
      * @param string $voucherCategory
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
+     * @param array|null $taxes
      * @param array $data
      * @return array contains three keys cashbook, entries and arrear
      * @throws
@@ -319,6 +322,7 @@ class BillingService
         string $voucherCategory,
         Collection $bookings,
         Collection $products,
+        ?array $taxes,
         array $data
     ): array {
         $vouchers = [];
@@ -327,7 +331,7 @@ class BillingService
         $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_JV, $data);
         $entries1 = $this->debitReceivable($data['total']);
         $entries2 = $this->debitExpenditures($data);
-        $entries3 = $this->creditIncomeAndLiabilities($bookings, $products, $data);
+        $entries3 = $this->creditIncomeAndLiabilities($bookings, $products, $taxes, $data);
         $entries = collect($entries1)->concat($entries2)->concat($entries3)->toArray();
         $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
         $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
@@ -509,10 +513,11 @@ class BillingService
      *
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
+     * @param array|null $taxes
      * @param array $data
      * @return array the data for cashbook_entries table
      */
-    private function creditIncomeAndLiabilities(Collection $bookings, Collection $products, array $data): array
+    private function creditIncomeAndLiabilities(Collection $bookings, Collection $products, ?array $taxes, array $data): array
     {
         $salonOrSpaHeads = [
             IncomeSource::SALON => CoaLevel3::SALON_SERVICE,

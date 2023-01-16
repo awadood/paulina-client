@@ -55,7 +55,7 @@ interface IBillRepository
      * @param int $discountId
      * @return \Illuminate\Database\Eloquent\Model|null
      */
-    public function findBillableDiscount(int $clientId, int $discountId): ?Model;
+    public function findApplicableDiscount(int $clientId, int $discountId): ?Model;
 
     /**
      * checks if the given promotion ID belong to the client.
@@ -64,7 +64,16 @@ interface IBillRepository
      * @param int $promotionId
      * @return \Illuminate\Database\Eloquent\Collection|null
      */
-    public function findBillablePromotion(int $clientId, int $promotionId): ?Model;
+    public function findApplicablePromotion(int $clientId, int $promotionId): ?Model;
+
+    /**
+     * finds the applicable taxes other than gst and vat.
+     *
+     * @param int $clientId
+     * @param int $promotionId
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function findApplicableOtherTaxes(int $clientId): Collection;
 
     /**
      * @param array $billData

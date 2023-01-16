@@ -13,6 +13,7 @@ use App\Models\PaymentStatus;
 use App\Models\ProductStock;
 use App\Models\ProductStockItemStatus;
 use App\Models\Promotion;
+use App\Models\Tax;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -72,7 +73,7 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findBillableDiscount(int $clientId, int $discountId): ?Model
+    public function findApplicableDiscount(int $clientId, int $discountId): ?Model
     {
         return Discount::where('id', $discountId)->where('client_id', $clientId)->where('active', true)->get()->first();
     }
@@ -80,9 +81,17 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findBillablePromotion(int $clientId, int $promotionId): ?Model
+    public function findApplicablePromotion(int $clientId, int $promotionId): ?Model
     {
         return Promotion::where('id', $promotionId)->where('client_id', $clientId)->where('active', true)->get()->first();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findApplicableOtherTaxes(int $clientId): Collection
+    {
+        return Tax::where('client_id', $clientId)->where('active', true)->get();
     }
 
     /**

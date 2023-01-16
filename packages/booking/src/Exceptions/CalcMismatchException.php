@@ -7,11 +7,11 @@ namespace Paulina\Booking\Exceptions;
 use RuntimeException;
 
 /**
- * Class PriceMismatchException
+ * Class CalcMismatchException
  * @package Paulina\Booking\Exceptions
  * @author Abdul Wadood
  */
-class PriceMismatchException extends RuntimeException
+class CalcMismatchException extends RuntimeException
 {
-    protected $code = 433;
+    protected $code = 431;
 }

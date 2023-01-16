@@ -31,6 +31,7 @@ class OtherTaxRule implements Rule
                     'amount' => ':number :positive',
                 ],
             ],
+            'total_tax' => ':number? :positive',
         ];
     }
 

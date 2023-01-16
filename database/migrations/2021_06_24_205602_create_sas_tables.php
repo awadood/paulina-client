@@ -115,6 +115,19 @@ return new class extends Migration
             $table->string('code')->primary();
             $table->string('name');
         });
+        Schema::create('taxes', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('name');
+            $table->decimal('amount');
+            $table->boolean('is_percentage');
+            $table->boolean('active')->default(true);
+            $table->unsignedBigInteger('client_id');
+            $table->timestamps();
+
+            $table->unique(['client_id', 'name']);
+
+            $table->foreign('client_id')->references('id')->on('clients');
+        });
         Schema::create('services', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
@@ -296,7 +309,7 @@ return new class extends Migration
             $table->text('discount_serialized')->nullable();
             $table->text('promotion_serialized')->nullable();
             $table->text('products_serialized')->nullable()->comment('It is an array of products');
-            $table->text('taxes_serialized')->nullable()->comment('It is an array of products');
+            $table->text('taxes_serialized')->nullable()->comment('It is an array keyed as gst, vat, other, models');
             $table->text('package_serialized')->nullable();
             $table->unsignedBigInteger('package_id')->nullable();
             $table->unsignedBigInteger('customer_id');
@@ -809,6 +822,7 @@ return new class extends Migration
         Schema::dropIfExists('date_types');
         Schema::dropIfExists('document_types');
         Schema::dropIfExists('services');
+        Schema::dropIfExists('taxes');
         Schema::dropIfExists('income_sources');
         Schema::dropIfExists('service_groups');
         Schema::dropIfExists('notifications');

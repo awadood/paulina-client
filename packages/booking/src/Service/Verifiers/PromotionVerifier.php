@@ -36,7 +36,7 @@ class PromotionVerifier
      * @return \App\Models\Promotion the promotion
      * @throws \Illuminate\Auth\Access\AuthorizationException if promotion does
      * not belong to client or is a discontinued promotion
-     * @throws \Paulina\Booking\Exceptions\PriceMismatchException if the calculated
+     * @throws \Paulina\Booking\Exceptions\CalcMismatchException if the calculated
      * amount mismatches with amount in <var>$promtionToApply</var>
      */
     public function verify(int $clientId, ?array $promtionToApply, array $bookingsToBill, array $productsToBill): ?Promotion

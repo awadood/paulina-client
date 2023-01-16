@@ -13,5 +13,5 @@ use RuntimeException;
  */
 class InvalidJournalException extends RuntimeException
 {
-    protected $code = 431;
+    protected $code = 432;
 }
