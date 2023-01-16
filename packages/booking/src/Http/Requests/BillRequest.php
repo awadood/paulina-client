@@ -41,7 +41,7 @@ class BillRequest extends FormRequest
             'promotion' => ['present', 'nullable'],
             'promotion.id' => ['exclude_if:promotion,null', 'required', 'integer', 'gt:0'],
             'promotion.amount' => ['exclude_if:promotion,null', 'required', 'numeric', 'gt:0'],
-            'tax' => ['present', 'nullable', 'numeric', 'gte:0'],
+            'tax' => ['present', 'nullable', 'numeric', 'gt:0'],
             'payment.adjust_balance' => ['required', 'boolean'],
             'payment.cash' => ['required', 'numeric', 'gte:0'],
             'payment.credit_card' => ['required', 'numeric', 'gte:0'],

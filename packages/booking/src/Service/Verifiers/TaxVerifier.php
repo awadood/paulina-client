@@ -5,11 +5,9 @@ declare(strict_types=1);
 namespace Paulina\Booking\Service\Verifiers;
 
 use App\Models\CoreConfig;
-use App\Models\Tax;
-use Exception;
-use Illuminate\Database\Eloquent\Collection;
 use Paulina\Booking\Exceptions\CalcMismatchException;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
+use Paulina\Booking\Transformers\TaxTransformer;
 
 /**
  * It ensures the taxes GST, VAT and other taxes are calculated correctly. The
@@ -27,6 +25,8 @@ class TaxVerifier
     }
 
     /**
+     * It ensures the all the applicable taxes must be applied and the tax in
+     * payload must match the calculated tax.
      *
      * @param int $clientId
      * @param array $coreCofig core configuration of the client
@@ -42,35 +42,42 @@ class TaxVerifier
             return null;
         }
 
-        // calculate and sum the tax amounts
-        $gst = $vat = $other = 0;
+        // calculate taxable amount
+        $taxable = $data['subtotal'] - $data['discount'] - $data['promotion'];
 
-        $gst =
-            $total = $gst + $vat + $other;
+        // calculate taxes
+        $gst = round($taxable * $coreConfig[CoreConfig::GST_RATE] / 100, 2);
+        $vat = round($taxable * $coreConfig[CoreConfig::VAT_RATE] / 100, 2);
+        $otherTaxAmount = 0;
+        $other = [];
+        foreach ($otherTaxes as $tax) {
+            $payable = round($tax->is_percentage ? $taxable * $tax->amount / 100 : $tax->amount, 2);
+            $otherTaxAmount += $payable;
+            $other[] = ['id' => $tax->id, 'amount' => $tax->amount];
+        }
 
-        if (round($taxToApply, 2) != round($total, 2)) {
+        //total tax caculated
+        $totalTax = round($gst + $vat + $otherTaxAmount, 2);
+
+        if ($totalTax == 0) {
+            return null;
+        }
+
+        if (!$data['tax'] || round($data['tax'], 2) != $totalTax) {
             $args = [
-                'item' => 'discount',
-                'payloadAmount' => round($taxToApply, 2),
-                'systemAmount' => round($total, 2)
+                'item' => 'tax',
+                'payloadAmount' => $data['tax'],
+                'systemAmount' => $totalTax,
             ];
             throw new CalcMismatchException(trans('system.bill.calc_mismatch', $args));
         }
 
-        $taxes = $this->getTaxArrayStructure();
-        // update $taxes
-
-        return $taxes;
-    }
-
-    private function getTaxArrayStructure(): array
-    {
         return [
-            'gst' => ['rate' => null, 'amount' => null],
-            'vat' => ['rate' => null, 'amount' => null],
-            'other' => [],  // each object inside must contain id and amount keys only
-            'models' => [], // transformed other taxes
-            'total_tax' => null,    //sum of all tax amounts
+            'gst' => ['rate' => $coreConfig[CoreConfig::GST_RATE], 'amount' => $gst],
+            'vat' => ['rate' => $coreConfig[CoreConfig::VAT_RATE], 'amount' => $vat],
+            'other' => $other,
+            'models' => fractal()->collection($otherTaxes)->transformWith(new TaxTransformer)->toArray(),
+            'total_tax' => $totalTax,
         ];
     }
 }
