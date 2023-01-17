@@ -9,6 +9,7 @@ use App\Repository\Contracts\ICoreConfigDataRepository;
 use App\Transformers\ClientTransformer;
 use Carbon\Carbon;
 use League\Fractal\TransformerAbstract;
+use Paulina\Booking\Transformers\TaxTransformer;
 use Paulina\Ems\Transformers\DepartmentTransformer;
 use Paulina\Ems\Transformers\DesignationTransformer;
 
@@ -32,7 +33,7 @@ class UserTransformer extends TransformerAbstract
      */
     public function transform(User $user): array
     {
-        $data = [
+        $userInfo = [
             'id' => $user->id,
             'name' => $user->name,
             'email' => $user->email,
@@ -44,15 +45,18 @@ class UserTransformer extends TransformerAbstract
             'role_id' => $user->roles->first()->id,
             'role_name' => $user->roles->first()->name,
             'avatar' => '',
-            'ability' => [['action' => 'manage', 'resource' => 'all']],
-            'permissions' => $user->getAllPermissions()->pluck('name')->all(),
         ];
+
+        $data['data'] = $userInfo;
+        $data['ability'] = [['action' => 'manage', 'resource' => 'all']];
+        $data['permissions'] = $user->getAllPermissions()->pluck('name')->all();
 
         if ($user->is_client) {
             $data['client'] = fractal($user->client, ClientTransformer::class)->toArray();
             $data['config'] = $this->repository->getCoreConfigData($user->client->id);
             $data['departments'] = fractal($user->client->departments, DepartmentTransformer::class)->toArray();
             $data['designations'] = fractal($user->client->designations, DesignationTransformer::class)->toArray();
+            $data['taxes'] = fractal($user->client->taxes, TaxTransformer::class)->toArray();
         }
 
         return $data;

@@ -604,7 +604,18 @@ return new class extends Migration
             $table->unsignedBigInteger('employee_id')->nullable();
             $table->unsignedBigInteger('discount_id')->nullable();
             $table->unsignedBigInteger('promotion_id')->nullable();
+            $table->unsignedBigInteger('tax_id')->nullable();
             $table->timestamps();
+
+            $table->index('dr_id', null, 'hash');
+            $table->index('cr_id', null, 'hash');
+            $table->index('cashbook_id', null, 'hash');
+            $table->index('service_id', null, 'hash');
+            $table->index('product_id', null, 'hash');
+            $table->index('employee_id', null, 'hash');
+            $table->index('discount_id', null, 'hash');
+            $table->index('promotion_id', null, 'hash');
+            $table->index('tax_id', null, 'hash');
 
             $table->foreign('dr_id')->references('id')->on('coa_level_3');
             $table->foreign('cr_id')->references('id')->on('coa_level_3');
@@ -614,6 +625,7 @@ return new class extends Migration
             $table->foreign('employee_id')->references('id')->on('employees');
             $table->foreign('discount_id')->references('id')->on('discounts');
             $table->foreign('promotion_id')->references('id')->on('promotions');
+            $table->foreign('tax_id')->references('id')->on('taxes');
         });
         Schema::create('customer_arrears', function (Blueprint $table) {
             $table->bigIncrements('id');

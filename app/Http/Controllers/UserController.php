@@ -73,14 +73,8 @@ class UserController extends Controller
      */
     final public function profile(): JsonResponse
     {
-        return response()->json(['user' => fractal(auth()->user(), UserTransformer::class)->toArray()]);
-    }
-
-    /**
-     * @return \Illuminate\Http\JsonResponse
-     */
-    final public function userData(): JsonResponse
-    {
-        return response()->json(['user' => session('user')]);
+        // TODO implement properly the user data and the profile
+        $user = \App\Models\User::with('client.taxes')->with('permissions')->find(session('user_id'));
+        return response()->json(fractal($user, UserTransformer::class)->toArray());
     }
 }

@@ -39,7 +39,7 @@ class LoginResponse implements LoginResponseContract
             session(['client_id' => $user->client?->id]);
             session(['user' => $transformedUser]);
 
-            return response()->json(['user' => $transformedUser]);
+            return response()->json($transformedUser);
         }
 
         return redirect()->intended(config('fortify.home'));

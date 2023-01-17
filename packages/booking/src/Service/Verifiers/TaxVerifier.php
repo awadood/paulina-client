@@ -43,7 +43,9 @@ class TaxVerifier
         }
 
         // calculate taxable amount
-        $taxable = $data['subtotal'] - $data['discount'] - $data['promotion'];
+        $discount = $data['discount'] ? $data['discount']['amount'] : 0;
+        $promotion = $data['promotion'] ? $data['promotion']['amount'] : 0;
+        $taxable = $data['subtotal'] - $discount - $promotion;
 
         // calculate taxes
         $gst = round($taxable * $coreConfig[CoreConfig::GST_RATE] / 100, 2);
@@ -53,7 +55,7 @@ class TaxVerifier
         foreach ($otherTaxes as $tax) {
             $payable = round($tax->is_percentage ? $taxable * $tax->amount / 100 : $tax->amount, 2);
             $otherTaxAmount += $payable;
-            $other[] = ['id' => $tax->id, 'amount' => $tax->amount];
+            $other[] = ['id' => $tax->id, 'amount' => $payable];
         }
 
         //total tax caculated
@@ -76,7 +78,7 @@ class TaxVerifier
             'gst' => ['rate' => $coreConfig[CoreConfig::GST_RATE], 'amount' => $gst],
             'vat' => ['rate' => $coreConfig[CoreConfig::VAT_RATE], 'amount' => $vat],
             'other' => $other,
-            'models' => fractal()->collection($otherTaxes)->transformWith(new TaxTransformer)->toArray(),
+            'models' => fractal($otherTaxes, new TaxTransformer)->toArray(),
             'total_tax' => $totalTax,
         ];
     }

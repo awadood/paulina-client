@@ -51,11 +51,9 @@ class CEPSSeeder extends Seeder
             }
             Employee::where('id', '<=', 3)->update(['specialist' => true, 'client_id' => 1]);
 
-            Tax::create([
-                'name' => 'POS tax',
-                'amount' => 1,
-                'is_percentage' => false,
-                'client_id' => 1,
+            Tax::insert([
+                ['name' => 'POS tax', 'amount' => 1, 'is_percentage' => false, 'client_id' => 1],
+                ['name' => 'Another tax', 'amount' => 1, 'is_percentage' => true, 'client_id' => 1],
             ]);
         }
     }

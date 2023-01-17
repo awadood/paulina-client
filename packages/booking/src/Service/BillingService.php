@@ -31,7 +31,6 @@ use Paulina\Booking\Service\Verifiers\DiscountVerifier;
 use Paulina\Booking\Service\Verifiers\ProductVerifier;
 use Paulina\Booking\Service\Verifiers\PromotionVerifier;
 use Paulina\Booking\Service\Verifiers\TaxVerifier;
-use Paulina\Booking\Transformers\TaxTransformer;
 use Paulina\Discount\Transformers\DiscountTransformer;
 use Paulina\Promotion\Transformers\PromotionTransformer;
 
@@ -210,10 +209,10 @@ class BillingService
         ?array $taxes,
         array $data
     ): array {
-        $transformedBookings = fractal()->collection($bookings)->transformWith(new BookingTransformer);
-        $transformedProducts = fractal()->collection($products)->transformWith(new ItemStatusTransformer);
-        $transformedDiscount = fractal()->item($discount)->transformWith(new DiscountTransformer);
-        $transformedPromotion = fractal()->item($promotion)->transformWith(new PromotionTransformer);
+        $transformedBookings = fractal($bookings, new BookingTransformer)->toArray();
+        $transformedProducts = fractal($products, new ItemStatusTransformer)->toArray();
+        $transformedDiscount = fractal($discount, new DiscountTransformer)->toArray();
+        $transformedPromotion = fractal($promotion, new PromotionTransformer)->toArray();
         return [
             'billing_date' => $data['tx_date'],
             'tx_year_month' => (int) Carbon::parse($data['tx_date'])->format('Ym'),
@@ -230,11 +229,11 @@ class BillingService
             'adjust_balance' => $data['payment']['adjust_balance'],
             'notes' => $data['notes'],
             'user_name' => $this->authUser->name,
-            'bookings_serialized' => $bookings->count() > 0 ? serialize($transformedBookings->toArray()) : null,
-            'products_serialized' => $products->count() > 0 ? serialize($transformedProducts->toArray()) : null,
+            'bookings_serialized' => $bookings->count() > 0 ? serialize($transformedBookings) : null,
+            'products_serialized' => $products->count() > 0 ? serialize($transformedProducts) : null,
             'taxes_serialized' => $taxes ? serialize($taxes) : null,
-            'discount_serialized' => $discount ? serialize($transformedDiscount->toArray()) : null,
-            'promotion_serialized' => $promotion ? serialize($transformedPromotion->toArray()) : null,
+            'discount_serialized' => $discount ? serialize($transformedDiscount) : null,
+            'promotion_serialized' => $promotion ? serialize($transformedPromotion) : null,
             'package_serialized' => null,
             'package_id' => null,
             'customer_id' => $data['customer_id'],
@@ -519,10 +518,7 @@ class BillingService
      */
     private function creditIncomeAndLiabilities(Collection $bookings, Collection $products, ?array $taxes, array $data): array
     {
-        $salonOrSpaHeads = [
-            IncomeSource::SALON => CoaLevel3::SALON_SERVICE,
-            IncomeSource::SPA => CoaLevel3::SPA_SERVICE,
-        ];
+        $salonOrSpaHeads = [IncomeSource::SALON => CoaLevel3::SALON_SERVICE, IncomeSource::SPA => CoaLevel3::SPA_SERVICE];
 
         $serviceEntries = [];
         foreach ($data['services'] as $service) {
@@ -552,9 +548,24 @@ class BillingService
             $productEntries[] = $entry;
         }
 
-        // GST & VAT & Other Taxes
+        $taxEntries = [];
+        if ($taxes && $taxes['gst']['amount']) {
+            $taxEntries[] = ['credit' => $taxes['gst']['amount'], 'cr_id' => CoaLevel3::GST_PAYABLE];
+        }
+        if ($taxes && $taxes['vat']['amount']) {
+            $taxEntries[] = ['credit' => $taxes['vat']['amount'], 'cr_id' => CoaLevel3::VAT_PAYABLE];
+        }
+        if ($taxes && $taxes['other']) {
+            foreach ($taxes['other'] as $tax) {
+                $taxEntries[] = [
+                    'credit' => $tax['amount'],
+                    'cr_id' => CoaLevel3::OTHER_TAXES_PAYABLE,
+                    'tax_id' => $tax['id']
+                ];
+            }
+        }
 
-        return collect($serviceEntries)->concat($productEntries)->toArray();
+        return collect($serviceEntries)->concat($productEntries)->concat($taxEntries)->toArray();
     }
 
     /**

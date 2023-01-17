@@ -119,7 +119,9 @@ class BillRepository implements IBillRepository
             $booking->save();
         }
 
-        foreach ($stockItemStatuses as $itemStatus) $itemStatus->save();
+        foreach ($stockItemStatuses as $itemStatus) {
+            $itemStatus->save();
+        }
 
         DB::commit();
 

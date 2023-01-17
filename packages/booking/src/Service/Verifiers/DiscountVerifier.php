@@ -44,7 +44,7 @@ class DiscountVerifier
             return null;
         }
 
-        $discount = $this->billRepository->findBillableDiscount($clientId, $discountToApply['id']);
+        $discount = $this->billRepository->findApplicableDiscount($clientId, $discountToApply['id']);
         if (!$discount) {
             throw new AuthorizationException();
         }
