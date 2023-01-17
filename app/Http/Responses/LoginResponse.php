@@ -37,7 +37,7 @@ class LoginResponse implements LoginResponseContract
             // set session values here if any.
             session(['user_id' => $user->id]);
             session(['client_id' => $user->client?->id]);
-            session(['config' => $transformedUser['config']]);
+            session(['user' => $transformedUser]);
 
             return response()->json(['user' => $transformedUser]);
         }

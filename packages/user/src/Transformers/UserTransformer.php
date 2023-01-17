@@ -43,9 +43,9 @@ class UserTransformer extends TransformerAbstract
             'member_since' => (new Carbon($user->created_at))->toDateTimeString(),
             'role_id' => $user->roles->first()->id,
             'role_name' => $user->roles->first()->name,
-            'ability' => [['action' => 'manage', 'resource' => 'all']],
-            'permissions' => $user->getAllPermissions()->pluck('name'),
             'avatar' => '',
+            'ability' => [['action' => 'manage', 'resource' => 'all']],
+            'permissions' => $user->getAllPermissions()->pluck('name')->all(),
         ];
 
         if ($user->is_client) {

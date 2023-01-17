@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,7 @@ Route::post('/register/user', [\App\Http\Controllers\UserController::class, 'reg
 
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('/user/profile', [\App\Http\Controllers\UserController::class, 'profile']);
+    Route::get('/user/data', [\App\Http\Controllers\UserController::class, 'userData']);
 });
 
 /*

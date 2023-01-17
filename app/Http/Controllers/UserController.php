@@ -75,4 +75,12 @@ class UserController extends Controller
     {
         return response()->json(['user' => fractal(auth()->user(), UserTransformer::class)->toArray()]);
     }
+
+    /**
+     * @return \Illuminate\Http\JsonResponse
+     */
+    final public function userData(): JsonResponse
+    {
+        return response()->json(['user' => session('user')]);
+    }
 }

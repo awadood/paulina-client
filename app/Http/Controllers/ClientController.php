@@ -1,9 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Models\ClientBranch;
+use App\Models\ClientOutlet;
 use App\Repository\Contracts\IClientRepository;
 use App\Http\Rules\PhoneNumberRule;
 use Illuminate\Http\JsonResponse;
@@ -50,12 +51,12 @@ class ClientController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param \App\Models\ClientBranch $clientBranch
+     * @param \App\Models\ClientOutlet $clientOutlet
      * @return \Illuminate\Http\JsonResponse
      */
-    public function show(ClientBranch $clientBranch): JsonResponse
+    public function show(ClientOutlet $clientOutlet): JsonResponse
     {
-        return response()->json($clientBranch);
+        return response()->json($clientOutlet);
     }
 
     /**
@@ -86,6 +87,7 @@ class ClientController extends Controller
 
     /**
      * provides with the data after applying all validations.
+     *
      * @param bool $update if it is an update request.
      * @return array
      */
