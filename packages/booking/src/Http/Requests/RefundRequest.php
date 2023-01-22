@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Http\Requests;
 
+use App\Http\Rules\IntegerArrayRule;
 use App\Models\PaymentMethod;
 use Illuminate\Foundation\Http\FormRequest;
 use Paulina\Booking\Http\Rules\ProductItemsRule;
@@ -33,18 +34,14 @@ class RefundRequest extends FormRequest
      */
     public function rules(): array
     {
-        $paymentMethods = implode(',', [
-            PaymentMethod::CASH,
-            PaymentMethod::CREDIT_CARD,
-            PaymentMethod::DEBIT_CARD
-        ]);
-
         return [
-            'booking_id' => ['required', 'integer', 'gt:0'],
-            'reason' => ['required', 'string', 'max:255'],
-            'payment_method' => ['required', 'string', 'in:' . $paymentMethods],
             'tx_date' => ['required', 'date_format:Y-m-d'],
-            'voucher_number' => ['required', 'integer', 'gt:0'],
+            'bill_id' => ['required', 'integer', 'gt:0'],
+            'services' => ['present', 'array', new IntegerArrayRule],
+            'products' => ['present', 'array', new IntegerArrayRule],
+            'subtotal' => ['required', 'numeric', 'gte:0'],
+            'total' => ['required', 'numeric', 'gte:0'],
+            'notes' => ['required', 'string', 'max:255'],
         ];
     }
 }

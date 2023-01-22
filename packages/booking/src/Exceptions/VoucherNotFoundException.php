@@ -13,5 +13,5 @@ use RuntimeException;
  */
 class VoucherNotFoundException extends RuntimeException
 {
-    protected $code = 436;
+    protected $code = 437;
 }

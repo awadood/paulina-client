@@ -303,6 +303,7 @@ return new class extends Migration
             $table->decimal('debit_card');
             $table->decimal('balance');
             $table->boolean('adjust_balance');
+            $table->boolean('is_canceled');
             $table->text('notes')->nullable();
             $table->string('user_name');
             $table->text('bookings_serialized')->nullable()->comment('It is an array of bookings');
@@ -322,9 +323,37 @@ return new class extends Migration
             $table->index(['client_id', 'customer_id']);
             $table->index(['client_id', 'tx_year_month']);
 
+            $table->foreign('package_id')->references('id')->on('packages');
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_id')->references('id')->on('clients');
+        });
+        Schema::create('bill_refunds', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->date('refund_date');
+            $table->decimal('subtotal');
+            $table->decimal('discount');
+            $table->decimal('promotion')->comment('may never be used');
+            $table->decimal('tax');
+            $table->decimal('total_refunded');
+            $table->text('notes')->nullable();
+            $table->string('user_name');
+            $table->text('bookings_serialized')->nullable();
+            $table->text('discount_serialized')->nullable();
+            $table->text('promotion_serialized')->nullable()->comment('may never be used');
+            $table->text('products_serialized')->nullable();
+            $table->text('taxes_serialized')->nullable();
+            $table->text('package_serialized')->nullable()->comment('may never be used');
+            $table->unsignedBigInteger('bill_id');
+            $table->unsignedBigInteger('package_id')->nullable();
+            $table->unsignedBigInteger('user_id');
+            $table->timestamps();
+
+            $table->index('bill_id', null, 'hash');
+
+            $table->foreign('bill_id')->references('id')->on('bills');
+            $table->foreign('package_id')->references('id')->on('packages');
+            $table->foreign('user_id')->references('id')->on('users');
         });
         Schema::create('bookings', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -816,6 +845,7 @@ return new class extends Migration
         Schema::dropIfExists('booking_statuses');
         Schema::dropIfExists('bookings');
         Schema::dropIfExists('packages');
+        Schema::dropIfExists('bill_refunds');
         Schema::dropIfExists('bills');
         Schema::dropIfExists('customers');
         Schema::dropIfExists('customer_groups');

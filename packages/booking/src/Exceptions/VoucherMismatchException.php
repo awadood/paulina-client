@@ -13,5 +13,5 @@ use RuntimeException;
  */
 class VoucherMismatchException extends RuntimeException
 {
-    protected $code = 435;
+    protected $code = 436;
 }

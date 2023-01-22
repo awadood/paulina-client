@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Booking\Repository;
 
 use App\Models\Bill;
+use App\Models\BillRefund;
 use App\Models\Booking;
 use App\Models\BookingState;
 use App\Models\Cashbook;
@@ -16,7 +17,6 @@ use App\Models\Promotion;
 use App\Models\Tax;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 
@@ -73,7 +73,7 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findApplicableDiscount(int $clientId, int $discountId): ?Model
+    public function findApplicableDiscount(int $clientId, int $discountId): ?Discount
     {
         return Discount::where('id', $discountId)->where('client_id', $clientId)->where('active', true)->get()->first();
     }
@@ -81,7 +81,7 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findApplicablePromotion(int $clientId, int $promotionId): ?Model
+    public function findApplicablePromotion(int $clientId, int $promotionId): ?Promotion
     {
         return Promotion::where('id', $promotionId)->where('client_id', $clientId)->where('active', true)->get()->first();
     }
@@ -92,6 +92,14 @@ class BillRepository implements IBillRepository
     public function findApplicableOtherTaxes(int $clientId): Collection
     {
         return Tax::where('client_id', $clientId)->where('active', true)->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function findBill(int $clientId, int $billId): ?Bill
+    {
+        return Bill::with('refunds')->where('client_id', $clientId)->where('id', $billId)->first();
     }
 
     /**
@@ -126,5 +134,33 @@ class BillRepository implements IBillRepository
         DB::commit();
 
         return $bill;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function refund(array $billData, array $voucherData, array $bookings, array $stockItemStatuses): BillRefund
+    {
+        DB::beginTransaction();
+
+        /** @var \App\Models\BillRefund $billRefund */
+        $billRefund = BillRefund::create($billData);
+
+        foreach ($voucherData as $voucher) {
+            /** @var \App\Models\Cashbook $cashbook */
+            $cashbook = Cashbook::create($voucher['cashbook']);
+            $cashbook->entries()->createMany($voucher['entries']);
+        }
+
+        $bookingIds = collect($bookings)->pluck('id');
+        Booking::whereIn('id', $bookingIds)->update('payment_status', PaymentStatus::REFUNDED);
+
+        foreach ($stockItemStatuses as $itemStatus) {
+            ProductStockItemStatus::where('product_id', $itemStatus['product_id'])->increment();
+        }
+
+        DB::commit();
+
+        return $billRefund;
     }
 }

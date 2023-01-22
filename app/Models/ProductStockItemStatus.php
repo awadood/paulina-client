@@ -24,6 +24,9 @@ class ProductStockItemStatus extends AbstractLogModel
         'cost_price',
         'retail_price',
         'sales_commission',
+        'notes',
+        'quantity',
+        'notify_stock_quantity',
         'product_stock_id',
         'product_id',
     ];

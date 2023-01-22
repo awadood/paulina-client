@@ -25,6 +25,12 @@ return [
         'invalid_journal' => 'Invalid journal entry debit=:debit and credit=:credit',
         'calc_mismatch' => 'Value for :item in payload :payloadAmount mismatches with system\'s calculated :systemAmount',
     ],
+    'refund' => [
+        'bill_not_found' => 'Bill not found for the given data',
+        'item_not_found' => 'Service or product is not found in the billed items',
+        'ineligible_discount' => 'Discounts of fixed amount cannot be refunded. Consider cancelling the bill!',
+        'promotional_item' => 'Item(s) under promotion cannot be refunded. Consider cancelling the bill!',
+    ],
     'product' => [
         'out_of_stock' => 'Product is out of stock'
     ],

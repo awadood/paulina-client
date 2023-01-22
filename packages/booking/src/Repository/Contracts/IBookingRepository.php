@@ -16,9 +16,9 @@ use Illuminate\Database\Eloquent\Collection;
 interface IBookingRepository extends IBaseRepository
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function listBookings(int $clientId, string $date): Collection|static;
+    public function listBookings(int $clientId, string $date): Collection;
 
     /**
      * @param array $data

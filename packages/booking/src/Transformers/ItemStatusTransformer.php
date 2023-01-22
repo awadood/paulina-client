@@ -27,6 +27,9 @@ class ItemStatusTransformer extends TransformerAbstract
             'cost_price' => $itemStatus->cost_price,
             'retail_price' => $itemStatus->retail_price,
             'sales_commission' => $itemStatus->sales_commission,
+            'notes' => $itemStatus->notes,
+            'quantity' => $itemStatus->quantity,
+            'notify_stock_quantity' => $itemStatus->notify_stock_quantity,
             'product_stock_id' => $itemStatus->product_stock_id,
             'product_id' => $itemStatus->product_id,
         ];

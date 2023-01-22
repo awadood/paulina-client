@@ -7,8 +7,10 @@ namespace Paulina\Booking\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BillRequest;
+use Paulina\Booking\Http\Requests\RefundRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Booking\Service\BillingService;
+use Paulina\Booking\Service\RefundService;
 use Paulina\Booking\Transformers\BookingTransformer;
 
 /**
@@ -18,13 +20,15 @@ use Paulina\Booking\Transformers\BookingTransformer;
  */
 class BillController extends Controller
 {
-    private BillingService $service;
+    private BillingService $billingService;
+    private RefundService $refundService;
 
     private IBillRepository $repository;
 
-    public function __construct(BillingService $service, IBillRepository $repository)
+    public function __construct(BillingService $billingService, RefundService $refundService, IBillRepository $repository)
     {
-        $this->service = $service;
+        $this->billingService = $billingService;
+        $this->refundService = $refundService;
         $this->repository = $repository;
     }
 
@@ -42,27 +46,29 @@ class BillController extends Controller
      * Creates bill for a customer.
      *
      * @param \Paulina\Booking\Http\Requests\BillRequest $request
-     * @param \App\Models\Booking $booking
      * @return \Illuminate\Http\JsonResponse
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function store(BillRequest $request): JsonResponse
     {
-        $cashbook = $this->service->createBill((int) session('client_id'), auth()->user(), $request->validated());
+        $bill = $this->billingService->createBill((int) session('client_id'), auth()->user(), $request->validated());
 
-        return response()->json($cashbook, 201);
+        return response()->json($bill/*fractal($bill, new BillTransformer)->toArray()*/, 201);
     }
 
     /**
-     * Display the specified resource.
+     * Refunds a booking or a product.
      *
-     * @param \App\Models\Booking $booking
+     * @param \Paulina\Booking\Http\Requests\RefundRequest $request
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Illuminate\Auth\Access\AuthorizationException
      */
-    // public function show(Booking $booking): JsonResponse
-    // {
-    //     return response()->json($booking);
-    // }
+    public function refund(RefundRequest $request): JsonResponse
+    {
+        $bill = $this->billingService->refund((int) session('client_id'), auth()->user(), $request->validated());
+
+        return response()->json($bill/*fractal($bill, new BillTransformer)->toArray()*/, 201);
+    }
 
     /**
      * Display all the bookings which are due to be billed. If the date is not
@@ -78,30 +84,4 @@ class BillController extends Controller
 
         return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
     }
-
-    /**
-     * @param \App\Models\Booking $booking
-     * @return \Illuminate\Http\JsonResponse
-     */
-    // public function update(Booking $booking): JsonResponse
-    // {
-    //     $data = $this->validatedData();
-
-    //     $this->repository->update($booking, $data);
-
-    //     return response()->json([], 204);
-    // }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param \App\Models\Booking $booking
-     * @return \Illuminate\Http\JsonResponse
-     */
-    // public function destroy(Booking $booking): JsonResponse
-    // {
-    //     $this->repository->destroy($booking->id);
-
-    //     return response()->json([], 204);
-    // }
 }

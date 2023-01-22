@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Paulina\Booking\Repository\Contracts;
 
 use App\Models\Bill;
+use App\Models\BillRefund;
+use App\Models\Discount;
+use App\Models\Promotion;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
 
 /**
  * Class IBillRepository
@@ -53,18 +55,18 @@ interface IBillRepository
      *
      * @param int $clientId
      * @param int $discountId
-     * @return \Illuminate\Database\Eloquent\Model|null
+     * @return \App\Models\Discount|null
      */
-    public function findApplicableDiscount(int $clientId, int $discountId): ?Model;
+    public function findApplicableDiscount(int $clientId, int $discountId): ?Discount;
 
     /**
      * checks if the given promotion ID belong to the client.
      *
      * @param int $clientId
      * @param int $promotionId
-     * @return \Illuminate\Database\Eloquent\Collection|null
+     * @return \App\Models\Promotion|null
      */
-    public function findApplicablePromotion(int $clientId, int $promotionId): ?Model;
+    public function findApplicablePromotion(int $clientId, int $promotionId): ?Promotion;
 
     /**
      * finds the applicable taxes other than gst and vat.
@@ -74,6 +76,16 @@ interface IBillRepository
      * @return \Illuminate\Database\Eloquent\Collection
      */
     public function findApplicableOtherTaxes(int $clientId): Collection;
+
+    /**
+     * finds bill with its refunds and customer arrears. It ensures the bill
+     * belongs to the client.
+     * 
+     * @param int $clientId
+     * @param int $billId
+     * @return \App\Models\Bill|null
+     */
+    public function findBill(int $clientId, int $billId): ?Bill;
 
     /**
      * @param array $billData
@@ -88,4 +100,13 @@ interface IBillRepository
         Collection $bookings,
         Collection $stockItemStatuses
     ): Bill;
+
+    /**
+     * @param array $billData
+     * @param array $vouchersData
+     * @param array $bookings
+     * @param array $stockItemStatuses
+     * @return \App\Models\BillRefund
+     */
+    public function refund(array $billData, array $voucherData, array $bookings, array $stockItemStatuses): BillRefund;
 }

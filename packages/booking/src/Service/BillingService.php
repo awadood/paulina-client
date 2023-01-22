@@ -87,7 +87,7 @@ class BillingService
      * @param int $clientId
      * @param \App\Models\User $user
      * @param array $data
-     * @return array
+     * @return \App\Models\Bill
      */
     public function createBill(int $clientId, User $user, array $data): Bill
     {
@@ -178,6 +178,7 @@ class BillingService
     private function updateStockItemStatus(Collection $stockItemStatuses, array $soldProducts)
     {
         foreach ($stockItemStatuses as $itemStatus) {
+            /** @var \App\Models\ProductStockItemStatus $itemStatus */
             foreach ($soldProducts as $product) {
                 if ($itemStatus->product_id === $product['product_id']) {
                     $itemStatus->quantity -= $product['quantity'];
@@ -213,6 +214,17 @@ class BillingService
         $transformedProducts = fractal($products, new ItemStatusTransformer)->toArray();
         $transformedDiscount = fractal($discount, new DiscountTransformer)->toArray();
         $transformedPromotion = fractal($promotion, new PromotionTransformer)->toArray();
+
+        //add quantity sold and final price into transformed products
+        foreach ($transformedProducts as $key => $product) {
+            foreach ($data['products'] as $soldProduct) {
+                if ($product['product_id'] == $soldProduct['product_id']) {
+                    $transformedProducts[$key]['final_price'] = $soldProduct['final_price'];
+                    $transformedProducts[$key]['quantity_sold'] = $soldProduct['quantity'];
+                }
+            }
+        }
+
         return [
             'billing_date' => $data['tx_date'],
             'tx_year_month' => (int) Carbon::parse($data['tx_date'])->format('Ym'),
@@ -227,6 +239,7 @@ class BillingService
             'debit_card' => $data['payment']['debit_card'],
             'balance' => $data['payment']['balance'],
             'adjust_balance' => $data['payment']['adjust_balance'],
+            'is_canceled' => false,
             'notes' => $data['notes'],
             'user_name' => $this->authUser->name,
             'bookings_serialized' => $bookings->count() > 0 ? serialize($transformedBookings) : null,

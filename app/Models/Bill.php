@@ -28,6 +28,7 @@ class Bill extends AbstractLogModel
         'debit_card',
         'balance',
         'adjust_balance',
+        'is_canceled',
         'notes',
         'user_name',
         'bookings_serialized',
@@ -90,5 +91,13 @@ class Bill extends AbstractLogModel
     public function arrears(): HasMany
     {
         return $this->hasMany(CustomerArrear::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function refunds(): HasMany
+    {
+        return $this->hasMany(BillRefund::class);
     }
 }

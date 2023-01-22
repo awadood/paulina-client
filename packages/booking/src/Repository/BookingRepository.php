@@ -23,15 +23,7 @@ class BookingRepository extends BaseRepository implements IBookingRepository
     /**
      * @inheritDoc
      */
-    public function find($id): ?Booking
-    {
-        return Booking::find($id);
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public function listBookings(int $clientId, string $date): Collection|static
+    public function listBookings(int $clientId, string $date): Collection
     {
         return Booking::with(['service', 'employee', 'customer'])
             ->where('client_id', $clientId)
