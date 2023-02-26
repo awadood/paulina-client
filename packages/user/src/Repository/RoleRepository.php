@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\User\Repository;
@@ -23,7 +24,7 @@ class RoleRepository implements IRoleRepository
      */
     public function list(int $clientId, int $userId): Collection|static
     {
-        return Role::where('team_id', $clientId)->orderBy('name')->get();
+        return Role::with('users')->where('team_id', $clientId)->orderBy('name')->get();
     }
 
     /**

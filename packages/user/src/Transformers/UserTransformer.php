@@ -33,7 +33,7 @@ class UserTransformer extends TransformerAbstract
      */
     public function transform(User $user): array
     {
-        $userInfo = [
+        $data = [
             'id' => $user->id,
             'name' => $user->name,
             'email' => $user->email,
@@ -47,15 +47,15 @@ class UserTransformer extends TransformerAbstract
             'avatar' => '',
         ];
 
-        $data['data'] = $userInfo;
         $data['ability'] = [['action' => 'manage', 'resource' => 'all']];
         $data['permissions'] = $user->getAllPermissions()->pluck('name')->all();
 
         if ($user->is_client) {
             $data['client'] = fractal($user->client, ClientTransformer::class)->toArray();
             $data['config'] = $this->repository->getCoreConfigData($user->client->id);
-            $data['departments'] = fractal($user->client->departments, DepartmentTransformer::class)->toArray();
-            $data['designations'] = fractal($user->client->designations, DesignationTransformer::class)->toArray();
+            // TODO whether or not to keep these here or in EMS
+            // $data['departments'] = fractal($user->client->departments, DepartmentTransformer::class)->toArray();
+            // $data['designations'] = fractal($user->client->designations, DesignationTransformer::class)->toArray();
             $data['taxes'] = fractal($user->client->taxes, TaxTransformer::class)->toArray();
         }
 

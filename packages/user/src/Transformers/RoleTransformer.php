@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\User\Transformers;
@@ -22,6 +23,7 @@ class RoleTransformer extends TransformerAbstract
         return [
             'id' => $role->id,
             'name' => $role->name,
+            'total_users' => $role->users()->count(),
         ];
     }
 }
