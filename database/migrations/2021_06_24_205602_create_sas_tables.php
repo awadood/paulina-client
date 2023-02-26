@@ -149,6 +149,7 @@ return new class extends Migration
         Schema::create('customer_groups', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
+            $table->boolean('default')->default(false);
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
@@ -173,6 +174,8 @@ return new class extends Migration
             $table->timestamps();
 
             $table->index('contact_number');
+
+            $table->unique(['client_id', 'contact_number']);
 
             $table->foreign('group_id')->references('id')->on('customer_groups');
             $table->foreign('client_id')->references('id')->on('clients');

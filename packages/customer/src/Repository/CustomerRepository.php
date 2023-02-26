@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Customer\Repository;
@@ -20,7 +21,7 @@ class CustomerRepository extends BaseRepository implements ICustomerRepository
     /**
      * @inheritDoc
      */
-    public function list(int $clientId): Collection|static
+    public function list(int $clientId): Collection
     {
         return Customer::with('group')->where('client_id', $clientId)->get();
     }
@@ -28,7 +29,7 @@ class CustomerRepository extends BaseRepository implements ICustomerRepository
     /**
      * @inheritDoc
      */
-    public function search(int $clientId, array $criteria): Collection|static
+    public function search(int $clientId, array $criteria): Collection
     {
         $builder = Customer::where('client_id', $clientId)->where(function ($query) use ($criteria) {
             foreach ($criteria as $condition) {

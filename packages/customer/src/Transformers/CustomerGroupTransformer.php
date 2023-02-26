@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Customer\Transformers;
@@ -22,6 +23,7 @@ class CustomerGroupTransformer extends TransformerAbstract
         return [
             'id' => $customerGroup->id,
             'name' => $customerGroup->name,
+            'default' => $customerGroup->default,
             'active' => $customerGroup->active,
         ];
     }

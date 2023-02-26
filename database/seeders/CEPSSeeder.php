@@ -36,7 +36,7 @@ class CEPSSeeder extends Seeder
             ServiceGroup::create(['name' => 'General', 'client_id' => 1]);
             ServiceGroup::factory(5)->create();
             Service::factory(100)->create();
-            CustomerGroup::create(['name' => 'General', 'client_id' => 1]);
+            CustomerGroup::create(['name' => 'General', 'default' => true, 'client_id' => 1]);
             Customer::factory(50)->create();
 
             //create employees along with their services

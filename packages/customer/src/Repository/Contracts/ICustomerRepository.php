@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Customer\Repository\Contracts;
@@ -15,16 +16,16 @@ use Illuminate\Database\Eloquent\Collection;
 interface ICustomerRepository extends IBaseRepository
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function list(int $clientId): Collection|static;
+    public function list(int $clientId): Collection;
 
     /**
      * @param int $clientId
      * @param array $criteria
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function search(int $clientId, array $criteria): Collection|static;
+    public function search(int $clientId, array $criteria): Collection;
 
     /**
      * @param \App\Models\Customer $customer
