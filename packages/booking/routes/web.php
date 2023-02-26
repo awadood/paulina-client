@@ -57,6 +57,8 @@ Route::middleware(['web', 'auth'])->group(function () {
 
     Route::post('/bills', [BillController::class, 'store'])
         ->name(config('permission.route.client.bill-create'));
+    Route::get('/bills/{bill}', [BillController::class, 'show'])
+        ->name(config('permission.route.client.bill-show'));
 
     Route::post('/bills/refund', [BillController::class, 'refund'])
         ->name(config('permission.route.client.bill-refund'));

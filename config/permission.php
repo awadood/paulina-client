@@ -398,6 +398,7 @@ return [
             'change-payment-status' => 'Change Payment Status',
             'bill-show-billables' => 'Find Billable Bookings',
             'bill-create' => 'Create Bill',
+            'bill-show' => 'Show Bill',
             'bill-refund' => 'Refund Item',
         ],
     ],

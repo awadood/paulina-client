@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Ems\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Http\Rules\IntegerArrayRule;
 use App\Models\Employee;
 use Illuminate\Http\JsonResponse;
 use Paulina\Ems\Repository\Contracts\IEmployeeRepository;
@@ -133,7 +134,7 @@ class EmployeeController extends Controller
             'department_id' => ['required', 'integer'],
             'education_level_id' => ['required', 'integer'],
             'designation_id' => ['required', 'integer'],
-            'services' => ['required_if:specialist,true', 'array'],
+            'services' => ['required_if:specialist,true', new IntegerArrayRule],
         ];
         if ($update) {
             $rules['id'] = ['required', 'integer'];

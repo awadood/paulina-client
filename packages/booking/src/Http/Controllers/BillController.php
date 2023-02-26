@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bill;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BillRequest;
 use Paulina\Booking\Http\Requests\RefundRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Booking\Service\BillingService;
 use Paulina\Booking\Service\RefundService;
+use Paulina\Booking\Transformers\BillTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
 
 /**
@@ -83,5 +85,16 @@ class BillController extends Controller
         $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
 
         return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param \App\Models\Bill $bill
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function show(Bill $bill): JsonResponse
+    {
+        return response()->json(fractal()->item($bill)->transformWith(new BillTransformer())->toArray());
     }
 }

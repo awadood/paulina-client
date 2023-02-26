@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Http\Rules;
@@ -21,7 +22,7 @@ class LetterSpaceNumRule implements Rule
      */
     public function passes($attribute, $value)
     {
-        return preg_match('/^[a-zA-Z0-9 .&-]*$/i', $value);
+        return preg_match('/^[a-zA-Z0-9 .&%-]*$/i', $value);
     }
 
     /**

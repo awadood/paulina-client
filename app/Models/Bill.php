@@ -43,6 +43,21 @@ class Bill extends AbstractLogModel
         'client_id',
     ];
 
+    protected $casts = [
+        'debit' => 'float',
+        'credit' => 'float',
+        'subtotal' => 'float',
+        'discount' => 'float',
+        'promotion' => 'float',
+        'tax' => 'float',
+        'previous_balance' => 'float',
+        'total' => 'float',
+        'cash' => 'float',
+        'credit_card' => 'float',
+        'debit_card' => 'float',
+        'balance' => 'float',
+    ];
+
     // Relationships
 
     /**
