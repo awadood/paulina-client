@@ -7,6 +7,7 @@ namespace Paulina\Booking\Http\Requests;
 use App\Models\BookingState;
 use App\Models\PaymentStatus;
 use App\Http\Rules\LetterSpaceNumRule;
+use App\Http\Rules\PhoneNumberRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -58,11 +59,13 @@ class BookingRequest extends FormRequest
             'start_time' => ['required', 'date_format:H:i:s'],
             'end_time' => ['required', 'date_format:H:i:s'],
             'reserved_duration' => ['required', 'integer', 'gt:0'],
-            'conditions' => ['nullable', new LetterSpaceNumRule()],
+            'customer_name' => ['required', new LetterSpaceNumRule],
+            'contact_number' => ['required', new PhoneNumberRule],
+            'conditions' => ['nullable', new LetterSpaceNumRule],
 
             'employee_id' => ['required', 'exists:App\Models\Employee,id,specialist,true'],
             'service_id' => ['required', 'exists:App\Models\Service,id'],
-            'customer_id' => ['required', 'exists:App\Models\Customer,id'],
+            'customer_id' => ['exclude_if:customer_id,0', 'required', 'exists:App\Models\Customer,id'],
         ];
 
         // No need to add id in payload as it is in route binding.

@@ -32,6 +32,7 @@ class BookingTransformer extends TransformerAbstract
             'reserved_duration' => $booking->reserved_duration,
             'current_state' => $booking->current_state,
             'payment_status' => $booking->payment_status,
+            'bill_id' => $booking->bill_id,
             'employee_id' => $booking->employee->id,
             'employee_name' => $booking->employee->calling_name,
             'service_id' => $booking->service->id,

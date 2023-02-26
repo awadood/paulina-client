@@ -10,6 +10,7 @@ use App\Models\BookingState;
 use App\Models\PaymentStatus;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Arr;
 use Paulina\Booking\Http\Requests\BookingRequest;
 use Paulina\Booking\Http\Requests\PaymentStatusRequest;
 use Paulina\Booking\Http\Requests\ResourceChangeRequest;
@@ -65,15 +66,27 @@ class BookingController extends Controller
      */
     public function store(BookingRequest $request): JsonResponse
     {
-        $data = $request->validated();
         $user = auth()->user();
-        $customer = $this->customerRepository->find($data['customer_id']);
-        $data['customer_name'] = $customer->name;
-        $data['contact_number'] = $customer->contact_number;
+        $data = $request->validated();
         $data['payment_status'] = $data['payment_status'] ?? PaymentStatus::UNPAID;
         $data['current_state'] = $data['current_state'] ?? BookingState::SCHEDULED;
         $data['user_id'] = $user->id;
         $data['client_id'] = session('client_id');
+
+        $customer = null;
+        if (Arr::has($data, 'customer_id')) {
+            $customer = $this->customerRepository->find($data['customer_id']);
+        } else {
+            $customer = $this->customerRepository->create([
+                'name' => $data['customer_name'],
+                'contact_number' => $data['contact_number'],
+                'client_id' => $data['client_id'],
+            ]);
+        }
+
+        $data['customer_id'] = $customer->id;
+        $data['customer_name'] = $customer->name;
+        $data['contact_number'] = $customer->contact_number;
 
         $booking = $this->repository->create($data);
         $booking = fractal()->item($booking)->transformWith(new BookingTransformer())->toArray();
