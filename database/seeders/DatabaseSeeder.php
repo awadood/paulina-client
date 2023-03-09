@@ -34,5 +34,6 @@ class DatabaseSeeder extends Seeder
         $this->call(CEPSSeeder::class); //it does not work if it is not invoked in the last.
         $this->call(DiscountSeeder::class);
         $this->call(BookingSeeder::class);
+        $this->call(PromotionSeeder::class);
     }
 }

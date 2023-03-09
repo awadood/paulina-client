@@ -547,13 +547,16 @@ return new class extends Migration
             $table->timestamp('from_date');
             $table->timestamp('to_date');
             $table->smallInteger('uses_per_customer')->default(0);
-            $table->boolean('active')->default(false);
             $table->text('rules_serialized');
             $table->smallInteger('sort_order')->default(0);
             $table->smallInteger('times_used')->default(0);
             $table->smallInteger('uses_per_coupon')->default(0); //no use as of now.
+            $table->boolean('active')->default(false);
+            $table->string('status');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
+
+            $table->index('client_id');
 
             $table->foreign('client_id')->references('id')->on('clients');
         });
