@@ -18,14 +18,21 @@ use Paulina\Booking\Repository\Contracts\IBillRepository;
 class BookingServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IBookingRepository::class => BookingRepository::class,
+        IBillRepository::class => BillRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IBookingRepository::class, BookingRepository::class);
-        $this->app->bind(IBillRepository::class, BillRepository::class);
     }
 
     /**

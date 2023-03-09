@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Repository;
@@ -20,13 +21,11 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
      */
     public function getCoreConfigData(int $clientId): array
     {
-        $result = DB::select(
-            DB::raw("
-                select cc.code, cc.label, cc.default_value, ccd.config_value
-                from core_config cc
-                left join core_config_data ccd on cc.code = ccd.core_config_code and ccd.client_id = $clientId
-            ")->getValue()
-        );
+        $result = DB::select("
+            select cc.code, cc.label, cc.default_value, ccd.config_value
+            from core_config cc
+            left join core_config_data ccd on cc.code = ccd.core_config_code and ccd.client_id = $clientId
+        ");
 
         $coreConfigData = [];
         foreach ($result as $coreConfig) {

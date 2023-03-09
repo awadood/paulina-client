@@ -22,6 +22,7 @@ class ItemStatusTransformer extends TransformerAbstract
     {
         return [
             'id' => $itemStatus->id,
+            'name' => $itemStatus->product->name,
             'in_stock' => $itemStatus->in_stock,
             'low_stock' => $itemStatus->low_stock,
             'cost_price' => $itemStatus->cost_price,
