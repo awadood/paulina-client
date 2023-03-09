@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Promotion\Http\Controllers;
@@ -43,6 +44,7 @@ class PromotionController extends Controller
      */
     public function store(): JsonResponse
     {
+        // TODO implement creation of promotions
         $data = $this->validatedData();
         $data['client_id'] = session('client_id');
         $data['active'] = true;
