@@ -37,7 +37,7 @@ class PromotionFactory extends Factory
             'from_date' => $from->subDay($this->faker->randomDigit() + 1)->toDateString(),
             'to_date' => $from->addDay($this->faker->randomDigit() + 7)->toDateString(),
             'uses_per_customer' => 0,
-            'rules_serialized' => 'rules will be here',
+            'rules_serialized' => serialize([]),
             'sort_order' => 0,
             'times_used' => 0,
             'uses_per_coupon' => 0,

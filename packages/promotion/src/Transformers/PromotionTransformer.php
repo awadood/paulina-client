@@ -6,6 +6,7 @@ namespace Paulina\Promotion\Transformers;
 
 use App\Models\Promotion;
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use League\Fractal\TransformerAbstract;
 
 /**
@@ -28,11 +29,11 @@ class PromotionTransformer extends TransformerAbstract
             'to_date' => (new Carbon($promotion->to_date))->toDateString(),
             'uses_per_customer' => $promotion->uses_per_customer,
             'active' => $promotion->active,
-            'rules_serialized' => $promotion->rules_serialized, //unserialize($promotion->rules_serialized),
+            'rules_serialized' => unserialize($promotion->rules_serialized),
             'sort_order' => $promotion->sort_order,
             'times_used' => $promotion->times_used,
             'uses_per_coupon' => $promotion->uses_per_coupon,
-            'status' => $promotion->status,
+            'status' => Str::title($promotion->status),
         ];
     }
 }
