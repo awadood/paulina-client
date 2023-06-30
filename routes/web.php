@@ -25,11 +25,6 @@ Route::post('/register/user', [\App\Http\Controllers\UserController::class, 'reg
 |
 */
 
-Route::middleware(['web', 'auth'])->group(function () {
-    Route::get('/user/profile', [\App\Http\Controllers\UserController::class, 'profile']);
-    Route::get('/user/data', [\App\Http\Controllers\UserController::class, 'userData']);
-});
-
 /*
 |--------------------------------------------------------------------------
 | System Settings Routes

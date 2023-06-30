@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:api')->get('/user', function (Request $request) {
-    return $request->user();
+Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/user/profile', [\App\Http\Controllers\UserController::class, 'profile']);
+    Route::get('/user/data', [\App\Http\Controllers\UserController::class, 'userData']);
 });

@@ -12,6 +12,7 @@
         "guzzlehttp/guzzle": "^7.2",
         "laravel/fortify": "^1.10",
         "laravel/framework": "^10.0",
+        "laravel/sanctum": "^3.2",
         "laravel/telescope": "^4.14",
         "lezhnev74/pasvl": "^1.0",
         "spatie/laravel-activitylog": "^4.4",
