@@ -103,9 +103,12 @@ return new class extends Migration
         Schema::create('service_groups', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
+            $table->boolean('default')->default(false);
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
+
+            $table->index('client_id');
 
             $table->unique(['client_id', 'name']);
 
