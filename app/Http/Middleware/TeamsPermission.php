@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Http\Middleware;
@@ -23,12 +24,6 @@ class TeamsPermission
             // session value set on login
             app(PermissionRegistrar::class)->setPermissionsTeamId($user->client_id ?? 0);
         }
-
-        // other custom ways to get team_id
-        /*if(!empty(auth('api')->user())){
-            // `getTeamIdFromToken()` example of custom method for getting the set team_id
-            app(\Spatie\Permission\PermissionRegistrar::class)->setPermissionsTeamId(auth('api')->user()->getTeamIdFromToken());
-        }*/
 
         return $next($request);
     }

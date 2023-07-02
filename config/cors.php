@@ -16,11 +16,10 @@ return [
     */
 
     'paths' => ['api/*', 'login', 'logout', 'sanctum/csrf-cookie'],
-    // 'paths' => ['api/*', 'sanctum/csrf-cookie', '*'],
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => [env('FRONTEND_URL', 'http://paulina:3001')],
 
     'allowed_origins_patterns' => [],
 
