@@ -43,7 +43,7 @@ class BookingServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+        Route::middleware(['api'])->prefix('api')->group(function () {
             $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
         });
     }
