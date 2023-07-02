@@ -2,6 +2,7 @@
 
 namespace Paulina\Survey\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 class SurveyServiceProvider extends ServiceProvider
@@ -23,6 +24,8 @@ class SurveyServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
+        });
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Models\PersonalAccessToken;
 use App\Repository\ClientRepository;
 use App\Repository\Contracts\IClientRepository;
 use App\Repository\Contracts\ICoreConfigDataRepository;
@@ -11,7 +12,7 @@ use App\Repository\Contracts\ILegalDateRepository;
 use App\Repository\CoreConfigDataRepository;
 use App\Repository\LegalDateRepository;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
+use Laravel\Sanctum\Sanctum;
 
 /**
  * Class AppServiceProvider
@@ -32,7 +33,6 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ILegalDateRepository::class, LegalDateRepository::class);
 
         if ($this->app->environment('local')) {
-            $this->app->register(LaravelTelescopeServiceProvider::class);
             $this->app->register(TelescopeServiceProvider::class);
         }
     }
@@ -44,6 +44,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
     }
 }

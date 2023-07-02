@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Accounts\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -29,6 +31,8 @@ class AccountsServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
+        });
     }
 }

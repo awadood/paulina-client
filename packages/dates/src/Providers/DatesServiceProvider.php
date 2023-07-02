@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Dates\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Paulina\Dates\Repository\Contracts\IDateTypeRepository;
 use Paulina\Dates\Repository\DateTypeRepository;
@@ -31,6 +33,8 @@ class DatesServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
+        });
     }
 }

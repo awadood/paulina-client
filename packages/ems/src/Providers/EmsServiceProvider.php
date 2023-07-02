@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Paulina\Ems\Repository\AllowanceRepository;
 use Paulina\Ems\Repository\BonusRepository;
@@ -67,6 +69,8 @@ class EmsServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
+        });
     }
 }

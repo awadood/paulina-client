@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\User\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
 use Paulina\User\Repository\Contracts\IRoleRepository;
 use Paulina\User\Repository\Contracts\IUserRepository;
@@ -34,6 +36,8 @@ class UserProvider extends BaseServiceProvider
      */
     public function boot()
     {
-        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
+        });
     }
 }

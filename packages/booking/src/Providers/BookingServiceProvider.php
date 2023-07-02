@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Paulina\Booking\Repository\BookingRepository;
 use Paulina\Booking\Repository\BillRepository;
@@ -42,6 +43,8 @@ class BookingServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
+        });
     }
 }

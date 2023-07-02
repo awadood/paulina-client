@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Schedule\Providers;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Paulina\Schedule\Repository\Contracts\IWorkScheduleRepository;
 use Paulina\Schedule\Repository\WorkScheduleRepository;
@@ -31,6 +33,8 @@ class ScheduleServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        $this->loadRoutesFrom(__DIR__ . '/../../routes/web.php');
+        Route::middleware(['auth:sanctum'])->prefix('api')->group(function () {
+            $this->loadRoutesFrom(__DIR__ . '/../../routes/api.php');
+        });
     }
 }
