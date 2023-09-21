@@ -17,13 +17,21 @@ use Paulina\Expense\Repository\ExpenseRepository;
 class ExpenseServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IExpenseRepository::class => ExpenseRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IExpenseRepository::class, ExpenseRepository::class);
+        //
     }
 
     /**

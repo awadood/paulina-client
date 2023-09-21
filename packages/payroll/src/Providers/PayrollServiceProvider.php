@@ -23,16 +23,24 @@ use Paulina\Payroll\Repository\SalaryIncrementRepository;
 class PayrollServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        ISalaryAllowanceRepository::class => SalaryAllowanceRepository::class,
+        ISalaryBonusRepository::class => SalaryBonusRepository::class,
+        ISalaryDeductionRepository::class => SalaryDeductionRepository::class,
+        ISalaryIncrementRepository::class => SalaryIncrementRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(ISalaryAllowanceRepository::class, SalaryAllowanceRepository::class);
-        $this->app->bind(ISalaryBonusRepository::class, SalaryBonusRepository::class);
-        $this->app->bind(ISalaryDeductionRepository::class, SalaryDeductionRepository::class);
-        $this->app->bind(ISalaryIncrementRepository::class, SalaryIncrementRepository::class);
+        //
     }
 
     /**

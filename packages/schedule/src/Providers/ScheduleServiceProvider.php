@@ -17,13 +17,21 @@ use Paulina\Schedule\Repository\WorkScheduleRepository;
 class ScheduleServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IWorkScheduleRepository::class => WorkScheduleRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IWorkScheduleRepository::class, WorkScheduleRepository::class);
+        //
     }
 
     /**

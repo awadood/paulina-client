@@ -19,14 +19,22 @@ use Paulina\Marketing\Repository\ProjectRepository;
 class MarketingServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IMarketingDateRepository::class => MarketingDateRepository::class,
+        IProjectRepository::class => ProjectRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IMarketingDateRepository::class, MarketingDateRepository::class);
-        $this->app->bind(IProjectRepository::class, ProjectRepository::class);
+        //
     }
 
     /**

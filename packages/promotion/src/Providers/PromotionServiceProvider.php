@@ -19,6 +19,15 @@ use Paulina\Promotion\Repository\PromotionRepository;
 class PromotionServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        ICouponRepository::class => CouponRepository::class,
+        IPromotionRepository::class => PromotionRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
@@ -26,9 +35,6 @@ class PromotionServiceProvider extends ServiceProvider
     public function register()
     {
         $this->mergeConfigFrom(__DIR__ . '/../../config/promotion.php', 'promotion');
-
-        $this->app->bind(ICouponRepository::class, CouponRepository::class);
-        $this->app->bind(IPromotionRepository::class, PromotionRepository::class);
     }
 
     /**

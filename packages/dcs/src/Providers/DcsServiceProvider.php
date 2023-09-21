@@ -17,13 +17,21 @@ use Paulina\Dcs\Repository\DocTypeRepository;
 class DcsServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IDocTypeRepository::class => DocTypeRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IDocTypeRepository::class, DocTypeRepository::class);
+        //
     }
 
     /**

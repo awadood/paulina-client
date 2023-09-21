@@ -17,13 +17,21 @@ use Paulina\Dates\Repository\DateTypeRepository;
 class DatesServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IDateTypeRepository::class => DateTypeRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IDateTypeRepository::class, DateTypeRepository::class);
+        //
     }
 
     /**

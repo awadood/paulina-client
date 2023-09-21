@@ -19,14 +19,22 @@ use Paulina\User\Repository\UserRepository;
 class UserProvider extends BaseServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IUserRepository::class => UserRepository::class,
+        IRoleRepository::class => RoleRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IUserRepository::class, UserRepository::class);
-        $this->app->bind(IRoleRepository::class, RoleRepository::class);
+        //
     }
 
     /**

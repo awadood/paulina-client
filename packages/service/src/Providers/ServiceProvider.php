@@ -19,14 +19,22 @@ use Paulina\Service\Repository\ServiceRepository;
 class ServiceProvider extends BaseServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IServiceGroupRepository::class => ServiceGroupRepository::class,
+        IServiceRepository::class => ServiceRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IServiceGroupRepository::class, ServiceGroupRepository::class);
-        $this->app->bind(IServiceRepository::class, ServiceRepository::class);
+        //
     }
 
     /**

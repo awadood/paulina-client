@@ -23,16 +23,24 @@ use Paulina\Product\Repository\StockRepository;
 class ProductServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IProductGroupRepository::class => ProductGroupRepository::class,
+        IProductRepository::class => ProductRepository::class,
+        IStockItemRepository::class => StockItemRepository::class,
+        IStockRepository::class => StockRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IProductGroupRepository::class, ProductGroupRepository::class);
-        $this->app->bind(IProductRepository::class, ProductRepository::class);
-        $this->app->bind(IStockItemRepository::class, StockItemRepository::class);
-        $this->app->bind(IStockRepository::class, StockRepository::class);
+        //
     }
 
     /**

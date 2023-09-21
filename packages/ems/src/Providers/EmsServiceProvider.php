@@ -41,25 +41,33 @@ use Paulina\Ems\Repository\LeaveRepository;
 class EmsServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IAllowanceRepository::class => AllowanceRepository::class,
+        IBonusRepository::class => BonusRepository::class,
+        IDeductionRepository::class => DeductionRepository::class,
+        IDepartmentRepository::class => DepartmentRepository::class,
+        IDependantRepository::class => DependantRepository::class,
+        IDesignationRepository::class => DesignationRepository::class,
+        IEducationLevelRepository::class => EducationLevelRepository::class,
+        IEmployeeDateRepository::class => EmployeeDateRepository::class,
+        IEmployeeLeaveRepository::class => EmployeeLeaveRepository::class,
+        IEmployeeRepository::class => EmployeeRepository::class,
+        IGratuityDemandRepository::class => GratuityDemandRepository::class,
+        IIncrementRepository::class => IncrementRepository::class,
+        ILeaveRepository::class => LeaveRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IAllowanceRepository::class, AllowanceRepository::class);
-        $this->app->bind(IBonusRepository::class, BonusRepository::class);
-        $this->app->bind(IDeductionRepository::class, DeductionRepository::class);
-        $this->app->bind(IDepartmentRepository::class, DepartmentRepository::class);
-        $this->app->bind(IDependantRepository::class, DependantRepository::class);
-        $this->app->bind(IDesignationRepository::class, DesignationRepository::class);
-        $this->app->bind(IEducationLevelRepository::class, EducationLevelRepository::class);
-        $this->app->bind(IEmployeeDateRepository::class, EmployeeDateRepository::class);
-        $this->app->bind(IEmployeeLeaveRepository::class, EmployeeLeaveRepository::class);
-        $this->app->bind(IEmployeeRepository::class, EmployeeRepository::class);
-        $this->app->bind(IGratuityDemandRepository::class, GratuityDemandRepository::class);
-        $this->app->bind(IIncrementRepository::class, IncrementRepository::class);
-        $this->app->bind(ILeaveRepository::class, LeaveRepository::class);
+        //
     }
 
     /**

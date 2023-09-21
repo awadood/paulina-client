@@ -17,13 +17,21 @@ use Paulina\Discount\Repository\DiscountRepository;
 class DiscountServiceProvider extends ServiceProvider
 {
     /**
+     * All of the container bindings that should be registered.
+     *
+     */
+    public array $bindings = [
+        IDiscountRepository::class => DiscountRepository::class,
+    ];
+
+    /**
      * Register any application services.
      *
      * @return void
      */
     public function register()
     {
-        $this->app->bind(IDiscountRepository::class, DiscountRepository::class);
+        //
     }
 
     /**
