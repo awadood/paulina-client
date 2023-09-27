@@ -78,30 +78,13 @@ If the sold items matches any of the following rule(s)
 ```
 If the sold items matches any of the following rule(s)
     |
-    |- If __ANY__    X
-    |   |
-    |   Add Condition
-    |
-    |- Then apply discount(s)
-    |   |
-    |   Add Discount
-    |
-    |- DELETE RULE
-    |
-    |
-    + Add Rule
-```
-
-```
-If the sold items matches any of the following rule(s)
-    |
     |- If __ANY__ of the conditions are __TRUE__    X
     |   |
     |   |- If __TYPE__    X
     |   |
     |   Add Condition
     |
-    |- Then apply discount(s)
+    |- Apply discount(s)
     |   |
     |   Add Discount
     |
@@ -120,7 +103,7 @@ If the sold items matches any of the following rule(s)
     |   |
     |   Add Condition
     |
-    |- Then apply discount(s)
+    |- Apply discount(s)
     |   |
     |   Add Discount
     |
@@ -137,53 +120,9 @@ If the sold items matches any of the following rule(s)
     |   |
     |   |- If __TYPE__ __OPERATOR__ __MULTISELECT|SINGLESELECT__    X
     |   |
-    |   |- If __TYPE__
-    |   |
     |   Add Condition
     |
-    |- Then apply discount(s)
-    |   |
-    |   Add Discount
-    |
-    |- DELETE RULE
-    |
-    |
-    + Add Rule
-```
-
-```
-If the sold items matches any of the following rule(s)
-    |
-    |- If __ANY__ of the conditions are __TRUE__    X
-    |   |
-    |   |- If __TYPE__ __OPERATOR__ __MULTISELECT|SINGLESELECT__    X
-    |   |
-    |   |- If __TYPE__ __OPERATOR__ __MULTISELECT|SINGLESELECT__    X
-    |   |
-    |   Add Condition
-    |
-    |- Then apply discount(s)
-    |   |
-    |   Add Discount
-    |
-    |- DELETE RULE
-    |
-    |
-    + Add Rule
-```
-
-```
-If the sold items matches any of the following rule(s)
-    |
-    |- If __ANY__ of the conditions are __TRUE__    X
-    |   |
-    |   |- If __TYPE__ __OPERATOR__ __MULTISELECT|SINGLESELECT__    X
-    |   |
-    |   |- If __TYPE__ __OPERATOR__ __MULTISELECT|SINGLESELECT__    X
-    |   |
-    |   Add Condition
-    |
-    |- Then apply discount(s)
+    |- Apply discount(s)
     |   |
     |   |- __TYPE__ of __VALUE__ on __SERVICE__ _________________
     |   |
@@ -206,7 +145,7 @@ If the sold items matches any of the following rule(s)
     |   |
     |   Add Condition
     |
-    |- Then apply discount(s)
+    |- Apply discount(s)
     |   |
     |   |- __TYPE__ of __VALUE__ on __SERVICE__ _________________
     |   |
@@ -218,63 +157,6 @@ If the sold items matches any of the following rule(s)
     |
     |
     + Add Rule
-```
-
-```
-If the sold items matches any of the following rule(s)
-|
-|
-|- If ANY of these conditions are TRUE
-| |
-| |
-| |
-| |
-| |
-| +
-|
-|
-|- Apply the discount(s)
-| |
-| |-
-| |
-| |
-| |
-| |
-| +
-|
-|
-| + Add Rule
-```
-
-```
-If the sold items matches any of the following rule(s)
-| +
-| If ANY of these conditions are TRUE
-|
-| If SERVICE _is_ S1
-|
-| If SERVICE _is one of_ S2, S3
-|
-| If CUSTOMER _belongs to_ GENERAL GROUP
-|
-| If ALL of these conditions are TRUE
-|
-| If SERVICE _is one of_ the services of GROUP
-|
-| If PRODUCT _belongs to_ GROUP
-
-        Apply Action
-        Apply dicount on S1, S2, S3, S4
-
-
-    If SERVICE *is one of* the services of GROUP
-
-        Apply Action
-
-
-    If PRODUCT *belongs to* GROUP
-        Apply Action
-
 ```
 
 #### SAMPLE PROMOTIONS
@@ -441,8 +323,4 @@ $promotionRules = [
         ],
     ],
 ];
-```
-
-```
-
 ```
