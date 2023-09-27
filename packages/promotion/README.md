@@ -195,7 +195,7 @@ If the sold items matches any of the following rule(s)
     + Add Rule
 ```
 
-````
+```
 If the sold items matches any of the following rule(s)
     |
     |- If __ANY__ of the conditions are __TRUE__    X
@@ -217,10 +217,10 @@ If the sold items matches any of the following rule(s)
     |- DELETE RULE
     |
     |
-   ``` + Add Rule
+    + Add Rule
+```
 
-````
-
+```
 If the sold items matches any of the following rule(s)
 |
 |
@@ -235,27 +235,25 @@ If the sold items matches any of the following rule(s)
 |
 |- Apply the discount(s)
 | |
-| |-  
- | |
+| |-
 | |
 | |
 | |
-| +  
- |
+| |
+| +
+|
 |
 | + Add Rule
-
 ```
 
 ```
-
 If the sold items matches any of the following rule(s)
 | +
-If ANY of these conditions are TRUE
-|  
- | If SERVICE _is_ S1
-|  
- | If SERVICE _is one of_ S2, S3
+| If ANY of these conditions are TRUE
+|
+| If SERVICE _is_ S1
+|
+| If SERVICE _is one of_ S2, S3
 |
 | If CUSTOMER _belongs to_ GENERAL GROUP
 |
@@ -279,12 +277,11 @@ If ANY of these conditions are TRUE
 
 ```
 
-
 #### SAMPLE PROMOTIONS
 
 50% off on billiage
-```
 
+```
 If the sold items matches any of the following rule(s)
 |
 |- If **ANY** of the conditions are **TRUE** X
@@ -306,8 +303,7 @@ If the sold items matches any of the following rule(s)
 |- DELETE RULE
 |
 | + Add Rule
-
-````
+```
 
 ## Promotion Rules
 
@@ -445,4 +441,8 @@ $promotionRules = [
         ],
     ],
 ];
-````
+```
+
+```
+
+```
