@@ -62,6 +62,7 @@ class PromotionCriteriaRule implements ValidationRule
         $discounts = implode('|', [
             Constant::ACTION_DISCOUNT_TYPE_FIXED,
             Constant::ACTION_DISCOUNT_TYPE_PERCENTAGE,
+            Constant::ACTION_DISCOUNT_TYPE_NEW_PRICE,
         ]);
         $this->actionPattern = [
             'discount_type' => ":string :regexp('/^($discounts)$/')",
