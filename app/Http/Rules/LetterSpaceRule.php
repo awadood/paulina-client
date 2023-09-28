@@ -1,37 +1,31 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Http\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 /**
  * Class LetterSpaceRule
  * @package App\Http\Rules
  * @author Abdul Wadood
  */
-class LetterSpaceRule implements Rule
+class LetterSpaceRule implements ValidationRule
 {
     /**
      * Determine if the validation rule passes.
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
+     * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString $fail
+     * @return void
      */
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        return preg_match('/^[a-zA-Z .&-]*$/i', $value);
-    }
-
-    /**
-     * Get the validation error message.
-     * It uses the translation files for the message.
-     *
-     * @return string
-     */
-    public function message()
-    {
-        return trans('validation.letters_spaces');
+        if (!preg_match('/^[a-zA-Z .&-]*$/i', $value)) {
+            $fail(trans('validation.letters_spaces'));
+        }
     }
 }

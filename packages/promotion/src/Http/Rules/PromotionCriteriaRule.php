@@ -1,9 +1,11 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Promotion\Http\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Arr;
 use PASVL\Validation\Problems\ArrayFailedValidation;
 use PASVL\Validation\ValidatorBuilder;
@@ -24,10 +26,8 @@ use Paulina\Promotion\Util\Operator;
  * @package Paulina\Promotion\Rules
  * @author Abdul Wadood
  */
-class PromotionCriteriaRule implements Rule
+class PromotionCriteriaRule implements ValidationRule
 {
-    private string $message = '';
-
     private array $singleConditionPattern;
     private array $combineConditionPattern;
     private array $actionPattern;
@@ -82,31 +82,19 @@ class PromotionCriteriaRule implements Rule
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
-     * @throws \Illuminate\Contracts\Container\BindingResolutionException
+     * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString $fail
+     * @return void
      */
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         try {
             foreach ($value as $rule) {
                 $this->validateCondition($rule['conditions']);
                 $this->validateAction($rule['actions']);
             }
-            return true;
         } catch (ArrayFailedValidation $ex) {
-            $this->message = $ex->getMessage();
-            return false;
+            $fail($ex->getMessage());
         }
-    }
-
-    /**
-     * returns the error message for rules. no need for translation messages.
-     *
-     * @return string
-     */
-    public function message()
-    {
-        return $this->message;
     }
 
     /**

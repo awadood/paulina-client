@@ -4,25 +4,29 @@ declare(strict_types=1);
 
 namespace App\Http\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 /**
  * Class LetterSpaceNumRule
  * @package App\Http\Rules
  * @author Abdul Wadood
  */
-class LetterSpaceNumRule implements Rule
+class LetterSpaceNumRule implements ValidationRule
 {
     /**
      * Determine if the validation rule passes.
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
+     * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString $fail
+     * @return void
      */
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        return preg_match('/^[a-zA-Z0-9 .&%-]*$/i', $value);
+        if (!preg_match('/^[a-zA-Z0-9 .&%-]*$/i', $value)) {
+            $fail(trans('validation.letters_spaces_num'));
+        }
     }
 
     /**
@@ -33,6 +37,6 @@ class LetterSpaceNumRule implements Rule
      */
     public function message()
     {
-        return trans('validation.letters_spaces_num');
+        return;
     }
 }

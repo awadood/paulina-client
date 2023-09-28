@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace Paulina\Booking\Http\Rules;
 
-use Illuminate\Contracts\Validation\Rule;
+use Closure;
+use Illuminate\Contracts\Validation\ValidationRule;
 use PASVL\Validation\Problems\ArrayFailedValidation;
 use PASVL\Validation\ValidatorBuilder;
 
@@ -14,10 +15,8 @@ use PASVL\Validation\ValidatorBuilder;
  * @package Paulina\Booking\Http\Rules
  * @author Abdul Wadood
  */
-class ProductItemsRule implements Rule
+class ProductItemsRule implements ValidationRule
 {
-    private string $message = '';
-
     private array $pattern;
 
     public function __construct()
@@ -34,29 +33,18 @@ class ProductItemsRule implements Rule
     /**
      * Determine if the validation rule passes.
      *
-     * @param string $attribute
-     * @param mixed $value
-     * @return bool
+     * @param  string  $attribute
+     * @param  mixed  $value
+     * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString $fail
+     * @return void
      */
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         try {
             $builder = ValidatorBuilder::forArray($this->pattern);
             $builder->build()->validate($value);
-            return true;
         } catch (ArrayFailedValidation $ex) {
-            $this->message = $ex->getMessage();
+            $fail($ex->getMessage());
         }
-        return false;
-    }
-
-    /**
-     * returns the error message for rules. no need for translation messages.
-     *
-     * @return string
-     */
-    public function message()
-    {
-        return $this->message;
     }
 }

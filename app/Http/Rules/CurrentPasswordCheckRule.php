@@ -1,37 +1,32 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Http\Rules;
 
+use Closure;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Contracts\Validation\Rule;
+use Illuminate\Contracts\Validation\ValidationRule;
 
 /**
  * Class CurrentPasswordCheckRule
  * @package App\Http\Rules
  * @author Abdul Wadood
  */
-class CurrentPasswordCheckRule implements Rule
+class CurrentPasswordCheckRule implements ValidationRule
 {
     /**
      * Determine if the validation rule passes.
      *
      * @param  string  $attribute
      * @param  mixed  $value
-     * @return bool
+     * @param  \Closure(string): \Illuminate\Translation\PotentiallyTranslatedString $fail
+     * @return void
      */
-    public function passes($attribute, $value)
+    public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        return Hash::check($value, auth()->user()->password);
-    }
-
-    /**
-     * Get the validation error message.
-     *
-     * @return string
-     */
-    public function message()
-    {
-        return __('The current password field does not match your password');
+        if (!Hash::check($value, auth()->user()->password)) {
+            $fail(__('The current password field does not match your password'));
+        }
     }
 }
