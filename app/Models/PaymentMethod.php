@@ -16,6 +16,7 @@ class PaymentMethod extends AbstractModel
     public const CREDIT_CARD = 'CREDIT_CARD';
     public const DEBIT_CARD = 'DEBIT_CARD';
     public const JOURNAL_VOUCHER = 'JOURNAL_VOUCHER';
+    public const TRANSFER = 'TRANSFER';
 
     protected $fillable = ['code', 'name'];
 

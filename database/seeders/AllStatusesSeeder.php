@@ -69,6 +69,7 @@ class AllStatusesSeeder extends Seeder
             ['code' => PaymentMethod::CREDIT_CARD, 'name' => 'Credit Card'],
             ['code' => PaymentMethod::DEBIT_CARD, 'name' => 'Debit Card'],
             ['code' => PaymentMethod::JOURNAL_VOUCHER, 'name' => 'Journal Voucher'],
+            ['code' => PaymentMethod::TRANSFER, 'name' => 'Online Transfer'],
         ]);
 
         SurveyQuestionType::truncate();
