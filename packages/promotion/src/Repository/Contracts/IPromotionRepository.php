@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Promotion\Repository\Contracts;
@@ -24,4 +25,14 @@ interface IPromotionRepository extends IBaseRepository
      * @param array $data
      */
     public function update(Promotion $promotion, array $data): void;
+
+    /**
+     * creates a promotion along with the default status. If end date has
+     * passed then the promotion status is COMPLETED
+     *
+     * @param int $clientId
+     * @param array $data
+     * @return \App\Models\Promotion
+     */
+    public function createPromotion(int $clientId, array $data): Promotion;
 }

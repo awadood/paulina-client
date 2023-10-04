@@ -44,16 +44,9 @@ class PromotionController extends Controller
      */
     public function store(): JsonResponse
     {
-        // TODO implement creation of promotions
-        $data = $this->validatedData();
-        $data['client_id'] = session('client_id');
-        $data['active'] = true;
-        $data['rules_serialized'] = serialize($data['rules_serialized']);
+        $promotion = $this->repository->createPromotion((int) session('client_id'), $this->validatedData());
 
-        $promotion = $this->repository->create($data);
-        $promotion = fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray();
-
-        return response()->json($promotion, 201);
+        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray(), 201);
     }
 
     /**
@@ -103,10 +96,10 @@ class PromotionController extends Controller
         $rules = [
             'description' => ['required', 'string'],
             'from_date' => ['required', 'date', 'date_format:Y-m-d H:i:s'],
-            'to_date' => ['required', 'date', 'date_format:Y-m-d H:i:s'],
+            'to_date' => ['required', 'date', 'date_format:Y-m-d H:i:s', 'after:from_date'],
             'uses_per_customer' => ['integer'],
             'sort_order' => ['integer'],
-            'rules_serialized' => ['required', new PromotionCriteriaRule()],
+            'rules' => ['required', new PromotionCriteriaRule()],
         ];
         return request()->validate($rules);
     }

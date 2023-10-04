@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -20,11 +21,12 @@ class Promotion extends AbstractLogModel
         'from_date',
         'to_date',
         'uses_per_customer',
-        'active',
         'rules_serialized',
         'sort_order',
         'times_used',
         'uses_per_coupon',
+        'active',
+        'status',
         'client_id',
     ];
 
