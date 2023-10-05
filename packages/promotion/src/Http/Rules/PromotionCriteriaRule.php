@@ -28,19 +28,43 @@ use Paulina\Promotion\Util\Operator;
  */
 class PromotionCriteriaRule implements ValidationRule
 {
-    private array $singleConditionPattern;
+    private array $rulesPattern;
     private array $combineConditionPattern;
+    private array $singleConditionPattern;
     private array $actionPattern;
 
     public function __construct()
     {
+        $this->rulesPattern = [
+            '!' => ['conditions' => ':any', 'actions' => ['!' => ':any', '*' => ':any']],
+            '*' => ['conditions' => ':any', 'actions' => ['!' => ':any', '*' => ':any']],
+        ];
+
+        $discounts = implode('|', [
+            Constant::ACTION_DISCOUNT_TYPE_FIXED,
+            Constant::ACTION_DISCOUNT_TYPE_PERCENTAGE,
+            Constant::ACTION_DISCOUNT_TYPE_NEW_PRICE,
+        ]);
+        $this->actionPattern = [
+            'discount_type' => ":string :regexp('/^($discounts)$/')",
+            'discount_value' => ':number :positive',
+            ':exact("products") or :exact("services")' => [
+                'groups?' => [
+                    '!' => ':number :int :positive',
+                    '*' => ':number :int :positive',
+                ],
+                '!' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
+                '*' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
+            ],
+        ];
+
         $aggregators = implode('|', [Constant::AGGREGATOR_ALL, Constant::AGGREGATOR_ANY]);
         $aggregatorRegex = '/^(' . $aggregators . ')$/';
         $this->combineConditionPattern = [
             'type' => ":string :regexp('/^(" . Constant::CONDITION_COMBINE . ")$/')",
             'aggregator' => ":string :regexp('$aggregatorRegex')",
             'value' => ':bool',
-            'conditions?' => ['*' => ':any'],
+            'conditions?' => ['!' => ':any', '*' => ':any'],
         ];
 
         $conditions = implode('|', [
@@ -55,24 +79,7 @@ class PromotionCriteriaRule implements ValidationRule
             'type' => ":string :regexp('$typeRegex')",
             'operator' => ":string :regexp('$operatorRegex')",
             'value' => [
-                '*' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
-            ],
-        ];
-
-        $discounts = implode('|', [
-            Constant::ACTION_DISCOUNT_TYPE_FIXED,
-            Constant::ACTION_DISCOUNT_TYPE_PERCENTAGE,
-            Constant::ACTION_DISCOUNT_TYPE_NEW_PRICE,
-        ]);
-        $this->actionPattern = [
-            'discount_type' => ":string :regexp('/^($discounts)$/')",
-            'discount_value' => ':number :positive',
-            'products?' => [
-                'groups?' => ['*' => ':number :int :positive'],
-                '*' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
-            ],
-            'services?' => [
-                'groups?' => ['*' => ':number :int :positive'],
+                '!' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
                 '*' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
             ],
         ];
@@ -89,13 +96,27 @@ class PromotionCriteriaRule implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         try {
+            $this->validateRules($value);
+
             foreach ($value as $rule) {
-                $this->validateCondition($rule['conditions']);
                 $this->validateAction($rule['actions']);
+                $this->validateCondition($rule['conditions']);
             }
         } catch (ArrayFailedValidation $ex) {
-            $fail($ex->getMessage());
+            $fail(trans('validation.promotion_rules'));
         }
+    }
+
+    /**
+     * validates the array of rules as per the set pattern.
+     *
+     * @param array $conditions
+     * @throws \PASVL\Validation\Problems\ArrayFailedValidation
+     */
+    private function validateRules(array $rules): void
+    {
+        $builderRules = ValidatorBuilder::forArray($this->rulesPattern);
+        $builderRules->build()->validate($rules);
     }
 
     /**

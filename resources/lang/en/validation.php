@@ -146,6 +146,7 @@ return [
     'work_hours_day_based' => 'Working hours for the selected day are already set. Consider updating them!',
     'work_hours_default_change' => 'You can only change name and work hours for the default working hours.',
     'work_hours_not_set' => 'Default working hours are not set.',
+    'promotion_rules' => 'Incomplete rule info. Each rule must be input completely',
 
     /*
     |--------------------------------------------------------------------------

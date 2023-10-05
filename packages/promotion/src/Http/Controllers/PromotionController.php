@@ -99,7 +99,7 @@ class PromotionController extends Controller
             'to_date' => ['required', 'date', 'date_format:Y-m-d H:i:s', 'after:from_date'],
             'uses_per_customer' => ['integer'],
             'sort_order' => ['integer'],
-            'rules' => ['required', new PromotionCriteriaRule()],
+            'rules' => [new PromotionCriteriaRule()],
         ];
         return request()->validate($rules);
     }
