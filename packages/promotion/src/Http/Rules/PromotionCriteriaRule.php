@@ -48,13 +48,16 @@ class PromotionCriteriaRule implements ValidationRule
         $this->actionPattern = [
             'discount_type' => ":string :regexp('/^($discounts)$/')",
             'discount_value' => ':number :positive',
+            'on' => ':exact("products") or :exact("services")',
             ':exact("products") or :exact("services")' => [
-                'groups?' => [
+                'group_ids?' => [
                     '!' => ':number :int :positive',
                     '*' => ':number :int :positive',
                 ],
-                '!' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
-                '*' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
+                'ids?' => [
+                    '!' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
+                    '*' => ':number :int :positive or :string :regexp(\'/^(' . Constant::AGGREGATOR_ALL . ')$/\')',
+                ],
             ],
         ];
 
