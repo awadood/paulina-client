@@ -159,32 +159,46 @@ If the sold items matches any of the following rule(s)
     + Add Rule
 ```
 
-#### SAMPLE PROMOTIONS
+#### Sample Promotins
 
-50% off on billiage
+free hair cut and blow dry with every hair color
 
 ```
 If the sold items matches any of the following rule(s)
 |
-|- If **ANY** of the conditions are **TRUE** X
+|- If ALL of the conditions are TRUE
 | |
-| |- If **TYPE** **OPERATOR** **MULTISELECT|SINGLESELECT** X
+| |- If rule_condition_service belongs to Hair Color
 | |
-| |- If **TYPE** **OPERATOR** **MULTISELECT|SINGLESELECT** X
-| |
-| Add Condition
+| + Add Condition
 |
-|- Then apply discount(s)
+|- Apply discount(s)
 | |
-| |- **TYPE** of **VALUE** on **SERVICE** **\*\*\*\***\_**\*\*\*\***
+| |- As percentage of 100 on services All in Blow Dry, All in Hair Cut
 | |
-| |- **TYPE** of **VALUE** on **PRODUCT** **\*\*\*\***\_**\*\*\*\***
-| |
-| Add Discount
+| + Add Discount
 |
 |- DELETE RULE
+
++ Add Rule
+```
+
+50% off Billiage
+
+```
+If the sold items matches any of the following rule(s)
 |
-| + Add Rule
+| + Add Condition
+|
+|- Apply discount(s)
+| |
+| |- As percentage of 100 on services All in Blow Dry, All in Hair Cut
+| |
+| + Add Discount
+|
+|- DELETE RULE
+
++ Add Rule
 ```
 
 ## Promotion Rules
