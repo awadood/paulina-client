@@ -45,12 +45,12 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
         $end = new Carbon($data['to_date']);
         $today = new Carbon();
 
-        $data['status'] = $start->isBefore($today) ? PromotionStatus::SCHEDULED : PromotionStatus::ONGOING;
+        $data['status'] = $start->isBefore($today) ? PromotionStatus::ONGOING : PromotionStatus::SCHEDULED;
         if ($end->isBefore($today)) {
             $data['status'] = PromotionStatus::COMPLETED;
         }
         $data['client_id'] = $clientId;
-        $data['rules_serialized'] = serialize($data['rules']);
+        $data['rules_serialized'] = serialize($data['rules_serialized']);
         $data['active'] = true;
 
         return Promotion::create($data);
