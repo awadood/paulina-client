@@ -74,6 +74,19 @@ class PromotionController extends Controller
     }
 
     /**
+     * Stops the promotion by updating the status to STOPPED
+     *
+     * @param \App\Models\Promotion $promotion
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function stop(Promotion $promotion): JsonResponse
+    {
+        $this->repository->stop($promotion);
+
+        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray());
+    }
+
+    /**
      * Remove the specified resource from storage.
      *
      * @param \App\Models\Promotion $promotion

@@ -40,6 +40,14 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
     /**
      * @inheritDoc
      */
+    public function stop(Promotion $promotion): void
+    {
+        $promotion->update(['status' => PromotionStatus::STOPPED]);
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function createPromotion(int $clientId, array $data): Promotion
     {
         $start = new Carbon($data['from_date']);

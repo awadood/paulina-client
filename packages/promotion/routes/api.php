@@ -25,6 +25,8 @@ Route::get('/promotions/{promotion}', [PromotionController::class, 'show'])
     ->name(config('permission.route.client.promotion-show'));
 Route::put('/promotions/{promotion}', [PromotionController::class, 'update'])
     ->name(config('permission.route.client.promotion-update'));
+Route::patch('/promotions/{promotion}', [PromotionController::class, 'stop'])
+    ->name(config('permission.route.client.promotion-stop'));
 Route::delete('/promotions/{promotion}', [PromotionController::class, 'destroy'])
     ->name(config('permission.route.client.promotion-destroy'));
 

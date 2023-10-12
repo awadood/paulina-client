@@ -27,6 +27,13 @@ interface IPromotionRepository extends IBaseRepository
     public function update(Promotion $promotion, array $data): void;
 
     /**
+     * updates the promotion status to STOPPED
+     *
+     * @param \App\Models\Promotion $promotion
+     */
+    public function stop(Promotion $promotion): void;
+
+    /**
      * creates a promotion along with the default status. If end date has
      * passed then the promotion status is COMPLETED
      *
