@@ -59,7 +59,7 @@ class AllStatusesSeeder extends Seeder
             ['code' => PromotionStatus::SCHEDULED, 'name' => 'Scheduled'],
             ['code' => PromotionStatus::ONGOING, 'name' => 'Ongoing'],
             ['code' => PromotionStatus::COMPLETED, 'name' => 'Completed'],
-            ['code' => PromotionStatus::CANCELED, 'name' => 'Canceled'],
+            ['code' => PromotionStatus::STOPPED, 'name' => 'Stopped'],
         ]);
 
         PaymentMethod::truncate();

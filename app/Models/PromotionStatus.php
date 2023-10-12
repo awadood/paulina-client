@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -13,7 +14,7 @@ class PromotionStatus extends AbstractModel
     public const SCHEDULED = 'SCHEDULED';
     public const ONGOING = 'ONGOING';
     public const COMPLETED = 'COMPLETED';
-    public const CANCELED = 'CANCELED';
+    public const STOPPED = 'STOPPED';
 
     protected $fillable = ['code', 'name'];
 

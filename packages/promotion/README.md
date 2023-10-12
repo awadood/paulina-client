@@ -11,6 +11,15 @@ This package allows to manage a promotion and defines the criteria to apply a pr
 
 > If more than one rules are applicable on the sold items, it implies that the promotion is wrongly designed. Therefore, the first matching rule is always applied.
 
+## Promotion Status
+
+-   Scheduled
+-   Ongoing
+-   Completed
+-   Stopped
+
+## Rules Information
+
 The design of a promotion contains rules. Each rule is comprised of Conditions, Operators, Discount Types, Discount Options, and Actions.
 
 ### Conditions
@@ -40,7 +49,6 @@ The design of a promotion contains rules. Each rule is comprised of Conditions, 
 
 ### Discount Options
 
--   All items
 -   Services
 -   Products
 
@@ -166,21 +174,21 @@ free hair cut and blow dry with every hair color
 ```
 If the sold items matches any of the following rule(s)
 |
-|- If ALL of the conditions are TRUE
-| |
-| |- If rule_condition_service belongs to Hair Color
-| |
-| + Add Condition
+|- If **ALL** of the conditions are **TRUE**
+|   |
+|   |- If **rule_condition_service** **belongs to** **Hair Color**
+|   |
+|   Add Condition
 |
 |- Apply discount(s)
-| |
-| |- As percentage of 100 on services All in Blow Dry, All in Hair Cut
-| |
-| + Add Discount
+|   |
+|   |- As **percentage of 100 on services All in Blow Dry, All in Hair Cut
+|   |
+|   Add Discount
 |
 |- DELETE RULE
-
-+ Add Rule
+|
+Add Rule
 ```
 
 50% off Billiage
@@ -188,17 +196,17 @@ If the sold items matches any of the following rule(s)
 ```
 If the sold items matches any of the following rule(s)
 |
-| + Add Condition
+|   Add Condition
 |
 |- Apply discount(s)
-| |
-| |- As percentage of 100 on services All in Blow Dry, All in Hair Cut
-| |
-| + Add Discount
+|   |
+|   |- As percentage of 100 on services All in Blow Dry, All in Hair Cut
+|   |
+|   Add Discount
 |
 |- DELETE RULE
-
-+ Add Rule
+|
+Add Rule
 ```
 
 ## Promotion Rules
