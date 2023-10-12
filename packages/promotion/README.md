@@ -13,10 +13,12 @@ This package allows to manage a promotion and defines the criteria to apply a pr
 
 ## Promotion Status
 
--   Scheduled
--   Ongoing
--   Completed
--   Stopped
+| Status    | Description                                                                                                    |
+| --------- | -------------------------------------------------------------------------------------------------------------- |
+| Scheduled | if the start date is before today                                                                              |
+| Ongoing   | if the start date is after today                                                                               |
+| Completed | if the end date is before today                                                                                |
+| Stopped   | if user stops the promotion manually. In case of resumption, status is determined based on stard and end date. |
 
 ## Rules Information
 
