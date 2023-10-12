@@ -33,6 +33,7 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
      */
     public function update(Promotion $promotion, array $data): void
     {
+        $data['rules_serialized'] = serialize($data['rules_serialized']);
         $promotion->update($data);
     }
 

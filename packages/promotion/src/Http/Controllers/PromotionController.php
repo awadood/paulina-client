@@ -70,7 +70,7 @@ class PromotionController extends Controller
 
         $this->repository->update($promotion, $data);
 
-        return response()->json([], 204);
+        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray());
     }
 
     /**
@@ -81,7 +81,7 @@ class PromotionController extends Controller
      */
     public function destroy(Promotion $promotion): JsonResponse
     {
-        $this->repository->destroy($promotion->id);
+        $this->repository->disableIfNotDestroy($promotion->id);
 
         return response()->json([], 204);
     }
