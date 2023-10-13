@@ -7,6 +7,7 @@ namespace Paulina\Promotion\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\Promotion;
 use Illuminate\Http\JsonResponse;
+use Paulina\Promotion\Http\Requests\PatchUpdateRequest;
 use Paulina\Promotion\Repository\Contracts\IPromotionRepository;
 use Paulina\Promotion\Http\Rules\PromotionCriteriaRule;
 use Paulina\Promotion\Transformers\PromotionTransformer;
@@ -79,9 +80,10 @@ class PromotionController extends Controller
      * @param \App\Models\Promotion $promotion
      * @return \Illuminate\Http\JsonResponse
      */
-    public function stop(Promotion $promotion): JsonResponse
+    public function updatePatch(Promotion $promotion, PatchUpdateRequest $request): JsonResponse
     {
-        $this->repository->stop($promotion);
+        $data = $request->validated();
+        $this->repository->updatePatch($promotion, $data['patch'], $data);
 
         return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray());
     }

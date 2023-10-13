@@ -383,7 +383,6 @@ return [
             'promotion-show' => 'View Promotion',
             'promotion-update' => 'Update Promotion',
             'promotion-destroy' => 'Delete Promotion',
-            'promotion-stop' => 'Stop Promotion',
             'coupon-index' => 'List Coupons',
             'coupon-store' => 'Create Coupon',
             'coupon-show' => 'View Coupon',

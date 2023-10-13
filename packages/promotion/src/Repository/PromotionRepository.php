@@ -40,9 +40,28 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
     /**
      * @inheritDoc
      */
-    public function stop(Promotion $promotion): void
+    public function updatePatch(Promotion $promotion, string $patch, array $data): void
     {
-        $promotion->update(['status' => PromotionStatus::STOPPED]);
+        $columns = null;
+        $today = new Carbon();
+        switch ($patch) {
+            case 'renew':
+                $start = new Carbon($data['from_date']);
+                $end = new Carbon($data['to_date']);
+                $columns['status'] = $start->isBefore($today) ? PromotionStatus::ONGOING : PromotionStatus::SCHEDULED;
+                $columns['status'] = $end->isBefore($today) ? PromotionStatus::COMPLETED : $columns['status'];
+                $columns['from_date'] = $data['from_date'];
+                $columns['to_date'] = $data['to_date'];
+                break;
+            case 'start':
+                $columns['status'] = $promotion->end->isBefore($today) ? PromotionStatus::COMPLETED : PromotionStatus::ONGOING;
+                break;
+            case 'stop':
+                $columns = ['status' => PromotionStatus::STOPPED];
+                break;
+        }
+
+        $promotion->update($columns);
     }
 
     /**

@@ -30,8 +30,11 @@ interface IPromotionRepository extends IBaseRepository
      * updates the promotion status to STOPPED
      *
      * @param \App\Models\Promotion $promotion
+     * @param string $patch either renew, or start or stop
+     * @param array $data contains from_date and to_date if patch is renew, 
+     * otherwise it is considered void
      */
-    public function stop(Promotion $promotion): void;
+    public function updatePatch(Promotion $promotion, string $patch, array $data): void;
 
     /**
      * creates a promotion along with the default status. If end date has
