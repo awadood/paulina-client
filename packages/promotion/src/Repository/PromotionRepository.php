@@ -43,18 +43,19 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
     public function updatePatch(Promotion $promotion, string $patch, array $data): void
     {
         $columns = null;
-        $today = new Carbon();
+        $now = Carbon::now();
         switch ($patch) {
             case 'renew':
                 $start = new Carbon($data['from_date']);
                 $end = new Carbon($data['to_date']);
-                $columns['status'] = $start->isBefore($today) ? PromotionStatus::ONGOING : PromotionStatus::SCHEDULED;
-                $columns['status'] = $end->isBefore($today) ? PromotionStatus::COMPLETED : $columns['status'];
+                $columns['status'] = $start->isBefore($now) ? PromotionStatus::ONGOING : PromotionStatus::SCHEDULED;
+                $columns['status'] = $end->isBefore($now) ? PromotionStatus::COMPLETED : $columns['status'];
                 $columns['from_date'] = $data['from_date'];
                 $columns['to_date'] = $data['to_date'];
                 break;
             case 'start':
-                $columns['status'] = $promotion->end->isBefore($today) ? PromotionStatus::COMPLETED : PromotionStatus::ONGOING;
+                $end = new Carbon($promotion->to_date);
+                $columns['status'] = $end->isBefore($now) ? PromotionStatus::COMPLETED : PromotionStatus::ONGOING;
                 break;
             case 'stop':
                 $columns = ['status' => PromotionStatus::STOPPED];
@@ -71,10 +72,10 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
     {
         $start = new Carbon($data['from_date']);
         $end = new Carbon($data['to_date']);
-        $today = new Carbon();
+        $now = Carbon::now();
 
-        $data['status'] = $start->isBefore($today) ? PromotionStatus::ONGOING : PromotionStatus::SCHEDULED;
-        if ($end->isBefore($today)) {
+        $data['status'] = $start->isBefore($now) ? PromotionStatus::ONGOING : PromotionStatus::SCHEDULED;
+        if ($end->isBefore($now)) {
             $data['status'] = PromotionStatus::COMPLETED;
         }
         $data['client_id'] = $clientId;
