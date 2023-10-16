@@ -118,81 +118,91 @@ class CoreConfigDataRepository implements ICoreConfigDataRepository
     /**
      * @inheritDoc
      */
-    public function updateCurrency(string $configValue, int $clientId): void
+    public function updateCurrency(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::CURRENCY, $configValue, $clientId);
+        return [CoreConfig::CURRENCY => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateFiscalYearMonth(string $configValue, int $clientId): void
+    public function updateFiscalYearMonth(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::FY_START_MONTH, $configValue, $clientId);
+        return [CoreConfig::FY_START_MONTH => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateMonthClosingDate(string $configValue, int $clientId): void
+    public function updateMonthClosingDate(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::MONTH_CLOSING_DATE, $configValue, $clientId);
+        return [CoreConfig::MONTH_CLOSING_DATE => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateTimeSlotLength(string $configValue, int $clientId): void
+    public function updateTimeSlotLength(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::TIME_SLOT_LENGTH, $configValue, $clientId);
+        return [CoreConfig::TIME_SLOT_LENGTH => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateTimeZone(string $configValue, int $clientId): void
+    public function updateTimeZone(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::TIME_ZONE, $configValue, $clientId);
+        return [CoreConfig::TIME_ZONE => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateColorCode(string $configValue, int $clientId): void
+    public function updateColorCode(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::COLOR_CODE, $configValue, $clientId);
+        return [CoreConfig::COLOR_CODE => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateCreditCardRate(string $configValue, int $clientId): void
+    public function updateCreditCardRate(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::SPAN_RATE_CC, $configValue, $clientId);
+        return [CoreConfig::SPAN_RATE_CC => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateDebitCardRate(string $configValue, int $clientId): void
+    public function updateDebitCardRate(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::SPAN_RATE_DC, $configValue, $clientId);
+        return [CoreConfig::SPAN_RATE_DC => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateGstRate(string $configValue, int $clientId): void
+    public function updateGstRate(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::GST_RATE, $configValue, $clientId);
+        return [CoreConfig::GST_RATE => $configValue];
     }
 
     /**
      * @inheritDoc
      */
-    public function updateVatRate(string $configValue, int $clientId): void
+    public function updateVatRate(string $configValue, int $clientId): array
     {
         $this->updateConfigValue(CoreConfig::VAT_RATE, $configValue, $clientId);
+        return [CoreConfig::VAT_RATE => $configValue];
     }
 
     /**

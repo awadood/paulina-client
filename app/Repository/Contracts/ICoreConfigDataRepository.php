@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Repository\Contracts;
@@ -83,60 +84,60 @@ interface ICoreConfigDataRepository
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateCurrency(string $configValue, int $clientId): void;
+    public function updateCurrency(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration FISCAL_YEAR_START_MONTH
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateFiscalYearMonth(string $configValue, int $clientId): void;
+    public function updateFiscalYearMonth(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_MONTH_CLOSING_DATE
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateMonthClosingDate(string $configValue, int $clientId): void;
+    public function updateMonthClosingDate(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_TIME_SLOT_LENGTH
      * @param string $configValue
      * @param int $userId
      * @param int $clientId
      */
-    public function updateTimeSlotLength(string $configValue, int $clientId): void;
+    public function updateTimeSlotLength(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_TIME_ZONE
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateTimeZone(string $configValue, int $clientId): void;
+    public function updateTimeZone(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_COLOR_CODE
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateColorCode(string $configValue, int $clientId): void;
+    public function updateColorCode(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_SPAN_RATE_CC
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateCreditCardRate(string $configValue, int $clientId): void;
+    public function updateCreditCardRate(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_SPAN_RATE_DC
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateDebitCardRate(string $configValue, int $clientId): void;
+    public function updateDebitCardRate(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_GST_RATE
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateGstRate(string $configValue, int $clientId): void;
+    public function updateGstRate(string $configValue, int $clientId): array;
     /**
      * It updates or creates the value for the configuration CONFIG_VAT_RATE
      * @param string $configValue
      * @param int $clientId
      */
-    public function updateVatRate(string $configValue, int $clientId): void;
+    public function updateVatRate(string $configValue, int $clientId): array;
 }
