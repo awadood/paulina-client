@@ -264,21 +264,19 @@ $promotionRules = [
             [
                 'discount_type' => 'fixed',
                 'discount_value' => 100,
+                'on' => 'products',
                 'products' => [
-                    'groups' => [1, 2],
-                    1,
-                    2,
-                    3,
+                    'group_ids' => [1, 2],
+                    'ids' => [1, 2, 3],
                 ],
             ],
             [
                 'discount_type' => 'percentage',
                 'discount_value' => 100,
+                'on' => 'services',
                 'services' => [
-                    'groups' => [1, 2],
-                    1,
-                    2,
-                    3,
+                    'group_ids' => [1, 2],
+                    'ids' => [1, 2, 3],
                 ],
             ],
         ],
@@ -302,7 +300,10 @@ $promotionRules = [
             [
                 'discount_type' => 'percentage',
                 'discount_value' => 50,
-                'services' => ['all'],
+                'on' => 'services',
+                'services' => [
+                    'ids' => ['all'],
+                ],
             ],
         ],
     ],
@@ -338,10 +339,9 @@ $promotionRules = [
             [
                 'discount_type' => 'percentage',
                 'discount_value' => 30,
+                'on' => 'services',
                 'services' => [
-                    'groups' => [
-                        1,
-                    ]
+                    'group_ids' => [1],
                 ],
             ],
         ],
