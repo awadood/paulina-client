@@ -77,14 +77,4 @@ class UserController extends Controller
         $user = \App\Models\User::with('client.taxes')->with('permissions')->find(auth()->user()->id);
         return response()->json(fractal($user, UserTransformer::class)->toArray());
     }
-
-    /**
-     * @return \Illuminate\Http\JsonResponse
-     */
-    final public function taxes(): JsonResponse
-    {
-        // TODO implement properly the taxes
-        $taxes = \App\Models\Tax::where('client_id', session('client_id'))->where('active', true)->get();
-        return response()->json(['taxes' => $taxes]);
-    }
 }

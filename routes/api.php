@@ -30,8 +30,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
 */
 
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/taxes', [UserController::class, 'taxes'])
-        ->name('yet to be decided');
     Route::get('/get/config', [CoreConfigDataController::class, 'index'])
         ->name(config('permission.route.client.core-config-data-index'));
     Route::post('/update/currency', [CoreConfigDataController::class, 'updateCurrency'])
