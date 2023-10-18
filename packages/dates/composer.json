@@ -22,12 +22,12 @@
     "extra": {
         "laravel": {
             "providers": [
-              "Paulina\\Dates\\Providers\\DatesServiceProvider"
+                "Paulina\\Dates\\Providers\\DatesServiceProvider"
             ]
         }
     },
     "minimum-stability": "dev",
     "require": {
-        "php": ">=7.4"
+        "php": ">=8.0"
     }
 }

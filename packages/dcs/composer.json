@@ -22,12 +22,12 @@
     "extra": {
         "laravel": {
             "providers": [
-              "Paulina\\Dcs\\Providers\\DcsServiceProvider"
+                "Paulina\\Dcs\\Providers\\DcsServiceProvider"
             ]
         }
     },
     "minimum-stability": "dev",
     "require": {
-        "php": ">=7.4"
+        "php": ">=8.0"
     }
 }
