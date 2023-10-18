@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CoreConfigDataController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\LegalDateController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,8 +18,8 @@ use App\Http\Controllers\LegalDateController;
 */
 
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/user/profile', [\App\Http\Controllers\UserController::class, 'profile']);
-    Route::get('/user/data', [\App\Http\Controllers\UserController::class, 'userData']);
+    Route::get('/user/profile', [UserController::class, 'profile']);
+    Route::get('/user/data', [UserController::class, 'userData']);
 });
 
 /*
@@ -29,6 +30,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
 */
 
 Route::middleware(['auth:sanctum'])->group(function () {
+    Route::get('/taxes', [UserController::class, 'taxes'])
+        ->name('yet to be decided');
     Route::get('/get/config', [CoreConfigDataController::class, 'index'])
         ->name(config('permission.route.client.core-config-data-index'));
     Route::post('/update/currency', [CoreConfigDataController::class, 'updateCurrency'])

@@ -34,7 +34,7 @@ class CustomerFactory extends Factory
             'email' => $this->faker->email,
             'profession' => $this->faker->title,
             'dob' => '2022-01-01',
-            'nationality' => 'Pakistani',
+            'nationality' => 'Pakistan',
             'conditions' => $this->faker->text(100),
             'group_id' => 1,
             'client_id' => 1,
