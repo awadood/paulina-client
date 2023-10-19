@@ -118,18 +118,52 @@ return new class extends Migration
             $table->string('code')->primary();
             $table->string('name');
         });
-        Schema::create('taxes', function (Blueprint $table) {
+        Schema::create('tax_classes', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('name');
-            $table->decimal('amount');
-            $table->boolean('is_percentage');
+            $table->unsignedBigInteger('client_id');
+            $table->timestamps();
+
+            $table->foreign('client_id')->references('id')->on('clients');
+        });
+        Schema::create('tax_rules', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('code');
+            $table->smallInteger('priority');
+            $table->smallInteger('position');
+            $table->boolean('calculate_subtotal')->default(false);
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
-            $table->unique(['client_id', 'name']);
-
             $table->foreign('client_id')->references('id')->on('clients');
+        });
+        Schema::create('tax_rates', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->string('code')->comment('e.g. US-CA-*-Rate 1, US-NY-*-Rate 1');
+            $table->decimal('amount');
+            $table->boolean('is_percentage');
+            $table->boolean('refundable');
+            $table->string('country_code');
+            $table->string('region_code');
+            $table->string('post_code');
+            $table->boolean('zip_is_range')->nullable();
+            $table->integer('zip_from')->nullable();
+            $table->integer('zip_to')->nullable();
+            $table->boolean('active')->default(true);
+            $table->timestamps();
+        });
+        Schema::create('tax_calculations', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->unsignedBigInteger('tax_rate_id');
+            $table->unsignedBigInteger('tax_rule_id');
+            $table->unsignedBigInteger('customer_tax_class_id');
+            $table->unsignedBigInteger('service_or_product_tax_class_id');
+
+            $table->foreign('tax_rate_id')->references('id')->on('tax_rates');
+            $table->foreign('tax_rule_id')->references('id')->on('tax_rules');
+            $table->foreign('customer_tax_class_id')->references('id')->on('tax_classes');
+            $table->foreign('service_or_product_tax_class_id')->references('id')->on('tax_classes');
         });
         Schema::create('services', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -142,11 +176,13 @@ return new class extends Migration
             $table->boolean('active')->default(true);
             $table->string('income_source_code');
             $table->unsignedBigInteger('group_id');
+            $table->unsignedBigInteger('tax_class_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
             $table->foreign('income_source_code')->references('code')->on('income_sources');
             $table->foreign('group_id')->references('id')->on('service_groups');
+            $table->foreign('tax_class_id')->references('id')->on('tax_classes');
             $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('customer_groups', function (Blueprint $table) {
@@ -497,10 +533,12 @@ return new class extends Migration
             $table->string('company_contact')->nullable();
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('group_id');
+            $table->unsignedBigInteger('tax_class_id');
             $table->unsignedBigInteger('client_id');
             $table->timestamps();
 
             $table->foreign('group_id')->references('id')->on('product_groups');
+            $table->foreign('tax_class_id')->references('id')->on('tax_classes');
             $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('product_stocks', function (Blueprint $table) {
@@ -642,7 +680,7 @@ return new class extends Migration
             $table->unsignedBigInteger('employee_id')->nullable();
             $table->unsignedBigInteger('discount_id')->nullable();
             $table->unsignedBigInteger('promotion_id')->nullable();
-            $table->unsignedBigInteger('tax_id')->nullable();
+            $table->unsignedBigInteger('tax_rule_id')->nullable();
             $table->timestamps();
 
             $table->index('dr_id', null, 'hash');
@@ -653,7 +691,7 @@ return new class extends Migration
             $table->index('employee_id', null, 'hash');
             $table->index('discount_id', null, 'hash');
             $table->index('promotion_id', null, 'hash');
-            $table->index('tax_id', null, 'hash');
+            $table->index('tax_rule_id', null, 'hash');
 
             $table->foreign('dr_id')->references('id')->on('coa_level_3');
             $table->foreign('cr_id')->references('id')->on('coa_level_3');
@@ -663,7 +701,7 @@ return new class extends Migration
             $table->foreign('employee_id')->references('id')->on('employees');
             $table->foreign('discount_id')->references('id')->on('discounts');
             $table->foreign('promotion_id')->references('id')->on('promotions');
-            $table->foreign('tax_id')->references('id')->on('taxes');
+            $table->foreign('tax_rule_id')->references('id')->on('tax_rules');
         });
         Schema::create('customer_arrears', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -853,9 +891,9 @@ return new class extends Migration
         Schema::dropIfExists('customer_payments');
         Schema::dropIfExists('booking_statuses');
         Schema::dropIfExists('bookings');
-        Schema::dropIfExists('packages');
         Schema::dropIfExists('bill_refunds');
         Schema::dropIfExists('bills');
+        Schema::dropIfExists('packages');
         Schema::dropIfExists('customers');
         Schema::dropIfExists('customer_groups');
         Schema::dropIfExists('countries');
@@ -873,7 +911,10 @@ return new class extends Migration
         Schema::dropIfExists('date_types');
         Schema::dropIfExists('document_types');
         Schema::dropIfExists('services');
-        Schema::dropIfExists('taxes');
+        Schema::dropIfExists('tax_calculations');
+        Schema::dropIfExists('tax_rates');
+        Schema::dropIfExists('tax_rules');
+        Schema::dropIfExists('tax_classes');
         Schema::dropIfExists('income_sources');
         Schema::dropIfExists('service_groups');
         Schema::dropIfExists('notifications');

@@ -18,10 +18,7 @@ class BookingSeeder extends Seeder
      */
     public function run()
     {
-        // Booking::truncate();
-        // BookingStatus::truncate();
-
-        $days = 9;
+        $days = 15;
         $date = (new Carbon())->subDays($days / 2);
         for ($i = 0; $i < $days; $i++) {
             $this->createRecords($date->timezone('Asia/Karachi')->toDateString());

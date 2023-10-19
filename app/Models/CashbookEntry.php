@@ -24,6 +24,7 @@ class CashbookEntry extends AbstractLogModel
         'employee_id',
         'discount_id',
         'promotion_id',
+        'tax_rule_id',
     ];
 
     protected $casts = [
@@ -87,6 +88,14 @@ class CashbookEntry extends AbstractLogModel
     public function discount(): BelongsTo
     {
         return $this->belongsTo(Discount::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function taxRuleId(): BelongsTo
+    {
+        return $this->belongsTo(TaxRule::class);
     }
 
     /**

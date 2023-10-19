@@ -9,7 +9,6 @@ use App\Models\CustomerGroup;
 use App\Models\Employee;
 use App\Models\Service;
 use App\Models\ServiceGroup;
-use App\Models\Tax;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Arr;
 
@@ -53,11 +52,6 @@ class CEPSSeeder extends Seeder
                 $employee->services()->sync($services);
             }
             Employee::where('id', '<=', 3)->update(['specialist' => true, 'client_id' => 1]);
-
-            Tax::insert([
-                ['name' => 'POS tax', 'amount' => 1, 'is_percentage' => false, 'client_id' => 1],
-                ['name' => 'Another tax', 'amount' => 1, 'is_percentage' => true, 'client_id' => 1],
-            ]);
         }
     }
 
@@ -72,6 +66,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '320.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -80,6 +75,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '180.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -88,6 +84,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '320.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -96,6 +93,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -104,6 +102,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -112,6 +111,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '618.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -120,6 +120,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '518.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -128,6 +129,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -136,6 +138,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '418.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -144,6 +147,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '730.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -152,6 +156,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '830.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -160,6 +165,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '630.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -168,6 +174,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '530.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     13 => [
@@ -176,6 +183,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '210.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     14 => [
@@ -184,6 +192,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '160.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     15 => [
@@ -192,6 +201,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '848.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     16 => [
@@ -200,6 +210,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1060.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     17 => [
@@ -208,6 +219,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '742.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     18 => [
@@ -216,6 +228,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '530.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     19 => [
@@ -224,6 +237,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '65.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     20 => [
@@ -232,6 +246,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1200.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     21 => [
@@ -240,6 +255,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     22 => [
@@ -248,6 +264,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     23 => [
@@ -256,6 +273,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     24 => [
@@ -264,6 +282,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '353.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     25 => [
@@ -272,6 +291,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '250.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     26 => [
@@ -280,6 +300,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '275.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     27 => [
@@ -288,6 +309,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '420.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     28 => [
@@ -296,6 +318,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '445.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     29 => [
@@ -304,6 +327,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '300.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     30 => [
@@ -312,6 +336,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '325.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     31 => [
@@ -320,6 +345,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '380.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     32 => [
@@ -328,6 +354,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '405.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     33 => [
@@ -336,6 +363,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '350.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     34 => [
@@ -344,6 +372,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '375.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     35 => [
@@ -352,6 +381,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '650.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     36 => [
@@ -360,6 +390,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '650.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     37 => [
@@ -368,6 +399,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '16.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     38 => [
@@ -376,6 +408,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '16.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     39 => [
@@ -384,6 +417,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '180.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     40 => [
@@ -392,6 +426,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '150.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     41 => [
@@ -400,6 +435,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '65.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     42 => [
@@ -408,6 +444,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1060.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     43 => [
@@ -416,6 +453,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '5302.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     44 => [
@@ -424,6 +462,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '9544.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     45 => [
@@ -432,6 +471,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1273.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     46 => [
@@ -440,6 +480,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     47 => [
@@ -448,6 +489,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '4242.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     48 => [
@@ -456,6 +498,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '7423.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     49 => [
@@ -464,6 +507,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '530.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     50 => [
@@ -472,6 +516,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '3000.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     51 => [
@@ -480,6 +525,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1000.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     52 => [
@@ -488,6 +534,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '5302.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     53 => [
@@ -496,106 +543,119 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '7000.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
             ],
             [
-                'name' => 'Billiage', 'client_id' => 1, 'services' => [
+                'name' => 'Balayage', 'client_id' => 1, 'services' => [
                     0 => [
                         'name' => 'Billage long 1',
                         'duration' => '180',
                         'retail_price' => '586.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
-                        'name' => 'Billiage bangs',
+                        'name' => 'Balayage bangs',
                         'duration' => '60',
                         'retail_price' => '250.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
-                        'name' => 'Billiage foil',
+                        'name' => 'Balayage foil',
                         'duration' => '60',
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
-                        'name' => 'Billiage inoa extra',
+                        'name' => 'Balayage inoa extra',
                         'duration' => '60',
                         'retail_price' => '75.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
-                        'name' => 'Billiage long (1)',
+                        'name' => 'Balayage long (1)',
                         'duration' => '180',
                         'retail_price' => '586.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
-                        'name' => 'Billiage long (2)',
+                        'name' => 'Balayage long (2)',
                         'duration' => '240',
                         'retail_price' => '636.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
-                        'name' => 'Billiage long (3)',
+                        'name' => 'Balayage long (3)',
                         'duration' => '240',
                         'retail_price' => '650.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
-                        'name' => 'Billiage long (4)',
+                        'name' => 'Balayage long (4)',
                         'duration' => '240',
                         'retail_price' => '736.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
-                        'name' => 'Billiage long (5)',
+                        'name' => 'Balayage long (5)',
                         'duration' => '240',
                         'retail_price' => '836.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
-                        'name' => 'Billiage long (6)',
+                        'name' => 'Balayage long (6)',
                         'duration' => '240',
                         'retail_price' => '850.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
-                        'name' => 'Billiage medium shoulder length',
+                        'name' => 'Balayage medium shoulder length',
                         'duration' => '120',
                         'retail_price' => '480.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
-                        'name' => 'Billiage short',
+                        'name' => 'Balayage short',
                         'duration' => '120',
                         'retail_price' => '374.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -608,6 +668,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -616,6 +677,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '56.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -624,6 +686,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '151.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -632,6 +695,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '161.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -640,6 +704,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '171.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -648,6 +713,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '200.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -656,6 +722,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '220.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -664,6 +731,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '240.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -672,6 +740,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '141.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -680,6 +749,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -688,6 +758,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '141.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -696,6 +767,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '96.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -704,6 +776,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '130.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     13 => [
@@ -712,6 +785,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '96.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     14 => [
@@ -720,6 +794,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '86.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     15 => [
@@ -728,6 +803,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '175.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     16 => [
@@ -736,6 +812,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '76.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     17 => [
@@ -744,6 +821,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '96.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     18 => [
@@ -752,6 +830,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     19 => [
@@ -760,6 +839,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '221.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     20 => [
@@ -768,6 +848,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     21 => [
@@ -776,6 +857,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '131.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -788,6 +870,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '100.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -796,6 +879,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '100.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -804,6 +888,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '100.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -812,6 +897,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '185.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -820,6 +906,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '85.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -828,6 +915,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '185.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -840,6 +928,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -848,6 +937,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '373.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -856,6 +946,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '373.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -864,6 +955,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '380.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -872,6 +964,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -880,6 +973,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -888,6 +982,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -896,6 +991,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '100.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -904,6 +1000,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -912,6 +1009,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '202.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -920,6 +1018,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -928,6 +1027,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -936,6 +1036,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -948,6 +1049,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '639.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -956,6 +1058,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '132.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -964,6 +1067,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '429.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -972,6 +1076,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '499.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -980,6 +1085,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '569.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -988,6 +1094,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '359.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -996,6 +1103,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '232.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1004,6 +1112,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '288.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1012,6 +1121,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -1020,6 +1130,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '385.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -1028,6 +1139,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '798.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -1036,6 +1148,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '400.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -1044,6 +1157,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '450.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     13 => [
@@ -1052,6 +1166,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '500.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     14 => [
@@ -1060,6 +1175,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '550.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     15 => [
@@ -1068,6 +1184,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '600.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     16 => [
@@ -1076,6 +1193,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '650.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     17 => [
@@ -1084,6 +1202,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '700.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     18 => [
@@ -1092,6 +1211,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '750.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     19 => [
@@ -1100,6 +1220,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     20 => [
@@ -1108,6 +1229,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '161.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     21 => [
@@ -1116,6 +1238,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     22 => [
@@ -1124,6 +1247,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '64.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     23 => [
@@ -1132,6 +1256,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '239.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     24 => [
@@ -1140,6 +1265,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '80.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     25 => [
@@ -1148,6 +1274,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '48.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1160,6 +1287,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     27 => [
@@ -1168,6 +1296,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '56.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     28 => [
@@ -1176,6 +1305,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '56.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     29 => [
@@ -1184,6 +1314,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1196,6 +1327,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1204,6 +1336,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1212,6 +1345,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '374.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1220,6 +1354,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '424.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1228,6 +1363,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '474.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1236,6 +1372,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '524.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1244,6 +1381,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '574.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1252,6 +1390,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '586.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1260,6 +1399,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -1268,6 +1408,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -1276,6 +1417,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '75.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1288,6 +1430,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '56.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1296,6 +1439,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '81.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1304,6 +1448,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1312,6 +1457,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '56.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1320,6 +1466,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1328,6 +1475,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1336,6 +1484,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '161.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1344,6 +1493,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1352,6 +1502,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '160.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -1360,6 +1511,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -1368,6 +1520,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '160.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -1376,6 +1529,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -1384,6 +1538,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     13 => [
@@ -1392,6 +1547,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '374.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1404,6 +1560,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '190.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1412,6 +1569,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '215.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1420,6 +1578,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '66.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1428,6 +1587,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '142.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1436,6 +1596,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '101.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1444,6 +1605,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '41.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1452,6 +1614,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '66.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1460,6 +1623,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1468,6 +1632,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '16.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -1476,6 +1641,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '26.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -1484,6 +1650,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '16.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -1492,6 +1659,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '202.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -1500,6 +1668,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     13 => [
@@ -1508,6 +1677,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '96.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1520,6 +1690,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1528,6 +1699,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1536,6 +1708,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1544,6 +1717,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1552,6 +1726,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1560,6 +1735,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '373.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1568,6 +1744,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '253.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1580,6 +1757,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '250.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1588,6 +1766,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1596,6 +1775,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1604,6 +1784,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1612,6 +1793,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1624,6 +1806,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1632,6 +1815,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1640,6 +1824,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1648,6 +1833,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1656,6 +1842,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1664,6 +1851,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '267.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1672,6 +1860,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1680,6 +1869,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '106.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1688,6 +1878,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '25.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -1696,6 +1887,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -1704,6 +1896,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -1712,6 +1905,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1724,6 +1918,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '130.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1732,6 +1927,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '155.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1740,6 +1936,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '160.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1748,6 +1945,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '258.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1756,6 +1954,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '185.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1764,6 +1963,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '150.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1772,6 +1972,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '175.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1780,6 +1981,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '110.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1788,6 +1990,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '85.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -1796,6 +1999,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '190.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -1804,6 +2008,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '215.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -1812,6 +2017,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '235.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -1820,6 +2026,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1832,6 +2039,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1060.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1840,6 +2048,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1591.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1848,6 +2057,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '530.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1856,6 +2066,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '2121.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1864,6 +2075,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '2310.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1872,6 +2084,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '2625.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1880,6 +2093,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '2940.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1888,6 +2102,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '3150.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1896,6 +2111,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '3360.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -1904,6 +2120,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '3675.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -1912,6 +2129,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '4242.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -1920,6 +2138,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '1909.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -1932,6 +2151,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '0.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -1940,6 +2160,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '56.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -1948,6 +2169,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '56.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -1956,6 +2178,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -1964,6 +2187,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '35.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -1972,6 +2196,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '212.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -1980,6 +2205,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '268.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -1988,6 +2214,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '318.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -1996,6 +2223,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '162.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -2004,6 +2232,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '192.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -2012,6 +2241,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '141.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -2024,6 +2254,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '2651.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -2032,6 +2263,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '3150.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -2040,6 +2272,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '2651.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -2048,6 +2281,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '3181.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -2056,6 +2290,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '2121.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -2064,6 +2299,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '707.00',
                         'commission' => 0,
                         'income_source_code' => 'SALON',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -2076,6 +2312,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '30.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -2084,6 +2321,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '105.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -2092,6 +2330,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '160.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -2100,6 +2339,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '30.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -2108,6 +2348,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -2116,6 +2357,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '30.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -2124,6 +2366,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '30.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],
@@ -2136,6 +2379,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     1 => [
@@ -2144,6 +2388,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '105.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     2 => [
@@ -2152,6 +2397,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     3 => [
@@ -2160,6 +2406,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     4 => [
@@ -2168,6 +2415,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '30.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     5 => [
@@ -2176,6 +2424,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '160.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     6 => [
@@ -2184,6 +2433,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '105.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     7 => [
@@ -2192,6 +2442,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '100.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     8 => [
@@ -2200,6 +2451,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '150.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     9 => [
@@ -2208,6 +2460,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '150.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     10 => [
@@ -2216,6 +2469,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '60.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     11 => [
@@ -2224,6 +2478,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '100.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     12 => [
@@ -2232,6 +2487,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '100.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     13 => [
@@ -2240,6 +2496,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     14 => [
@@ -2248,6 +2505,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '55.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                     15 => [
@@ -2256,6 +2514,7 @@ class CEPSSeeder extends Seeder
                         'retail_price' => '30.00',
                         'commission' => 0,
                         'income_source_code' => 'SPA',
+                        'tax_class_id' => 1,
                         'client_id' => 1,
                     ],
                 ],

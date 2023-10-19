@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Database\Factories;
@@ -33,6 +34,7 @@ class ProductFactory extends Factory
             'company' => Str::random(),
             'company_contact' => $this->faker->phoneNumber,
             'group_id' => Arr::random([1, 2, 3, 4]),
+            'tax_class_id' => 1,
             'client_id' => 1,
         ];
     }

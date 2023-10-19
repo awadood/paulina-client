@@ -51,9 +51,17 @@ class Client extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function taxes(): HasMany
+    public function taxClasses(): HasMany
     {
-        return $this->hasMany(Tax::class);
+        return $this->hasMany(TaxClass::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function taxRules(): HasMany
+    {
+        return $this->hasMany(TaxRule::class);
     }
 
     /**
