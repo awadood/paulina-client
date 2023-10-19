@@ -1,0 +1,33 @@
+{
+    "name": "paulina/tax",
+    "description": "Taxes",
+    "type": "library",
+    "license": "Commercial",
+    "authors": [
+        {
+            "name": "Abdul Wadood",
+            "email": "awadoodraj@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Paulina\\Tax\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Paulina\\Tax\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Paulina\\Tax\\Providers\\TaxServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "require": {
+        "php": ">=8.0"
+    }
+}

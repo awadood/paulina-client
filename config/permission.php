@@ -268,6 +268,11 @@ return [
             'schedule-update' => 'Update Schedule',
             'schedule-destroy' => 'Delete Schedule',
             'schedule-hour-timeline' => 'View Timeline',
+            'tax-index' => 'List Taxes',
+            'tax-store' => 'Create Tax',
+            'tax-show' => 'View Tax',
+            'tax-update' => 'Update Tax',
+            'tax-destroy' => 'Delete Tax',
 
             'salary-allowance-index' => 'List Salary Allowances',
             'salary-allowance-store' => 'Create Salary Allowance',

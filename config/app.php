@@ -189,6 +189,7 @@ return [
         Paulina\Schedule\Providers\ScheduleServiceProvider::class,
         Paulina\Service\Providers\ServiceProvider::class,
         Paulina\Survey\Providers\SurveyServiceProvider::class,
+        Paulina\Tax\Providers\TaxServiceProvider::class,
         Paulina\User\Providers\UserProvider::class,
     ])->toArray(),
 
