@@ -92,13 +92,12 @@ return new class extends Migration
             $table->foreign('client_id')->references('id')->on('clients');
         });
         Schema::create('countries', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->string('code');
+            $table->string('iso_alpha_2')->primary();
+            $table->string('iso_alpha_3');
             $table->string('name');
-            $table->smallInteger('dial_code');
             $table->string('currency_name');
-            $table->string('currency_symbol');
             $table->string('currency_code');
+            $table->smallInteger('dial_code');
         });
         Schema::create('service_groups', function (Blueprint $table) {
             $table->bigIncrements('id');
