@@ -74,7 +74,7 @@ class UserController extends Controller
     final public function profile(): JsonResponse
     {
         // TODO implement properly the user data and the profile
-        $user = \App\Models\User::with('client.taxes')->with('permissions')->find(auth()->user()->id);
+        $user = \App\Models\User::with('client')->with('permissions')->find(auth()->user()->id);
         return response()->json(fractal($user, UserTransformer::class)->toArray());
     }
 }

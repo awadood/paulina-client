@@ -46,6 +46,9 @@ class TaxController extends Controller
     {
         $data = $this->validatedData();
         $data['client_id'] = session('client_id');
+        $data['country_code'] = '*';
+        $data['region_code'] = '*';
+        $data['post_code'] = '*';
 
         $tax = $this->repository->create($data);
 
@@ -97,12 +100,11 @@ class TaxController extends Controller
      */
     private function validatedData(bool $update = false): array
     {
-        $taxTypes = implode(',', [DiscountType::FIXED, DiscountType::PERCENTAGE]);
         $rules = [
-            'name' => ['required', new LetterSpaceNumRule()],
+            'code' => ['required', new LetterSpaceNumRule()],
             'amount' => ['required', 'numeric'],
-            'tax_type_code' => ['required', 'in:' . $taxTypes],
-            'customer_group_id' => ['nullable', 'integer', 'exists:App\Models\CustomerGroup,id'],
+            'is_percentage' => ['required', 'boolean'],
+            'refundable' => ['required', 'boolean'],
         ];
         if ($update) {
             $rules['id'] = ['required', 'integer'];
