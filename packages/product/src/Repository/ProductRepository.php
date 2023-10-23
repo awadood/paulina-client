@@ -39,6 +39,20 @@ class ProductRepository extends BaseRepository implements IProductRepository
     /**
      * @inheritDoc
      */
+    public function search(int $clientId, array $criteria): Collection|static
+    {
+        $builder = Product::where('client_id', $clientId)->where(function ($query) use ($criteria) {
+            foreach ($criteria as $condition) {
+                $query->orWhere($condition['col'], $condition['op'], $condition['value']);
+            }
+        });
+
+        return $builder->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function update(Product $product, array $data): void
     {
         $product->update($data);

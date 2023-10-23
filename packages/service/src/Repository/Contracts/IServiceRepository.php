@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Service\Repository\Contracts;
@@ -21,7 +22,7 @@ interface IServiceRepository extends IBaseRepository
 
     /**
      * @param int $clientId
-     * @param array $criteria
+     * @param array $criteria the conditions combined with or operator
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
     public function search(int $clientId, array $criteria): Collection|static;
