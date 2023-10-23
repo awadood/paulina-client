@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Bill;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BillRequest;
+use Paulina\Booking\Http\Requests\PromotionCalcRequest;
 use Paulina\Booking\Http\Requests\RefundRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Booking\Service\BillingService;
@@ -85,6 +86,22 @@ class BillController extends Controller
         $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
 
         return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
+    }
+
+    /**
+     * Calculates the promotion amount that is deducted from the subtotal of 
+     * the bill. The calculation is based on the sold items and promotions applied.
+     *
+     * @param string $agendaDate
+     * @param int $customerId
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function calculatePromotionAmount(PromotionCalcRequest $request): JsonResponse
+    {
+        return response()->json($request->validated());
+        // $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
+
+        // return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
     }
 
     /**
