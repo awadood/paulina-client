@@ -402,6 +402,7 @@ return [
             'change-booking-state' => 'Change Booking State',
             'change-payment-status' => 'Change Payment Status',
             'bill-show-billables' => 'Find Billable Bookings',
+            'bill-calculate-promotion' => 'Calculate Promotion Amount',
             'bill-create' => 'Create Bill',
             'bill-show' => 'Show Bill',
             'bill-refund' => 'Refund Item',
