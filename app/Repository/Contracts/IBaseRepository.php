@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Repository\Contracts;
@@ -43,4 +44,15 @@ interface IBaseRepository
      * @throws \Exception
      */
     public function disableIfNotDestroy($entity): int;
+
+    /**
+     * It will fetch the records for the given client_id and criteria. If the
+     * criteria is an empty error, all the records will fetched against the
+     * given client_id.
+     *
+     * @param int $clientId
+     * @param array $criteria the conditions combined with or operator
+     * @return \Illuminate\Database\Eloquent\Collection|$this
+     */
+    public function search(int $clientId, array $criteria): Collection|static;
 }

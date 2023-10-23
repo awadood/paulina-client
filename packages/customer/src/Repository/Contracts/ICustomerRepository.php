@@ -21,13 +21,6 @@ interface ICustomerRepository extends IBaseRepository
     public function list(int $clientId): Collection;
 
     /**
-     * @param int $clientId
-     * @param array $criteria
-     * @return \Illuminate\Database\Eloquent\Collection
-     */
-    public function search(int $clientId, array $criteria): Collection;
-
-    /**
      * @param \App\Models\Customer $customer
      * @param array $data
      */

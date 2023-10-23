@@ -29,20 +29,6 @@ class CustomerRepository extends BaseRepository implements ICustomerRepository
     /**
      * @inheritDoc
      */
-    public function search(int $clientId, array $criteria): Collection
-    {
-        $builder = Customer::where('client_id', $clientId)->where(function ($query) use ($criteria) {
-            foreach ($criteria as $condition) {
-                $query->orWhere($condition['col'], $condition['op'], $condition['value']);
-            }
-        });
-
-        return $builder->get();
-    }
-
-    /**
-     * @inheritDoc
-     */
     public function update(Customer $customer, array $data): void
     {
         $customer->update($data);

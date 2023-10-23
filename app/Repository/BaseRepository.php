@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Repository;
@@ -72,5 +73,19 @@ abstract class BaseRepository implements IBaseRepository
         }
 
         return 0;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function search(int $clientId, array $criteria): Collection|static
+    {
+        $builder = $this->model::where('client_id', $clientId)->where(function ($query) use ($criteria) {
+            foreach ($criteria as $condition) {
+                $query->orWhere($condition['col'], $condition['op'], $condition['value']);
+            }
+        });
+
+        return $builder->get();
     }
 }
