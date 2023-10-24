@@ -26,12 +26,11 @@ class ConditionService
      * @param array $conditions
      * @param string|null $aggregator
      * @param bool|null $outcome
-     * @return bool
-     * @throws \Illuminate\Contracts\Container\BindingResolutionException
+     * @return bool|null
      */
-    public function evaluate(array $cart, array $conditions, string $aggregator = null, bool $outcome = null): bool
+    public function evaluate(array $cart, array $conditions, string $aggregator = null, bool $outcome = null): bool|null
     {
-        $applicable = null;
+        $applicable = true; //Ensure setting default value to true from null is perfect.
 
         foreach ($conditions as $condition) {
             if ($condition['type'] === Constant::CONDITION_COMBINE) {
@@ -43,7 +42,7 @@ class ConditionService
                 );
 
                 $aggregator = $aggregator ?? $condition['aggregator'];
-                $applicable = $this->$aggregator($applicable, $evaluated);
+                $applicable = $this->aggregate($aggregator, $applicable, $evaluated);
             }
 
             if (in_array($condition['type'], $this->singleConditions)) {
@@ -58,29 +57,28 @@ class ConditionService
                         break;
                     }
                 }
-                $applicable = $this->$aggregator($applicable, $applied);
+                $applicable = $this->aggregate($aggregator, $applicable, $applied);
             }
         }
         return $applicable;
     }
 
     /**
+     * @param string $aggregator
      * @param bool $applicable
      * @param bool $applied
      * @return bool
      */
-    private function all(?bool $applicable, bool $applied): bool
+    private function aggregate(string $aggregator, ?bool $applicable, bool $applied): bool
     {
-        return $applicable === null ? $applied : $applicable && $applied;
-    }
+        if ($aggregator === Constant::AGGREGATOR_ALL) {
+            return $applicable === null ? $applied : $applicable && $applied;
+        }
 
-    /**
-     * @param bool $applicable
-     * @param bool $applied
-     * @return bool
-     */
-    private function any(?bool $applicable, bool $applied): bool
-    {
-        return $applicable === null ? $applied : $applicable || $applied;
+        if ($aggregator === Constant::AGGREGATOR_ANY) {
+            return $applicable === null ? $applied : $applicable || $applied;
+        }
+
+        return false;
     }
 }
