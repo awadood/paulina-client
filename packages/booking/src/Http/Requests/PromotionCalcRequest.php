@@ -33,7 +33,7 @@ class PromotionCalcRequest extends FormRequest
     {
         return [
             'customer_id' => ['required', 'integer'],
-            'agenda_date' => ['required', 'date_format:Y-m-d'],
+            'billing_date' => ['required', 'date_format:Y-m-d'],
             'services' => ['present', new IntegerArrayRule],
             'products' => ['present', new IntegerArrayRule],
             'promotions' => ['present', new IntegerArrayRule],
