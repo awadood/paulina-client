@@ -13,6 +13,7 @@ use Paulina\Booking\Exceptions\BillableNotFoundException;
 use Paulina\Booking\Exceptions\InvalidJournalException;
 use Paulina\Booking\Exceptions\OutOfStockException;
 use Paulina\Booking\Exceptions\CalcMismatchException;
+use Paulina\Promotion\Exceptions\PromotionNotApplicableException;
 use Paulina\Schedule\Exceptions\InvalidWorkHoursException;
 use Spatie\Permission\Exceptions\UnauthorizedException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -88,6 +89,7 @@ class Handler extends ExceptionHandler
                     case $e instanceof InvalidJournalException:
                     case $e instanceof OutOfStockException:
                     case $e instanceof CalcMismatchException:
+                    case $e instanceof PromotionNotApplicableException:
                         return response()->json(['message' => $e->getMessage()], $e->getCode());
                     case $e instanceof ValidationException:
                         $validationMessages['message'] = $e->getMessage();

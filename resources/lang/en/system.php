@@ -24,6 +24,8 @@ return [
         'no_item_found' => 'No item found for billing',
         'invalid_journal' => 'Invalid journal entry debit=:debit and credit=:credit',
         'calc_mismatch' => 'Value for :item in payload :payloadAmount mismatches with system\'s calculated :systemAmount',
+        'promo_invalid' => 'None of the rules of the selected promotion is applicable to sold items',
+        'promo_out_of_date' => 'The billing date :billingDate is out of start and end dates of the promotion (:description)',
     ],
     'refund' => [
         'bill_not_found' => 'Bill not found for the given data',
