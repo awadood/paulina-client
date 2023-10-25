@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Promotion\Tests\Service;
@@ -174,6 +175,32 @@ class ConditionServiceTest extends TestCase
         $cart[Constant::CONDITION_PRODUCT] = $this->products->all();
         $cart[Constant::CONDITION_SERVICE] = $this->services->all();
         self::assertFalse($service->evaluate($cart, $rules[0][Constant::RULE_CONDITIONS]));
+    }
+
+    public function testEvaluateWhenNoConditionIsGiven()
+    {
+        $rules = [
+            [
+                'conditions' => [],
+                'actions' => [
+                    [
+                        'discount_type' => Constant::ACTION_DISCOUNT_TYPE_FIXED,
+                        'discount_value' => 100,
+                        'products' => [
+                            'groups' => [1, 2],
+                            1,
+                            2,
+                            3,
+                        ],
+                    ],
+                ],
+            ],
+        ];
+        $service = new ConditionService();
+        $cart[Constant::CONDITION_CUSTOMER] = [$this->customer];
+        $cart[Constant::CONDITION_PRODUCT] = $this->products->all();
+        $cart[Constant::CONDITION_SERVICE] = $this->services->all();
+        self::assertTrue($service->evaluate($cart, $rules[0][Constant::RULE_CONDITIONS]));
     }
 
     /**
@@ -700,7 +727,7 @@ class ConditionServiceTest extends TestCase
                     [
                         'discount_type' => Constant::ACTION_DISCOUNT_TYPE_NEW_PRICE,
                         'discount_value' => 150,
-                        'services' => [1,2,4,5,6],
+                        'services' => [1, 2, 4, 5, 6],
                     ],
                 ],
             ],
@@ -709,7 +736,7 @@ class ConditionServiceTest extends TestCase
         $service = new ConditionService();
         $cart[Constant::CONDITION_CUSTOMER] = [$this->customer];
         $cart[Constant::CONDITION_PRODUCT] = [];
-        $cart[Constant::CONDITION_SERVICE] = [$this->services->get(0),$this->services->get(1)];
+        $cart[Constant::CONDITION_SERVICE] = [$this->services->get(0), $this->services->get(1)];
         self::assertTrue($service->evaluate($cart, $rules[0][Constant::RULE_CONDITIONS]));
     }
 
@@ -747,7 +774,7 @@ class ConditionServiceTest extends TestCase
         $service = new ConditionService();
         $cart[Constant::CONDITION_CUSTOMER] = [$this->customer];
         $cart[Constant::CONDITION_PRODUCT] = [$this->products->get(0), $this->products->get(2)];
-        $cart[Constant::CONDITION_SERVICE] = [$this->services->get(0),$this->services->get(1)];
+        $cart[Constant::CONDITION_SERVICE] = [$this->services->get(0), $this->services->get(1)];
         self::assertTrue($service->evaluate($cart, $rules[0][Constant::RULE_CONDITIONS]));
     }
 
