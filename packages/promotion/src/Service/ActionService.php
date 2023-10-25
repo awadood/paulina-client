@@ -36,7 +36,6 @@ class ActionService
             foreach ($cart[self::$productsOrServices[$action['on']]] as $soldItem) {
                 //if sold item is eligible for discount
                 if ($groupIds->contains($soldItem->group_id) || $ids->contains($soldItem->id)) {
-                    //TODO consider adding discount details for each action and sold item
                     switch ($action['discount_type']) {
                         case Constant::ACTION_DISCOUNT_TYPE_FIXED:
                             $discount += $action['discount_value'];

@@ -6,6 +6,7 @@ namespace Paulina\Promotion\Service;
 
 use App\Models\Promotion;
 use Carbon\Carbon;
+use Illuminate\Auth\Access\AuthorizationException;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Customer\Repository\Contracts\ICustomerRepository;
 use Paulina\Product\Repository\Contracts\IProductRepository;
@@ -83,15 +84,20 @@ class PromotionService
         array $productIds,
         array $promotionIds
     ): float {
-        if (count($promotionIds) === 0) {
-            return 0;
-        }
-
         $amount = 0;
         $customer = $this->customerRepository->find($customerId);
-        $products = $this->findItems($clientId, $productIds, $this->productRepository);
-        $services = $this->findItems($clientId, $serviceIds, $this->serviceRepository);
-        $promotions = $this->findItems($clientId, $promotionIds, $this->promotionRepository);
+        $products = $this->productRepository->list($clientId, $productIds);
+        $services = $this->serviceRepository->list($clientId, $serviceIds);
+        $promotions = $this->promotionRepository->list($clientId, $promotionIds);
+
+        if (
+            count($promotions) !== count($promotionIds)
+            || count($products) !== count($productIds)
+            || count($services) !== count($serviceIds)
+        ) {
+            throw new AuthorizationException;
+        }
+
         $cart = [
             Constant::CONDITION_CUSTOMER => $customer,
             Constant::CONDITION_PRODUCT => $products,
@@ -119,29 +125,6 @@ class PromotionService
             }
         }
 
-
         return $amount;
-    }
-
-    /**
-     *
-     * @param int $clientId
-     * @param array $ids IDs of the services or products
-     * @param IProductRepository|IServiceRepository|IPromotionRepository $repository
-     *
-     * @return array
-     */
-    private function findItems(int $clientId, array $ids, IProductRepository|IServiceRepository|IPromotionRepository $repository): array
-    {
-        if (count($ids) === 0) {
-            return [];
-        }
-
-        $criteria = [];
-        foreach ($ids as $productOrServiceId) {
-            $criteria[] = ['col' => 'id', 'op' => '=', 'value' => $productOrServiceId];
-        }
-
-        return $repository->search($clientId, $criteria)->all();
     }
 }
