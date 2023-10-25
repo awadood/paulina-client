@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Booking\Service\Verifiers;
 
 use App\Models\Promotion;
+use Illuminate\Support\Collection;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 
 /**
@@ -25,8 +26,9 @@ class PromotionVerifier
     }
 
     /**
-     * Only one promotion can be applied to a bill. It ensures the promotion is
-     * applicable and belongs to the client and the promotion amount is calculated
+     * Only one promotion should be applied to a bill, however, it is allowed to
+     * apply more than one promotion. It ensures the promotions are applicable
+     * and belongs to the client and the promotion amount is calculated
      * correctly.
      *
      * @param int $clientId
@@ -39,10 +41,10 @@ class PromotionVerifier
      * @throws \Paulina\Booking\Exceptions\CalcMismatchException if the calculated
      * amount mismatches with amount in <var>$promtionToApply</var>
      */
-    public function verify(int $clientId, ?array $promtionToApply, array $bookingsToBill, array $productsToBill): ?Promotion
+    public function verify(int $clientId, ?array $promtionToApply, array $bookingsToBill, array $productsToBill): ?Collection
     {
         // do not proceed if there is no promotion to apply
-        if (!$promtionToApply) {
+        if (!$promtionToApply || count($promtionToApply) === 0) {
             return null;
         }
     }

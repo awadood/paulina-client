@@ -19,6 +19,7 @@ use App\Repository\Contracts\ICoreConfigDataRepository;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection as SupportCollection;
 use Illuminate\Support\Str;
 use Paulina\Booking\Transformers\ItemStatusTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
@@ -107,8 +108,8 @@ class BillingService
         /** @var \App\Models\Discount $discount */
         $discount = $this->discountVerifier->verify($clientId, $data['subtotal'], $data['discount']);
 
-        /** @var \App\Models\Promotion $promotion */
-        $promotion = $this->promotionVerifier->verify($clientId, $data['promotion'], $data['services'], $data['products']);
+        /** @var \Illuminate\Support\Collection $promotions */
+        $promotions = $this->promotionVerifier->verify($clientId, $data['promotions'], $data['services'], $data['products']);
 
         /** @var array $taxes contains keys named as gst, vat, other, models */
         $taxes = $this->taxVerifier->verify($clientId, $this->coreConfig, $data);
@@ -116,7 +117,7 @@ class BillingService
         $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
         $this->updateStockItemStatus($products, $data['products']);
 
-        $bill = $this->prepareBill($clientId, $bookings, $products, $discount, $promotion, $taxes, $data);
+        $bill = $this->prepareBill($clientId, $bookings, $products, $discount, $promotions, $taxes, $data);
 
         $voucherCategory = $this->determineVoucherCategory($data['total'], $data['payment']);
         $vouchers = [];
@@ -206,14 +207,14 @@ class BillingService
         Collection $bookings,
         Collection $products,
         ?Discount $discount,
-        ?Promotion $promotion,
+        ?SupportCollection $promotions,
         ?array $taxes,
         array $data
     ): array {
         $transformedBookings = fractal($bookings, new BookingTransformer)->toArray();
         $transformedProducts = fractal($products, new ItemStatusTransformer)->toArray();
         $transformedDiscount = fractal($discount, new DiscountTransformer)->toArray();
-        $transformedPromotion = fractal($promotion, new PromotionTransformer)->toArray();
+        $transformedPromotions = fractal($promotions, new PromotionTransformer)->toArray();
 
         //add quantity sold and final price into transformed products
         foreach ($transformedProducts as $key => $product) {
@@ -246,7 +247,7 @@ class BillingService
             'products_serialized' => $products->count() > 0 ? serialize($transformedProducts) : null,
             'taxes_serialized' => $taxes ? serialize($taxes) : null,
             'discount_serialized' => $discount ? serialize($transformedDiscount) : null,
-            'promotion_serialized' => $promotion ? serialize($transformedPromotion) : null,
+            'promotion_serialized' => $promotions ? serialize($transformedPromotions) : null,
             'package_serialized' => null,
             'package_id' => null,
             'customer_id' => $data['customer_id'],
