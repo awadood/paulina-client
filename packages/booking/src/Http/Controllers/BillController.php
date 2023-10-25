@@ -6,6 +6,7 @@ namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Bill;
+use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BillRequest;
 use Paulina\Booking\Http\Requests\PromotionCalcRequest;
@@ -15,6 +16,7 @@ use Paulina\Booking\Service\BillingService;
 use Paulina\Booking\Service\RefundService;
 use Paulina\Booking\Transformers\BillTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
+use Paulina\Promotion\Service\PromotionService;
 
 /**
  * Class BillController
@@ -25,14 +27,20 @@ class BillController extends Controller
 {
     private BillingService $billingService;
     private RefundService $refundService;
+    private PromotionService $promotionService;
 
-    private IBillRepository $repository;
+    private IBillRepository $billRepository;
 
-    public function __construct(BillingService $billingService, RefundService $refundService, IBillRepository $repository)
-    {
+    public function __construct(
+        BillingService $billingService,
+        RefundService $refundService,
+        PromotionService $promotionService,
+        IBillRepository $billRepository
+    ) {
         $this->billingService = $billingService;
         $this->refundService = $refundService;
-        $this->repository = $repository;
+        $this->promotionService = $promotionService;
+        $this->billRepository = $billRepository;
     }
 
     /**
@@ -83,7 +91,7 @@ class BillController extends Controller
      */
     public function showBillableBookings(string $agendaDate, int $customerId): JsonResponse
     {
-        $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
+        $bookings = $this->billRepository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
 
         return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
     }
@@ -98,10 +106,18 @@ class BillController extends Controller
      */
     public function calculatePromotionAmount(PromotionCalcRequest $request): JsonResponse
     {
-        return response()->json($request->validated());
-        // $bookings = $this->repository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
+        $data = $request->validated();
 
-        // return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
+        $amount = $this->promotionService->calculatePromotionAmount(
+            (int) session('client_id'),
+            $data['customer_id'],
+            Carbon::createFromFormat('Y-m-d', $data['billing_date']),
+            $data['services'],
+            $data['products'],
+            $data['promotions']
+        );
+
+        return response()->json(['amount' => $amount]);
     }
 
     /**
