@@ -20,7 +20,9 @@ class ConditionService
     ];
 
     /**
-     * it finds if the rule criteria is applicable to sold items.
+     * it finds if the rule criteria is applicable to sold items. if there
+     * is no criteria for the promotion meaning no conditions are given, then
+     * the promotion is applicable for all.
      *
      * @param array $cart
      * @param array $conditions
@@ -30,7 +32,7 @@ class ConditionService
      */
     public function evaluate(array $cart, array $conditions, string $aggregator = null, bool $outcome = null): bool|null
     {
-        $applicable = true; //Ensure setting default value to true from null is perfect.
+        $applicable = count($conditions) === 0 ? true : null;
 
         foreach ($conditions as $condition) {
             if ($condition['type'] === Constant::CONDITION_COMBINE) {
@@ -60,7 +62,7 @@ class ConditionService
                 $applicable = $this->aggregate($aggregator, $applicable, $applied);
             }
         }
-        return $applicable;
+        return (bool) $applicable;
     }
 
     /**
