@@ -16,9 +16,11 @@ use Illuminate\Database\Eloquent\Collection;
 interface IProductRepository extends IBaseRepository
 {
     /**
+     * @param int $clientId
+     * @param array $productIds if particular products are needed.
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function list(int $clientId): Collection|static;
+    public function list(int $clientId, array $productIds = [], bool $active = null): Collection|static;
 
     /**
      * @param \App\Models\Product $product

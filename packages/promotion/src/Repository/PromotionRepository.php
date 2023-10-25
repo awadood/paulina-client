@@ -23,9 +23,16 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
     /**
      * @inheritDoc
      */
-    public function list(int $clientId): Collection|static
+    public function list(int $clientId, array $promotionIds = [], bool $active = null): Collection|static
     {
-        return Promotion::where('client_id', $clientId)->orderBy('name')->get();
+        $builder = Promotion::where('client_id', $clientId);
+        if (count($promotionIds) > 0) {
+            $builder->whereIn('id', $promotionIds);
+        }
+        if ($active !== null) {
+            $builder->where('active', $active);
+        }
+        return $builder->orderBy('name')->get();
     }
 
     /**

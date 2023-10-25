@@ -18,7 +18,7 @@ interface IServiceRepository extends IBaseRepository
     /**
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function list(int $clientId): Collection|static;
+    public function list(int $clientId, array $serviceIds = [], bool $active = null): Collection|static;
 
     /**
      * @param \App\Models\Service $service

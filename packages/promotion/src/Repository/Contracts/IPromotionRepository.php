@@ -18,7 +18,7 @@ interface IPromotionRepository extends IBaseRepository
     /**
      * @return \Illuminate\Database\Eloquent\Collection|$this
      */
-    public function list(int $clientId): Collection|static;
+    public function list(int $clientId, array $promotionIds = [], bool $active = null): Collection|static;
 
     /**
      * @param \App\Models\Promotion $promotion

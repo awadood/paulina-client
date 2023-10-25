@@ -22,18 +22,25 @@ class ProductRepository extends BaseRepository implements IProductRepository
     /**
      * @inheritDoc
      */
-    public function list(int $clientId): Collection|static
+    public function list(int $clientId, array $productIds = [], bool $active = null): Collection|static
     {
         $stock = ProductStock::where('client_id', $clientId)->first();
-        return Product::with('stockItemStatus')->with('group')
+        $builder = Product::with('stockItemStatus')->with('group')
             ->select('products.*')
             ->leftJoin('product_stock_item_statuses', function ($join) use ($stock) {
                 $join->on('products.id', '=', 'product_stock_item_statuses.product_id')
                     ->where('product_stock_item_statuses.product_stock_id', '=', $stock->id);
-            })
-            ->orderBy('active', 'desc')
-            ->orderBy('name')
-            ->get();
+            });
+
+        if (count($productIds) > 0) {
+            $builder->whereIn('products.id', $productIds);
+        }
+
+        if ($active !== null) {
+            $builder->where('active', $active);
+        }
+
+        return $builder->orderBy('active', 'desc')->orderBy('name')->get();
     }
 
     /**

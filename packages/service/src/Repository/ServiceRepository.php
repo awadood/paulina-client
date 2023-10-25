@@ -21,9 +21,19 @@ class ServiceRepository extends BaseRepository implements IServiceRepository
     /**
      * @inheritDoc
      */
-    public function list(int $clientId): Collection|static
+    public function list(int $clientId, array $serviceIds = [], bool $active = null): Collection|static
     {
-        return Service::with('group')->where('client_id', $clientId)->orderBy('name')->get();
+        $builder = Service::with('group')->where('client_id', $clientId);
+
+        if (count($serviceIds) > 0) {
+            $builder->whereIn('id', $serviceIds);
+        }
+
+        if ($active !== null) {
+            $builder->where('active', $active);
+        }
+
+        return $builder->orderBy('name')->get();
     }
 
     /**
