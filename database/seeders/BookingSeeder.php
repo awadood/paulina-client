@@ -18,6 +18,8 @@ class BookingSeeder extends Seeder
      */
     public function run()
     {
+        BookingStatus::truncate();
+        Booking::truncate();
         $days = 15;
         $date = (new Carbon())->subDays($days / 2);
         for ($i = 0; $i < $days; $i++) {
@@ -44,7 +46,7 @@ class BookingSeeder extends Seeder
 
         (Booking::create($this->getBooking(3, $date, '02:00:00', '02:45:00', 45, $c, 'UNPAID', 2, 3)))
             ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
-        (Booking::create($this->getBooking(3, $date, '02:45:00', '03:15:00', 30, $c, 'UNPAID', 3, 1)))
+        (Booking::create($this->getBooking(3, $date, '03:00:00', '03:15:00', 30, $c, 'UNPAID', 3, 1)))
             ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
         (Booking::create($this->getBooking(3, $date, '03:15:00', '04:00:00', 45, $c, 'UNPAID', 1, 5)))
             ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
@@ -57,6 +59,38 @@ class BookingSeeder extends Seeder
             ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
 
         (Booking::create($this->getBooking(5, $date, '05:00:00', '05:30:00', 30, $c, 'UNPAID', 3, 1)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+
+        //50% off billiage
+        (Booking::create($this->getBooking(1, $date, '06:00:00', '06:30:00', 30, $c, 'UNPAID', 3, 58)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(1, $date, '06:30:00', '07:15:00', 45, $c, 'UNPAID', 3, 35)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+
+        //free hair cut & blowdry with hair color
+        (Booking::create($this->getBooking(6, $date, '06:00:00', '07:30:00', 90, $c, 'UNPAID', 1, 112)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(6, $date, '07:30:00', '08:00:00', 30, $c, 'UNPAID', 1, 135)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(6, $date, '08:00:00', '08:45:00', 45, $c, 'UNPAID', 1, 70)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+
+        //20% off services and 5% off products for general customers
+        (Booking::create($this->getBooking(11, $date, '06:00:00', '07:30:00', 90, $c, 'UNPAID', 2, 45)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(11, $date, '07:30:00', '08:00:00', 30, $c, 'UNPAID', 2, 95)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+
+        //12 off mani pedi
+        (Booking::create($this->getBooking(4, $date, '07:30:00', '08:00:00', 30, $c, 'UNPAID', 3, 255)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(4, $date, '08:00:00', '08:30:00', 30, $c, 'UNPAID', 3, 165)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+        (Booking::create($this->getBooking(4, $date, '08:00:00', '08:30:00', 30, $c, 'UNPAID', 2, 205)))
+            ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
+
+        // no promotion available for this
+        (Booking::create($this->getBooking(5, $date, '08:30:00', '09:00:00', 30, $c, 'UNPAID', 2, 90)))
             ->statuses()->createMany([['state_code' => BookingState::SCHEDULED, 'modified_by' => 4]]);
     }
 
