@@ -8,6 +8,7 @@ use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use PASVL\Validation\Problems\ArrayFailedValidation;
 use PASVL\Validation\ValidatorBuilder;
+use RuntimeException;
 
 /**
  * It ensures that the array is either empty or contains integer value.
@@ -32,7 +33,7 @@ class IntegerArrayRule implements ValidationRule
         try {
             $builder = ValidatorBuilder::forArray($this->pattern);
             $builder->build()->validate($value);
-        } catch (ArrayFailedValidation $ex) {
+        } catch (ArrayFailedValidation | RuntimeException $ex) {
             $fail($ex->getMessage());
         }
     }
