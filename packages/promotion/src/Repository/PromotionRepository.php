@@ -32,7 +32,7 @@ class PromotionRepository extends BaseRepository implements IPromotionRepository
         if ($active !== null) {
             $builder->where('active', $active);
         }
-        return $builder->orderBy('name')->get();
+        return $builder->orderBy('name')->orderBy('description')->get();
     }
 
     /**

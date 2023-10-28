@@ -86,20 +86,16 @@ class PromotionService
     ): float {
         $amount = 0;
         $customer = $this->customerRepository->find($customerId);
-        $products = $this->productRepository->list($clientId, $productIds);
-        $services = $this->serviceRepository->list($clientId, $serviceIds);
+        $products = count($productIds) === 0 ? [] : $this->productRepository->list($clientId, $productIds);
+        $services = count($serviceIds) === 0 ? [] : $this->serviceRepository->list($clientId, $serviceIds);
         $promotions = $this->promotionRepository->list($clientId, $promotionIds);
 
-        if (
-            count($promotions) !== count($promotionIds)
-            || count($products) !== count($productIds)
-            || count($services) !== count($serviceIds)
-        ) {
+        if (count($promotions) !== count($promotionIds)) {
             throw new AuthorizationException;
         }
 
         $cart = [
-            Constant::CONDITION_CUSTOMER => $customer,
+            Constant::CONDITION_CUSTOMER => [$customer],
             Constant::CONDITION_PRODUCT => $products,
             Constant::CONDITION_SERVICE => $services,
         ];
