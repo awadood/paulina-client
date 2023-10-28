@@ -16,7 +16,12 @@ use Illuminate\Database\Eloquent\Collection;
 interface IPromotionRepository extends IBaseRepository
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @param int $clientId the client id
+     * @param array $promotionIds the IDs of the promotions to fetch. if it is
+     * an empty array then all the promotions against the given $clientId.
+     * @param boolean $active whether to fetch active or inactive promotions.
+     * if $active is null, both active/inactive promtions are fetched.
+     * @return \Illuminate\Database\Eloquent\Collection the fetched promotions
      */
     public function list(int $clientId, array $promotionIds = [], bool $active = null): Collection|static;
 

@@ -90,7 +90,7 @@ class PromotionService
         $customer = $this->customerRepository->find($customerId);
         $products = count($productIds) === 0 ? [] : $this->productRepository->list($clientId, $productIds);
         $services = count($serviceIds) === 0 ? [] : $this->serviceRepository->list($clientId, $serviceIds);
-        $promotions = $this->promotionRepository->list($clientId, $promotionIds);
+        $promotions = $this->promotionRepository->list($clientId, $promotionIds, true);
 
         if (count($promotions) !== count($promotionIds)) {
             throw new AuthorizationException;
@@ -129,6 +129,7 @@ class PromotionService
                 'name' => $promotion->name,
                 'description' => $promotion->description,
             ];
+            $appliedPromotions['models'][] = $promotion;
             $total += $amount;
         }
 

@@ -60,7 +60,7 @@ class DiscountVerifier
             $args = [
                 'item' => 'discount',
                 'payloadAmount' => round($discountToApply['amount'], 2),
-                'systemAmount' => round($amount, 2)
+                'systemAmount' => round($amount, 2),
             ];
             throw new CalcMismatchException(trans('system.bill.calc_mismatch', $args));
         }

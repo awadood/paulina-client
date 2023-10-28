@@ -13,6 +13,7 @@ use App\Models\Discount;
 use App\Models\IncomeSource;
 use App\Models\PaymentMethod;
 use App\Models\PaymentStatus;
+use App\Models\ProductStockItemStatus;
 use App\Models\Promotion;
 use App\Models\User;
 use App\Repository\Contracts\ICoreConfigDataRepository;
@@ -108,8 +109,8 @@ class BillingService
         /** @var \App\Models\Discount $discount */
         $discount = $this->discountVerifier->verify($clientId, $data['subtotal'], $data['discount']);
 
-        /** @var \Illuminate\Support\Collection $promotions */
-        $promotions = $this->promotionVerifier->verify($clientId, $data['promotions'], $data['services'], $data['products']);
+        /** @var \Illuminate\Database\Eloquent\Collection<Promotion> $promotions */
+        $promotions = $this->promotionVerifier->verify($clientId, $bookings, $products, $data);
 
         /** @var array $taxes contains keys named as gst, vat, other, models */
         $taxes = $this->taxVerifier->verify($clientId, $this->coreConfig, $data);

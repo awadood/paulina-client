@@ -6,6 +6,7 @@ namespace Paulina\Booking\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Bill;
+use Arr;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Paulina\Booking\Http\Requests\BillRequest;
@@ -117,7 +118,7 @@ class BillController extends Controller
             $data['promotions']
         );
 
-        return response()->json($appliedPromotions);
+        return response()->json(Arr::except($appliedPromotions, 'models'));
     }
 
     /**
