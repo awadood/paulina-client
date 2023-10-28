@@ -108,7 +108,7 @@ class BillController extends Controller
     {
         $data = $request->validated();
 
-        $amount = $this->promotionService->calculatePromotionAmount(
+        $appliedPromotions = $this->promotionService->calculatePromotionAmount(
             (int) session('client_id'),
             $data['customer_id'],
             Carbon::createFromFormat('Y-m-d', $data['billing_date']),
@@ -117,7 +117,7 @@ class BillController extends Controller
             $data['promotions']
         );
 
-        return response()->json(['amount' => $amount]);
+        return response()->json($appliedPromotions);
     }
 
     /**

@@ -74,6 +74,7 @@ class PromotionService
      * @param array $serviceIds
      * @param array $productIds
      * @param array $promotionIds
+     * @return array the total amount and applied promotions with their amounts
      * @throws \Paulina\Promotion\Exceptions\PromotionNotApplicableException
      */
     public function calculatePromotionAmount(
@@ -83,8 +84,9 @@ class PromotionService
         array $serviceIds,
         array $productIds,
         array $promotionIds
-    ): float {
-        $amount = 0;
+    ): array {
+        $appliedPromotions = [];
+        $total = 0;
         $customer = $this->customerRepository->find($customerId);
         $products = count($productIds) === 0 ? [] : $this->productRepository->list($clientId, $productIds);
         $services = count($serviceIds) === 0 ? [] : $this->serviceRepository->list($clientId, $serviceIds);
@@ -101,6 +103,7 @@ class PromotionService
         ];
 
         foreach ($promotions as $promotion) {
+            $amount = 0;
             if ($billingDate->between($promotion->from_date, $promotion->to_date)) {
                 $rules = unserialize($promotion->rules_serialized);
                 $anyRuleMatched = false;
@@ -119,8 +122,17 @@ class PromotionService
             } else {
                 throw new PromotionNotApplicableException(trans('system.bill.promo_out_of_date'));
             }
+
+            $appliedPromotions['promotions'][] = [
+                'id' => $promotion->id,
+                'amount' => $amount,
+                'name' => $promotion->name,
+                'description' => $promotion->description,
+            ];
+            $total += $amount;
         }
 
-        return $amount;
+        $appliedPromotions['total'] = $total;
+        return $appliedPromotions;
     }
 }
