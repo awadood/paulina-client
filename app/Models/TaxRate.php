@@ -28,6 +28,8 @@ class TaxRate extends AbstractLogModel
         'active',
     ];
 
+    protected $casts = ['amount' => 'float'];
+
     // Relationships
 
     /**
@@ -43,6 +45,6 @@ class TaxRate extends AbstractLogModel
      */
     public function calculations(): HasMany
     {
-        return $this->hasMany(PromotionCoupon::class);
+        return $this->hasMany(TaxCalculation::class);
     }
 }

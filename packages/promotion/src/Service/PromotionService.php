@@ -7,11 +7,11 @@ namespace Paulina\Promotion\Service;
 use App\Models\Promotion;
 use Carbon\Carbon;
 use Illuminate\Auth\Access\AuthorizationException;
-use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Customer\Repository\Contracts\ICustomerRepository;
 use Paulina\Product\Repository\Contracts\IProductRepository;
 use Paulina\Promotion\Exceptions\PromotionNotApplicableException;
 use Paulina\Promotion\Repository\Contracts\IPromotionRepository;
+use Paulina\Promotion\Transformers\PromotionTransformer;
 use Paulina\Promotion\Util\Constant;
 use Paulina\Service\Repository\Contracts\IServiceRepository;
 
@@ -22,7 +22,6 @@ use Paulina\Service\Repository\Contracts\IServiceRepository;
  */
 class PromotionService
 {
-    private IBillRepository $billRepository;
     private ICustomerRepository $customerRepository;
     private IProductRepository $productRepository;
     private IPromotionRepository $promotionRepository;
@@ -32,7 +31,6 @@ class PromotionService
     private ConditionService $conditionService;
 
     public function __construct(
-        IBillRepository $billRepository,
         ICustomerRepository $customerRepository,
         IProductRepository $productRepository,
         IPromotionRepository $promotionRepository,
@@ -40,7 +38,6 @@ class PromotionService
         ActionService $actionService,
         ConditionService $conditionService
     ) {
-        $this->billRepository = $billRepository;
         $this->customerRepository = $customerRepository;
         $this->productRepository = $productRepository;
         $this->promotionRepository = $promotionRepository;
@@ -74,7 +71,8 @@ class PromotionService
      * @param array $serviceIds
      * @param array $productIds
      * @param array $promotionIds
-     * @return array the total amount and applied promotions with their amounts
+     * @return array the total amount and applied promotions with their amounts.
+     * the array has three keys: calculations, models, total
      * @throws \Paulina\Promotion\Exceptions\PromotionNotApplicableException
      */
     public function calculatePromotionAmount(
@@ -123,17 +121,17 @@ class PromotionService
                 throw new PromotionNotApplicableException(trans('system.bill.promo_out_of_date'));
             }
 
-            $appliedPromotions['promotions'][] = [
+            $appliedPromotions['calculations'][] = [
                 'id' => $promotion->id,
                 'amount' => $amount,
                 'name' => $promotion->name,
                 'description' => $promotion->description,
             ];
-            $appliedPromotions['models'][] = $promotion;
             $total += $amount;
         }
 
         $appliedPromotions['total'] = $total;
+        $appliedPromotions['models'] = fractal($promotions, PromotionTransformer::class)->toArray();
         return $appliedPromotions;
     }
 }
