@@ -69,13 +69,13 @@ interface IBillRepository
     public function findApplicablePromotion(int $clientId, int $promotionId): ?Promotion;
 
     /**
-     * finds the applicable taxes other than gst and vat.
+     * finds the all the tax rates for all the active tax rules. There should
+     * be a way to make use of tax classes. As of now, tax classes are ignored.
      *
      * @param int $clientId
-     * @param int $promotionId
      * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function findApplicableOtherTaxes(int $clientId): Collection;
+    public function findApplicableTaxRates(int $clientId): Collection;
 
     /**
      * finds bill with its refunds and customer arrears. It ensures the bill

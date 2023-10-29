@@ -109,11 +109,11 @@ class BillingService
         /** @var \App\Models\Discount $discount */
         $discount = $this->discountVerifier->verify($clientId, $data['subtotal'], $data['discount']);
 
-        /** @var \Illuminate\Database\Eloquent\Collection<Promotion> $promotions */
+        /** @var array $promotions contains three keys: calculations, models, total */
         $promotions = $this->promotionVerifier->verify($clientId, $bookings, $products, $data);
 
-        /** @var array $taxes contains keys named as gst, vat, other, models */
-        $taxes = $this->taxVerifier->verify($clientId, $this->coreConfig, $data);
+        /** @var array $taxes contains three keys: calculations, models, total */
+        $taxes = $this->taxVerifier->verify($clientId, $data);
 
         $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
         $this->updateStockItemStatus($products, $data['products']);
@@ -208,14 +208,13 @@ class BillingService
         Collection $bookings,
         Collection $products,
         ?Discount $discount,
-        ?SupportCollection $promotions,
+        ?array $promotions,
         ?array $taxes,
         array $data
     ): array {
         $transformedBookings = fractal($bookings, new BookingTransformer)->toArray();
         $transformedProducts = fractal($products, new ItemStatusTransformer)->toArray();
         $transformedDiscount = fractal($discount, new DiscountTransformer)->toArray();
-        $transformedPromotions = fractal($promotions, new PromotionTransformer)->toArray();
 
         //add quantity sold and final price into transformed products
         foreach ($transformedProducts as $key => $product) {
@@ -232,7 +231,7 @@ class BillingService
             'tx_year_month' => (int) Carbon::parse($data['tx_date'])->format('Ym'),
             'subtotal' => $data['subtotal'],
             'discount' => $data['discount'] ? $data['discount']['amount'] : 0,
-            'promotion' => $data['promotion'] ? $data['promotion']['amount'] : 0,
+            'promotion' => $data['promotion'] ? $data['promotion']['total'] : 0,
             'tax' => $data['tax'] ?? 0,
             'previous_balance' => $data['pending'],
             'total' => $data['total'],
@@ -248,7 +247,7 @@ class BillingService
             'products_serialized' => $products->count() > 0 ? serialize($transformedProducts) : null,
             'taxes_serialized' => $taxes ? serialize($taxes) : null,
             'discount_serialized' => $discount ? serialize($transformedDiscount) : null,
-            'promotion_serialized' => $promotions ? serialize($transformedPromotions) : null,
+            'promotions_serialized' => $promotions ? serialize($promotions) : null,
             'package_serialized' => null,
             'package_id' => null,
             'customer_id' => $data['customer_id'],
@@ -494,8 +493,9 @@ class BillingService
         }
 
         if ($data['promotion']) {
-            $promotion = $data['promotion'];
-            $entries[] = ['debit' => $promotion['amount'], 'dr_id' => CoaLevel3::PROMOTION, 'promotion_id' => $promotion['id']];
+            foreach ($data['promotion']['promotions'] as $promotion) {
+                $entries[] = ['debit' => $promotion['amount'], 'dr_id' => CoaLevel3::PROMOTION, 'promotion_id' => $promotion['id']];
+            }
         }
 
         // if ($data['package']) {
@@ -564,19 +564,9 @@ class BillingService
         }
 
         $taxEntries = [];
-        if ($taxes && $taxes['gst']['amount']) {
-            $taxEntries[] = ['credit' => $taxes['gst']['amount'], 'cr_id' => CoaLevel3::GST_PAYABLE];
-        }
-        if ($taxes && $taxes['vat']['amount']) {
-            $taxEntries[] = ['credit' => $taxes['vat']['amount'], 'cr_id' => CoaLevel3::VAT_PAYABLE];
-        }
-        if ($taxes && $taxes['other']) {
-            foreach ($taxes['other'] as $tax) {
-                $taxEntries[] = [
-                    'credit' => $tax['amount'],
-                    'cr_id' => CoaLevel3::OTHER_TAXES_PAYABLE,
-                    'tax_id' => $tax['id']
-                ];
+        if ($taxes && $taxes['calculations']) {
+            foreach ($taxes['calculations'] as $tax) {
+                $taxEntries[] = ['credit' => $tax['amount'], 'cr_id' => CoaLevel3::OTHER_TAXES_PAYABLE, 'tax_id' => $tax['id']];
             }
         }
 

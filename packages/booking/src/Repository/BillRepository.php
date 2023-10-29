@@ -14,7 +14,7 @@ use App\Models\PaymentStatus;
 use App\Models\ProductStock;
 use App\Models\ProductStockItemStatus;
 use App\Models\Promotion;
-use App\Models\Tax;
+use App\Models\TaxRate;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -89,9 +89,14 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function findApplicableOtherTaxes(int $clientId): Collection
+    public function findApplicableTaxRates(int $clientId): Collection
     {
-        return Tax::where('client_id', $clientId)->where('active', true)->get();
+        return TaxRate::select('tax_rates.*')
+            ->join('tax_calculations', 'tax_rates.id', '=', 'tax_calculations.tax_rate_id')
+            ->join('tax_rules', 'tax_calculations.tax_rule_id', '=', 'tax_rules.id')
+            ->where('tax_rules.client_id', $clientId)
+            ->where('tax_rules.active', true)
+            ->get();
     }
 
     /**
