@@ -42,11 +42,11 @@ class PromotionVerifier
      * @throws \Paulina\Booking\Exceptions\CalcMismatchException if the calculated
      * amount mismatches with amount in <var>$promtionToApply</var>
      */
-    public function verify(int $clientId, Collection $bookings, Collection $products, array $data): Collection
+    public function verify(int $clientId, Collection $bookings, Collection $products, array $data): ?array
     {
         // do not proceed if there is no promotion to apply
         if (!$data['promotion']) {
-            return new Collection([]);
+            return null;
         }
 
         $serviceIds = $bookings->pluck('service_id')->all();
@@ -73,6 +73,6 @@ class PromotionVerifier
             throw new CalcMismatchException(trans('system.bill.calc_mismatch', $args));
         }
 
-        return new Collection($appliedPromotions['models']);
+        return $appliedPromotions;
     }
 }
