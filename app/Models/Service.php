@@ -24,6 +24,7 @@ class Service extends AbstractLogModel
         'active',
         'income_source_code',
         'group_id',
+        'tax_class_id',
         'client_id',
     ];
 

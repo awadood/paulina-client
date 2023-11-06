@@ -127,6 +127,7 @@ class ServiceController extends Controller
             'notes' => ['nullable', 'string', 'max:255'],
             'income_source_code' => ['required', 'in:' . IncomeSource::SALON . ',' . IncomeSource::SPA],
             'group_id' => ['required', 'integer'],
+            'tax_class_id' => ['required', 'integer'],
         ];
         if ($update) {
             $rules['active'] = ['required'];
