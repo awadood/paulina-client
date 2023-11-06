@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Paulina\Tax\Repository;
 
+use App\Models\TaxClass;
 use App\Models\TaxRate;
 use App\Repository\BaseRepository;
 use Illuminate\Database\Eloquent\Collection;
@@ -21,9 +22,17 @@ class TaxRepository extends BaseRepository implements ITaxRepository
     /**
      * @inheritDoc
      */
-    public function list(int $clientId): Collection|static
+    public function list(int $clientId): Collection
     {
         return TaxRate::orderBy('code')->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function listTaxClasses(int $clientId): Collection
+    {
+        return TaxClass::all();
     }
 
     /**

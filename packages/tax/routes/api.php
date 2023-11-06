@@ -16,6 +16,9 @@ use Paulina\Tax\Http\Controllers\TaxController;
 |
 */
 
+Route::get('/tax/classes', [TaxController::class, 'listTaxClasses'])
+    ->name(config('permission.route.client.tax-index'));
+
 Route::get('/taxes', [TaxController::class, 'index'])
     ->name(config('permission.route.client.tax-index'));
 Route::post('/taxes', [TaxController::class, 'store'])

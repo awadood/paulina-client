@@ -19,9 +19,17 @@ interface ITaxRepository extends IBaseRepository
      * lists all the taxes active/inactive
      *
      * @param int $clientId
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function list(int $clientId): Collection|static;
+    public function list(int $clientId): Collection;
+
+    /**
+     * lists all the tax classes active/inactive
+     *
+     * @param int $clientId
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function listTaxClasses(int $clientId): Collection;
 
     /**
      * @param \App\Models\Tax $tax

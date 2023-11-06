@@ -6,7 +6,6 @@ namespace Paulina\Tax\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Rules\LetterSpaceNumRule;
-use App\Models\DiscountType;
 use App\Models\TaxRate;
 use Illuminate\Http\JsonResponse;
 use Paulina\Tax\Repository\Contracts\ITaxRepository;
@@ -35,6 +34,17 @@ class TaxController extends Controller
     {
         $taxes = $this->repository->list((int) session('client_id'));
         return response()->json(fractal()->collection($taxes)->transformWith(new TaxTransformer())->toArray());
+    }
+
+    /**
+     * Display a listing of the tax classes.
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function listTaxClasses(): JsonResponse
+    {
+        $taxClasses = $this->repository->listTaxClasses((int) session('client_id'));
+        return response()->json($taxClasses);
     }
 
     /**
