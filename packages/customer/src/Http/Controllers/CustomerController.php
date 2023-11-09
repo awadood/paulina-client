@@ -43,19 +43,13 @@ class CustomerController extends Controller
      */
     public function search(): JsonResponse
     {
-        $data = request()->validate([
-            'name' => ['nullable', 'string', 'min:3'],
-            'contact_number' => ['nullable', 'string', 'min:3'],
-        ]);
-
+        $data = request()->validate(['query' => ['required', 'string', 'min:3']]);
         if (count($data) === 0) {
             return response()->json([]);
         }
 
-        $criteria = [];
-        foreach ($data as $column => $query) {
-            $criteria[] = ['col' => $column, 'op' => 'like', 'value' => '%' . $query . '%'];
-        }
+        $criteria[] = ['col' => 'name', 'op' => 'like', 'value' => '%' . $data['query'] . '%'];
+        $criteria[] = ['col' => 'contact_number', 'op' => 'like', 'value' => '%' . $data['query'] . '%'];
 
         $customers = $this->repository->search((int)session('client_id'), $criteria);
         return response()->json(fractal()->collection($customers)->transformWith(new CustomerTransformer())->toArray());
