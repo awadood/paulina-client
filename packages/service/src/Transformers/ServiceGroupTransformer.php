@@ -23,6 +23,7 @@ class ServiceGroupTransformer extends TransformerAbstract
         return [
             'id' => $serviceGroup->id,
             'name' => $serviceGroup->name,
+            'default' => $serviceGroup->default,
             'active' => $serviceGroup->active,
         ];
     }

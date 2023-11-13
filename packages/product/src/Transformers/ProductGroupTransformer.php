@@ -23,6 +23,7 @@ class ProductGroupTransformer extends TransformerAbstract
         return [
             'id' => $productGroup->id,
             'name' => $productGroup->name,
+            'default' => $productGroup->default,
             'active' => $productGroup->active,
         ];
     }
