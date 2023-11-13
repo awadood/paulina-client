@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Models;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class ServiceGroup extends AbstractLogModel
 {
-    protected $fillable = ['name', 'active', 'client_id'];
+    protected $fillable = ['name', 'default', 'active', 'client_id'];
 
     // Relationships
 
