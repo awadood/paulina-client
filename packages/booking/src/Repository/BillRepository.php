@@ -91,6 +91,12 @@ class BillRepository implements IBillRepository
      */
     public function findApplicableTaxRates(int $clientId): Collection
     {
+        /*
+         * the tax rules and classes are not available for end-user for now. In
+         * future, GUIs for tax rules and class may be provided. As of now, it is
+         * assumed that each client has one rule by default, and all the tax rates
+         * are retrieved based on that rule
+         */
         return TaxRate::select('tax_rates.*')
             ->join('tax_calculations', 'tax_rates.id', '=', 'tax_calculations.tax_rate_id')
             ->join('tax_rules', 'tax_calculations.tax_rule_id', '=', 'tax_rules.id')

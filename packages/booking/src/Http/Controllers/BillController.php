@@ -45,16 +45,6 @@ class BillController extends Controller
     }
 
     /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\JsonResponse
-     */
-    // public function index(): JsonResponse
-    // {
-    //     return response()->json([], 201);
-    // }
-
-    /**
      * Creates bill for a customer.
      *
      * @param \Paulina\Booking\Http\Requests\BillRequest $request

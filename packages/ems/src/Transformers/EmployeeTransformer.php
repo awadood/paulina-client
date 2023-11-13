@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paulina\Ems\Transformers;
@@ -47,7 +48,8 @@ class EmployeeTransformer extends TransformerAbstract
             'designation_id' => $employee->designation_id,
             'user_status_code' => $employee->user?->user_status_code,
             'user_status_reason' => $employee->user?->user_status_reason,
-            'services' => fractal($employee->services, new class extends TransformerAbstract {
+            'services' => fractal($employee->services, new class extends TransformerAbstract
+            {
                 public function transform($service)
                 {
                     return [

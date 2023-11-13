@@ -217,6 +217,7 @@ The rules for a promotion look like
 
 ```php
 <?php
+
 declare(strict_types=1);
 
 $promotionRules = [
