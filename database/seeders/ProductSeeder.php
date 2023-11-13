@@ -21,7 +21,7 @@ class ProductSeeder extends Seeder
         ProductGroup::truncate();
 
         ProductStock::create(['title' => 'Default', 'client_id' => 1]);
-        ProductGroup::create(['name' => 'General', 'client_id' => 1]);
+        ProductGroup::create(['name' => 'General', 'default' => true, 'client_id' => 1]);
 
         if (env('APP_ENV') !== 'production') {
             Product::truncate();
