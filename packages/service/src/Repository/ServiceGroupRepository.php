@@ -25,7 +25,8 @@ class ServiceGroupRepository extends BaseRepository implements IServiceGroupRepo
     {
         return ServiceGroup::where('client_id', $clientId)
             ->where('active', true)
-            ->orderBy('name')
+            ->orderBy('default', 'desc')
+            ->orderBy('name', 'asc')
             ->get();
     }
 

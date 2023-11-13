@@ -25,7 +25,8 @@ class ProductGroupRepository extends BaseRepository implements IProductGroupRepo
     {
         return ProductGroup::where('client_id', $clientId)
             ->orderBy('active', 'desc')
-            ->orderBy('name')
+            ->orderBy('default', 'desc')
+            ->orderBy('name', 'asc')
             ->get();
     }
 

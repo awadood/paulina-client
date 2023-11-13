@@ -23,7 +23,11 @@ class CustomerGroupRepository extends BaseRepository implements ICustomerGroupRe
      */
     public function list(int $clientId): Collection|static
     {
-        return CustomerGroup::where('client_id', $clientId)->where('active', true)->orderBy('name')->get();
+        return CustomerGroup::where('client_id', $clientId)
+            ->where('active', true)
+            ->orderBy('default', 'desc')
+            ->orderBy('name', 'asc')
+            ->get();
     }
 
     /**
