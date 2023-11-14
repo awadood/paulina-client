@@ -346,8 +346,8 @@ return new class extends Migration
             $table->text('notes')->nullable();
             $table->string('user_name');
             $table->text('bookings_serialized')->nullable()->comment('It is an array of bookings');
-            $table->text('discount_serialized')->nullable();
-            $table->text('promotion_serialized')->nullable();
+            $table->text('discount_serialized')->nullable()->comment('only one discount is applicable');
+            $table->text('promotions_serialized')->nullable()->comment('It is an array of promotions');
             $table->text('products_serialized')->nullable()->comment('It is an array of products');
             $table->text('taxes_serialized')->nullable()->comment('It is an array keyed as gst, vat, other, models');
             $table->text('package_serialized')->nullable();
