@@ -64,11 +64,11 @@ class PromotionVerifier
             $promotionIds
         );
 
-        if ($appliedPromotions['total'] !== $data['promotion']['total']) {
+        if (round($appliedPromotions['total'], 2) !== round($data['promotion']['total'], 2)) {
             $args = [
                 'item' => 'promotion',
-                'payloadAmount' => $data['promotion']['total'],
-                'systemAmount' => $appliedPromotions['total'],
+                'payloadAmount' => round($data['promotion']['total'], 2),
+                'systemAmount' => round($appliedPromotions['total'], 2),
             ];
             throw new CalcMismatchException(trans('system.bill.calc_mismatch', $args));
         }
