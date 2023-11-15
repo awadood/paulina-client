@@ -40,7 +40,7 @@ class BillTransformer extends TransformerAbstract
             'user_name' => $bill->user_name,
             'bookings_serialized' => $bill->bookings_serialized !== null ? unserialize($bill->bookings_serialized) : null,
             'discount_serialized' => $bill->discount_serialized !== null ? unserialize($bill->discount_serialized) : null,
-            'promotion_serialized' => $bill->promotion_serialized !== null ? unserialize($bill->promotion_serialized) : null,
+            'promotions_serialized' => $bill->promotions_serialized !== null ? unserialize($bill->promotions_serialized) : null,
             'products_serialized' => $bill->products_serialized !== null ? unserialize($bill->products_serialized) : null,
             'taxes_serialized' => $bill->taxes_serialized !== null ? unserialize($bill->taxes_serialized) : null,
             'package' => $bill->package_serialized !== null ? unserialize($bill->package_serialized) : null,
