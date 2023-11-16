@@ -108,6 +108,14 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
+    public function findJournals(int $billId): Collection
+    {
+        return Journal::with('entries')->where('bill_id', $billId)->orderBy('id')->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function findBill(int $clientId, int $billId): ?Bill
     {
         return Bill::with('refunds')->where('client_id', $clientId)->where('id', $billId)->first();
@@ -141,6 +149,26 @@ class BillRepository implements IBillRepository
         foreach ($stockItemStatuses as $itemStatus) {
             $itemStatus->save();
         }
+
+        DB::commit();
+
+        return $bill;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function cancelBill(Bill $bill, array $vouchersData): Bill
+    {
+        DB::beginTransaction();
+
+        foreach ($vouchersData as $voucher) {
+            /** @var \App\Models\Journal $journal */
+            $journal = $bill->journals()->create($voucher['journal']);
+            $journal->entries()->createMany($voucher['entries']);
+        }
+
+        $bill->save();
 
         DB::commit();
 

@@ -14,6 +14,7 @@ use Paulina\Booking\Http\Requests\PromotionCalcRequest;
 use Paulina\Booking\Http\Requests\RefundRequest;
 use Paulina\Booking\Repository\Contracts\IBillRepository;
 use Paulina\Booking\Service\BillingService;
+use Paulina\Booking\Service\CancelService;
 use Paulina\Booking\Service\RefundService;
 use Paulina\Booking\Transformers\BillTransformer;
 use Paulina\Booking\Transformers\BookingTransformer;
@@ -27,6 +28,7 @@ use Paulina\Promotion\Service\PromotionService;
 class BillController extends Controller
 {
     private BillingService $billingService;
+    private CancelService $cancelService;
     private RefundService $refundService;
     private PromotionService $promotionService;
 
@@ -34,11 +36,13 @@ class BillController extends Controller
 
     public function __construct(
         BillingService $billingService,
+        CancelService $cancelService,
         RefundService $refundService,
         PromotionService $promotionService,
         IBillRepository $billRepository
     ) {
         $this->billingService = $billingService;
+        $this->cancelService = $cancelService;
         $this->refundService = $refundService;
         $this->promotionService = $promotionService;
         $this->billRepository = $billRepository;
@@ -119,6 +123,21 @@ class BillController extends Controller
      */
     public function show(Bill $bill): JsonResponse
     {
+        return response()->json(fractal()->item($bill)->transformWith(new BillTransformer())->toArray());
+    }
+
+    /**
+     * It cancels the bill and reverse the account transactions
+     *
+     * @param \App\Models\Bill $bill
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function cancelBill(Bill $bill): JsonResponse
+    {
+        $data = request()->validate(['reason' => ['required', 'string', 'max:255']]);
+
+        $this->cancelService->cancelBill(auth()->user(), $bill, $data['reason']);
+
         return response()->json(fractal()->item($bill)->transformWith(new BillTransformer())->toArray());
     }
 }

@@ -340,7 +340,7 @@ class BillingService
     ): array {
         $vouchers = [];
 
-        //prepare jv journal, journel entries, and add to vouchers
+        //prepare jv journal, journal entries, and add to vouchers
         $journal = $this->prepareJournal($clientId, Journal::TX_JV, $data);
         $entries1 = $this->debitReceivable($data['total']);
         $entries2 = $this->debitExpenditures($data);
@@ -349,7 +349,7 @@ class BillingService
         $arrear = $this->prepareCustomerArrear($journal, $entries, $voucherCategory);
         $vouchers[] = ['journal' => $journal, 'entries' => $entries, 'arrear' => $arrear];
 
-        //prepare crv journal, journel entries, and add to vouchers
+        //prepare crv journal, journal entries, and add to vouchers
         if ($data['payment']['cash'] > 0) {
             $journal = $this->prepareJournal($clientId, Journal::TX_CRV, $data);
             $entries1 = $this->debitCashBalance($data['payment']['cash']);
@@ -359,7 +359,7 @@ class BillingService
             $vouchers[] = ['journal' => $journal, 'entries' => $entries, 'arrear' => $arrear];
         }
 
-        //prepare brv journal, journel entries, and add to vouchers
+        //prepare brv journal, journal entries, and add to vouchers
         if ($data['payment']['credit_card'] > 0 || $data['payment']['debit_card'] > 0) {
             $journal = $this->prepareJournal($clientId, Journal::TX_BRV, $data);
             $entries1 = $this->debitBankBalances($data['payment']);
@@ -373,7 +373,7 @@ class BillingService
     }
 
     /**
-     * It looks for CONSIDER_GOOD head in the general journel to prepare data
+     * It looks for CONSIDER_GOOD head in the general journal to prepare data
      * for customer_arrears. It is believed to have only one CONSIDER_GOOD in
      * a single voucher. If it is found more than once then only the last found
      * value of CONSIDER_GOOD will added to arrears.
@@ -390,14 +390,14 @@ class BillingService
         }
 
         $arrear = ['is_adjustment' => $journal['is_adjustment'], 'customer_id' => $journal['customer_id']];
-        foreach ($entries as $journel) {
-            if (Arr::exists($journel, 'dr_id') && $journel['dr_id'] === CoaLevel3::CONSIDER_GOOD) {
-                $arrear['receivable_amount'] = $journel['debit'];
+        foreach ($entries as $journal) {
+            if (Arr::exists($journal, 'dr_id') && $journal['dr_id'] === CoaLevel3::CONSIDER_GOOD) {
+                $arrear['receivable_amount'] = $journal['debit'];
                 $arrear['received_amount'] = 0;
             }
-            if (Arr::exists($journel, 'cr_id') && $journel['cr_id'] === CoaLevel3::CONSIDER_GOOD) {
+            if (Arr::exists($journal, 'cr_id') && $journal['cr_id'] === CoaLevel3::CONSIDER_GOOD) {
                 $arrear['receivable_amount'] = 0;
-                $arrear['received_amount'] = $journel['credit'];
+                $arrear['received_amount'] = $journal['credit'];
             }
         }
 

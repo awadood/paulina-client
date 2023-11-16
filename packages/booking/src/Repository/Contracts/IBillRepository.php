@@ -78,6 +78,15 @@ interface IBillRepository
     public function findApplicableTaxRates(int $clientId): Collection;
 
     /**
+     * finds the all the journals and their entries for the given bill id.
+     *
+     * @param int $clientId
+     * @param int $billId
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function findJournals(int $billId): Collection;
+
+    /**
      * finds bill with its refunds and customer arrears. It ensures the bill
      * belongs to the client.
      * 
@@ -100,6 +109,16 @@ interface IBillRepository
         Collection $bookings,
         Collection $stockItemStatuses
     ): Bill;
+
+    /**
+     * Marks the bill as canceled, updated the notes for canceling bill.
+     * Generates the new vouchers to reverse the transactions.
+     *
+     * @param \App\Models\Bill $bill
+     * @param array $vouchersData
+     * @return \App\Models\Bill
+     */
+    public function cancelBill(Bill $bill, array $vouchersData): Bill;
 
     /**
      * @param array $billData

@@ -295,7 +295,7 @@ class RefundService
         ?array $taxes,
         array $data
     ): array {
-        //prepare cpv journal, journel entries, and add to vouchers
+        //prepare cpv journal, journal entries, and add to vouchers
         $journal = $this->prepareJournal($clientId, Journal::TX_CPV, $customerId, $data);
         $entries1 = $this->debitIncomeAndLiabilities($bookings, $products, $taxes);
         $entries2 = $this->creditCashBalance($data['total']);
