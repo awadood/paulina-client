@@ -64,4 +64,6 @@ Route::get('/bills/{bill}', [BillController::class, 'show'])
 
 Route::post('/bills/refund', [BillController::class, 'refund'])
     ->name(config('permission.route.client.bill-refund'));
-//});
+
+Route::post('/bills/cancel/{bill}', [BillController::class, 'cancelBill'])
+    ->name(config('permission.route.client.bill-cancel'));

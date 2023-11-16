@@ -406,6 +406,7 @@ return [
             'bill-create' => 'Create Bill',
             'bill-show' => 'Show Bill',
             'bill-refund' => 'Refund Item',
+            'bill-cancel' => 'Cancel Bill',
         ],
     ],
 ];
