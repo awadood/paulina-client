@@ -7,18 +7,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class CashbookEntry
+ * Class JournalEntry
  * @package App\Models
  * @author Abdul Wadood
  */
-class CashbookEntry extends AbstractLogModel
+class JournalEntry extends AbstractLogModel
 {
     protected $fillable = [
         'debit',
         'credit',
         'dr_id',
         'cr_id',
-        'cashbook_id',
+        'journal_id',
         'service_id',
         'product_id',
         'employee_id',
@@ -53,9 +53,9 @@ class CashbookEntry extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function cashbook(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function journal(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
-        return $this->belongsTo(Cashbook::class);
+        return $this->belongsTo(Journal::class);
     }
 
     /**

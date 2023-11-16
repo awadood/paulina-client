@@ -8,7 +8,7 @@ use App\Models\Bill;
 use App\Models\BillRefund;
 use App\Models\Booking;
 use App\Models\BookingState;
-use App\Models\Cashbook;
+use App\Models\Journal;
 use App\Models\Discount;
 use App\Models\PaymentStatus;
 use App\Models\ProductStock;
@@ -124,12 +124,12 @@ class BillRepository implements IBillRepository
         $bill = Bill::create($billData);
 
         foreach ($vouchersData as $voucher) {
-            /** @var \App\Models\Cashbook $cashbook */
-            $cashbook = $bill->cashbooks()->create($voucher['cashbook']);
-            $cashbook->entries()->createMany($voucher['entries']);
+            /** @var \App\Models\Journal $journal */
+            $journal = $bill->journals()->create($voucher['journal']);
+            $journal->entries()->createMany($voucher['entries']);
             if ($voucher['arrear']) {
                 $voucher['arrear']['bill_id'] = $bill->id;
-                $cashbook->arrear()->create($voucher['arrear']);
+                $journal->arrear()->create($voucher['arrear']);
             }
         }
 
@@ -158,9 +158,9 @@ class BillRepository implements IBillRepository
         $billRefund = BillRefund::create($billData);
 
         foreach ($voucherData as $voucher) {
-            /** @var \App\Models\Cashbook $cashbook */
-            $cashbook = Cashbook::create($voucher['cashbook']);
-            $cashbook->entries()->createMany($voucher['entries']);
+            /** @var \App\Models\Journal $journal */
+            $journal = Journal::create($voucher['journal']);
+            $journal->entries()->createMany($voucher['entries']);
         }
 
         $bookingIds = collect($bookings)->pluck('id');

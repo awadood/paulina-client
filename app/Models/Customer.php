@@ -75,9 +75,9 @@ class Customer extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
-    public function cashbooks(): BelongsToMany
+    public function journals(): BelongsToMany
     {
-        return $this->belongsToMany(Cashbook::class)->withTimestamps();
+        return $this->belongsToMany(Journal::class)->withTimestamps();
     }
 
     /**

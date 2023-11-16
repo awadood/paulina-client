@@ -18,7 +18,7 @@ class CustomerArrear extends AbstractLogModel
         'received_amount',
         'receivable_amount',
         'is_adjustment',
-        'cashbook_id',
+        'journal_id',
         'bill_id',
         'customer_id',
     ];
@@ -49,8 +49,8 @@ class CustomerArrear extends AbstractLogModel
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
-    public function cashbook(): HasOne
+    public function journal(): HasOne
     {
-        return $this->hasOne(Cashbook::class);
+        return $this->hasOne(Journal::class);
     }
 }

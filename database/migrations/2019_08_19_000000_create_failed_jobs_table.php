@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
@@ -9,7 +10,8 @@ use Illuminate\Support\Facades\Schema;
  * creates failed jobs table
  * @author Abdul Wadood
  */
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      *

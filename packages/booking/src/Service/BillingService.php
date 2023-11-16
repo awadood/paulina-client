@@ -6,7 +6,7 @@ namespace Paulina\Booking\Service;
 
 use App\Models\Bill;
 use App\Models\Booking;
-use App\Models\Cashbook;
+use App\Models\Journal;
 use App\Models\CoaLevel3;
 use App\Models\CoreConfig;
 use App\Models\Discount;
@@ -82,8 +82,8 @@ class BillingService
 
     /**
      * It creates a bill for the sold services and/or products. The process
-     * involves inserting records into the tables: bills, cashbooks,
-     * cashbook_entries, customer_arrears, and updates payment information
+     * involves inserting records into the tables: bills, journals,
+     * journal_entries, customer_arrears, and updates payment information
      * of the bookings, and product_stock_item_statuses.
      *
      * @param int $clientId
@@ -283,7 +283,7 @@ class BillingService
 
     /**
      * It prepares data for a single voucher that is either CRV or BRV. The
-     * prepared data is ready to be inserted into cashbooks, cashbook_entries
+     * prepared data is ready to be inserted into journals, journal_entries
      * tables.
      *
      * @param int $clientId
@@ -292,7 +292,7 @@ class BillingService
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array|null $taxes
      * @param array $data
-     * @return array contains two keys cashbook and entries
+     * @return array contains two keys journal and entries
      * @throws \Paulina\Boooking\Exceptions\BillableNotFoundException
      */
     private function prepareReceiptVoucher(
@@ -302,8 +302,8 @@ class BillingService
         ?array $taxes,
         array $data
     ): array {
-        $txType = $data['payment']['cash'] > 0 ? Cashbook::TX_CRV : Cashbook::TX_BRV;
-        $cashbook = $this->prepareCashbook($clientId, $txType, $data);
+        $txType = $data['payment']['cash'] > 0 ? Journal::TX_CRV : Journal::TX_BRV;
+        $journal = $this->prepareJournal($clientId, $txType, $data);
 
         $entries1 = $this->debitCashBalance($data['payment']['cash']);
         $entries2 = $this->debitBankBalances($data['payment']);
@@ -312,14 +312,14 @@ class BillingService
 
         $entries = collect($entries1)->concat($entries2)->concat($entries3)->concat($entries4);
 
-        return ['cashbook' => $cashbook, 'entries' => $entries->toArray(), 'arrear' => null];
+        return ['journal' => $journal, 'entries' => $entries->toArray(), 'arrear' => null];
     }
 
     /**
      * It prepares data for a JV voucher. A JV voucher is created when payment
      * is made using multiple payment methods. The combination of JV, CRV and
      * BRV vouchers are created in this case. The prepared data is ready to be
-     * inserted into cashbooks, cashbook_entries, and customer_arrears tables.
+     * inserted into journals, journal_entries, and customer_arrears tables.
      *
      * @param int $clientId
      * @param string $voucherCategory
@@ -327,7 +327,7 @@ class BillingService
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array|null $taxes
      * @param array $data
-     * @return array contains three keys cashbook, entries and arrear
+     * @return array contains three keys journal, entries and arrear
      * @throws
      */
     private function prepareJvVouchers(
@@ -340,33 +340,33 @@ class BillingService
     ): array {
         $vouchers = [];
 
-        //prepare jv cashbook, journel entries, and add to vouchers
-        $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_JV, $data);
+        //prepare jv journal, journel entries, and add to vouchers
+        $journal = $this->prepareJournal($clientId, Journal::TX_JV, $data);
         $entries1 = $this->debitReceivable($data['total']);
         $entries2 = $this->debitExpenditures($data);
         $entries3 = $this->creditIncomeAndLiabilities($bookings, $products, $taxes, $data);
         $entries = collect($entries1)->concat($entries2)->concat($entries3)->toArray();
-        $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
-        $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
+        $arrear = $this->prepareCustomerArrear($journal, $entries, $voucherCategory);
+        $vouchers[] = ['journal' => $journal, 'entries' => $entries, 'arrear' => $arrear];
 
-        //prepare crv cashbook, journel entries, and add to vouchers
+        //prepare crv journal, journel entries, and add to vouchers
         if ($data['payment']['cash'] > 0) {
-            $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_CRV, $data);
+            $journal = $this->prepareJournal($clientId, Journal::TX_CRV, $data);
             $entries1 = $this->debitCashBalance($data['payment']['cash']);
             $entries2 = $this->creditReceivable($data['payment']['cash']);
             $entries = collect($entries1)->concat($entries2)->toArray();
-            $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
-            $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
+            $arrear = $this->prepareCustomerArrear($journal, $entries, $voucherCategory);
+            $vouchers[] = ['journal' => $journal, 'entries' => $entries, 'arrear' => $arrear];
         }
 
-        //prepare brv cashbook, journel entries, and add to vouchers
+        //prepare brv journal, journel entries, and add to vouchers
         if ($data['payment']['credit_card'] > 0 || $data['payment']['debit_card'] > 0) {
-            $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_BRV, $data);
+            $journal = $this->prepareJournal($clientId, Journal::TX_BRV, $data);
             $entries1 = $this->debitBankBalances($data['payment']);
             $entries2 = $this->creditReceivable(collect($entries1)->sum('debit'));
             $entries = collect($entries1)->concat($entries2)->toArray();
-            $arrear = $this->prepareCustomerArrear($cashbook, $entries, $voucherCategory);
-            $vouchers[] = ['cashbook' => $cashbook, 'entries' => $entries, 'arrear' => $arrear];
+            $arrear = $this->prepareCustomerArrear($journal, $entries, $voucherCategory);
+            $vouchers[] = ['journal' => $journal, 'entries' => $entries, 'arrear' => $arrear];
         }
 
         return $vouchers;
@@ -378,18 +378,18 @@ class BillingService
      * a single voucher. If it is found more than once then only the last found
      * value of CONSIDER_GOOD will added to arrears.
      *
-     * @param array $cashbook
+     * @param array $journal
      * @param array $entries
      * @param string $voucherCategory
      * @return null|array an arrear against a single voucher or a null
      */
-    private function prepareCustomerArrear(array $cashbook, array $entries, string $voucherCategory): ?array
+    private function prepareCustomerArrear(array $journal, array $entries, string $voucherCategory): ?array
     {
         if ($voucherCategory != static::VOUCHER_JV_WITH_ARREAR) {
             return null;
         }
 
-        $arrear = ['is_adjustment' => $cashbook['is_adjustment'], 'customer_id' => $cashbook['customer_id']];
+        $arrear = ['is_adjustment' => $journal['is_adjustment'], 'customer_id' => $journal['customer_id']];
         foreach ($entries as $journel) {
             if (Arr::exists($journel, 'dr_id') && $journel['dr_id'] === CoaLevel3::CONSIDER_GOOD) {
                 $arrear['receivable_amount'] = $journel['debit'];
@@ -405,14 +405,14 @@ class BillingService
     }
 
     /**
-     * prepares the data for a single record of cashbook table.
+     * prepares the data for a single record of journal table.
      *
      * @param int $clientId
      * @param string $txType transaction type
      * @param array $data
-     * @return array the data for cashbook table
+     * @return array the data for journal table
      */
-    private function prepareCashbook(int $clientId, string $txType, array $data): array
+    private function prepareJournal(int $clientId, string $txType, array $data): array
     {
         return [
             'tx_type' => $txType,
@@ -428,11 +428,11 @@ class BillingService
     }
 
     /**
-     * prepares the data for a single debit entry into cashbook_entries table.
+     * prepares the data for a single debit entry into journal_entries table.
      * It caters only CASH_IN_HAND head of chart of account.
      *
      * @param float $amount
-     * @return array the data for cashbook_entries table or an empty
+     * @return array the data for journal_entries table or an empty
      */
     private function debitCashBalance(float $amount): array
     {
@@ -444,13 +444,13 @@ class BillingService
     }
 
     /**
-     * prepares the data for a debit entries into cashbook_entries table. It caters
+     * prepares the data for a debit entries into journal_entries table. It caters
      * all the heads of "Bank Balances". Currently, it takes CREDIT_CARD and
      * DEBIT_CARD into consideration. It also prepares entries for bank charges
      * if any charges for the use credit card or debit card are configured.
      *
      * @param array $payment contains information e.g cash, credit_card or etc.
-     * @return array the data for cashbook_entries table or an empty
+     * @return array the data for journal_entries table or an empty
      */
     private function debitBankBalances(array $payment): array
     {
@@ -479,10 +479,10 @@ class BillingService
     /**
      * It caters DISCOUNT, PROMOTION heads of chart of account as of now. If
      * discount or a promotion is applied then prepares the data for the debit
-     * entries into cashbook_entries table.
+     * entries into journal_entries table.
      *
      * @param array $data
-     * @return array the data for cashbook_entries table or an empty
+     * @return array the data for journal_entries table or an empty
      */
     private function debitExpenditures(array $data): array
     {
@@ -508,10 +508,10 @@ class BillingService
 
     /**
      * It caters CONSIDER_GOOD head of chart of account only and prepares the
-     * data for a debit entry into cashbook_entries table.
+     * data for a debit entry into journal_entries table.
      *
      * @param float $amount
-     * @return array the data for cashbook_entries table
+     * @return array the data for journal_entries table
      */
     private function debitReceivable(float $amount): array
     {
@@ -529,7 +529,7 @@ class BillingService
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param array|null $taxes
      * @param array $data
-     * @return array the data for cashbook_entries table
+     * @return array the data for journal_entries table
      */
     private function creditIncomeAndLiabilities(Collection $bookings, Collection $products, ?array $taxes, array $data): array
     {
@@ -575,10 +575,10 @@ class BillingService
 
     /**
      * It caters CONSIDER_GOOD head of chart of account only and prepares the
-     * data for a credit entry into cashbook_entries table.
+     * data for a credit entry into journal_entries table.
      *
      * @param float $amount
-     * @return array the data for cashbook_entries table
+     * @return array the data for journal_entries table
      */
     private function creditReceivable(float $amount): array
     {

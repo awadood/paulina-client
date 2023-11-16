@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Booking\Service;
 
 use App\Models\BillRefund;
-use App\Models\Cashbook;
+use App\Models\Journal;
 use App\Models\CoaLevel3;
 use App\Models\CoreConfig;
 use App\Models\DiscountType;
@@ -44,8 +44,8 @@ class RefundService
 
     /**
      * It refunds items (products or services) of a bill. The process involves
-     * inserting records into the tables: bill_refunds, cashbooks,
-     * cashbook_entries, and updates payment information of the bills, bookings,
+     * inserting records into the tables: bill_refunds, journals,
+     * journal_entries, and updates payment information of the bills, bookings,
      * product_stock_item_statuses.
      *
      * @param int $clientId
@@ -276,7 +276,7 @@ class RefundService
      * It prepares data for a JV voucher. A JV voucher is created when payment
      * is made using multiple payment methods. The combination of JV, CRV and
      * BRV vouchers are created in this case. The prepared data is ready to be
-     * inserted into cashbooks, cashbook_entries, and customer_arrears tables.
+     * inserted into journals, journal_entries, and customer_arrears tables.
      *
      * @param int $clientId
      * @param int $customerId
@@ -284,7 +284,7 @@ class RefundService
      * @param array $products
      * @param array|null $taxes
      * @param array $data
-     * @return array contains three keys cashbook, entries and arrear
+     * @return array contains three keys journal, entries and arrear
      * @throws
      */
     private function preparePaymentVoucher(
@@ -295,26 +295,26 @@ class RefundService
         ?array $taxes,
         array $data
     ): array {
-        //prepare cpv cashbook, journel entries, and add to vouchers
-        $cashbook = $this->prepareCashbook($clientId, Cashbook::TX_CPV, $customerId, $data);
+        //prepare cpv journal, journel entries, and add to vouchers
+        $journal = $this->prepareJournal($clientId, Journal::TX_CPV, $customerId, $data);
         $entries1 = $this->debitIncomeAndLiabilities($bookings, $products, $taxes);
         $entries2 = $this->creditCashBalance($data['total']);
         $entries3 = $this->creditExpenditures($data);
         $entries = collect($entries1)->concat($entries2)->concat($entries3)->toArray();
 
-        return ['cashbook' => $cashbook, 'entries' => $entries];
+        return ['journal' => $journal, 'entries' => $entries];
     }
 
     /**
-     * prepares the data for a single record of cashbook table.
+     * prepares the data for a single record of journal table.
      *
      * @param int $clientId
      * @param int $customerId
      * @param string $txType transaction type
      * @param array $data
-     * @return array the data for cashbook table
+     * @return array the data for journal table
      */
-    private function prepareCashbook(int $clientId, string $txType, int $customerId, array $data): array
+    private function prepareJournal(int $clientId, string $txType, int $customerId, array $data): array
     {
         return [
             'tx_type' => $txType,
@@ -339,7 +339,7 @@ class RefundService
      * @param array $bookings
      * @param array $products
      * @param array|null $taxes
-     * @return array the data for cashbook_entries table
+     * @return array the data for journal_entries table
      */
     private function debitIncomeAndLiabilities(array $bookings, array $products, ?array $taxes): array
     {
@@ -386,11 +386,11 @@ class RefundService
     }
 
     /**
-     * prepares the data for a single debit entry into cashbook_entries table.
+     * prepares the data for a single debit entry into journal_entries table.
      * It caters only CASH_IN_HAND head of chart of account.
      *
      * @param float $amount
-     * @return array the data for cashbook_entries table or an empty
+     * @return array the data for journal_entries table or an empty
      */
     private function creditCashBalance(float $amount): array
     {
@@ -404,10 +404,10 @@ class RefundService
     /**
      * It caters DISCOUNT, PROMOTION heads of chart of account as of now. If
      * discount or a promotion is applied then prepares the data for the credit
-     * entries into cashbook_entries table.
+     * entries into journal_entries table.
      *
      * @param array $data
-     * @return array the data for cashbook_entries table or an empty
+     * @return array the data for journal_entries table or an empty
      */
     private function creditExpenditures(array $data): array
     {

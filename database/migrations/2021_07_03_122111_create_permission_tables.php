@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Schema;
@@ -10,7 +11,8 @@ use Spatie\Permission\PermissionRegistrar;
  * Creates tables for user permissions.
  * @author Abdul Wadood
  */
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      *

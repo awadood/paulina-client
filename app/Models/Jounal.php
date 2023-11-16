@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
- * Class Cashbook
+ * Class Journal
  * @package App\Models
  * @author Abdul Wadood
  */
-class Cashbook extends AbstractLogModel
+class Journal extends AbstractLogModel
 {
     public const TX_CRV = 'CRV';
     public const TX_CPV = 'CPV';
@@ -51,7 +51,7 @@ class Cashbook extends AbstractLogModel
         parent::boot();
 
         static::creating(function ($model) {
-            $model->voucher_number = Cashbook::where('client_id', $model->client_id)
+            $model->voucher_number = Journal::where('client_id', $model->client_id)
                 ->where('tx_date', $model->tx_date)
                 ->where('tx_type', $model->tx_type)
                 ->max('voucher_number') + 1;
@@ -97,7 +97,7 @@ class Cashbook extends AbstractLogModel
      */
     public function entries(): HasMany
     {
-        return $this->hasMany(CashbookEntry::class);
+        return $this->hasMany(JournalEntry::class);
     }
 
     /**

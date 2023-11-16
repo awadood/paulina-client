@@ -1,10 +1,12 @@
 <?php
+
 declare(strict_types=1);
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      *
@@ -15,7 +17,7 @@ return new class extends Migration {
         $this->down();
 
         $this->checkIfClosedMonth();
-        $this->createTriggersOnAccountsCashbook();
+        $this->createTriggersOnAccountsJournal();
         $this->createTriggersOnProductStockItems();
     }
 
@@ -26,9 +28,9 @@ return new class extends Migration {
      */
     public function down()
     {
-        DB::unprepared('drop trigger if exists tr_cashbooks_bu on cashbooks');
-        DB::unprepared('drop trigger if exists tr_cashbooks_bi on cashbooks');
-        DB::unprepared('drop trigger if exists tr_cashbooks_bd on cashbooks');
+        DB::unprepared('drop trigger if exists tr_journals_bu on journals');
+        DB::unprepared('drop trigger if exists tr_journals_bi on journals');
+        DB::unprepared('drop trigger if exists tr_journals_bd on journals');
         DB::unprepared('drop function if exists check_if_tx_belongs_to_closed_month');
 
         DB::unprepared('drop trigger if exists tr_product_stock_items_ai on product_stock_items');
@@ -64,18 +66,18 @@ return new class extends Migration {
         DB::unprepared($triggerFunction);
     }
 
-    private function createTriggersOnAccountsCashbook()
+    private function createTriggersOnAccountsJournal()
     {
         $beforeDelete = '
-            CREATE TRIGGER tr_cashbooks_bd BEFORE DELETE ON public.cashbooks
+            CREATE TRIGGER tr_journals_bd BEFORE DELETE ON public.journals
             FOR EACH ROW EXECUTE PROCEDURE public.check_if_tx_belongs_to_closed_month();
         ';
         $beforeInsert = '
-            CREATE TRIGGER tr_cashbooks_bi BEFORE INSERT ON public.cashbooks
+            CREATE TRIGGER tr_journals_bi BEFORE INSERT ON public.journals
             FOR EACH ROW EXECUTE PROCEDURE public.check_if_tx_belongs_to_closed_month();
         ';
         $beforeUpdate = '
-            CREATE TRIGGER tr_cashbooks_bu BEFORE UPDATE ON public.cashbooks
+            CREATE TRIGGER tr_journals_bu BEFORE UPDATE ON public.journals
             FOR EACH ROW EXECUTE PROCEDURE public.check_if_tx_belongs_to_closed_month();
         ';
 

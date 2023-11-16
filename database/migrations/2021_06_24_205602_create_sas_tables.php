@@ -638,7 +638,7 @@ return new class extends Migration
             $table->foreign('promotion_id')->references('id')->on('promotions');
             $table->foreign('customer_id')->references('id')->on('customers');
         });
-        Schema::create('cashbooks', function (Blueprint $table) {
+        Schema::create('journals', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('tx_type');
             $table->date('tx_date');
@@ -666,13 +666,13 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('client_id')->references('id')->on('clients');
         });
-        Schema::create('cashbook_entries', function (Blueprint $table) {
+        Schema::create('journal_entries', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->decimal('debit')->default(0);
             $table->decimal('credit')->default(0);
             $table->string('dr_id')->nullable();
             $table->string('cr_id')->nullable();
-            $table->unsignedBigInteger('cashbook_id');
+            $table->unsignedBigInteger('journal_id');
             $table->unsignedBigInteger('service_id')->nullable();
             $table->unsignedBigInteger('product_id')->nullable();
             $table->unsignedBigInteger('employee_id')->nullable();
@@ -683,7 +683,7 @@ return new class extends Migration
 
             $table->index('dr_id', null, 'hash');
             $table->index('cr_id', null, 'hash');
-            $table->index('cashbook_id', null, 'hash');
+            $table->index('journal_id', null, 'hash');
             $table->index('service_id', null, 'hash');
             $table->index('product_id', null, 'hash');
             $table->index('employee_id', null, 'hash');
@@ -693,7 +693,7 @@ return new class extends Migration
 
             $table->foreign('dr_id')->references('id')->on('coa_level_3');
             $table->foreign('cr_id')->references('id')->on('coa_level_3');
-            $table->foreign('cashbook_id')->references('id')->on('cashbooks');
+            $table->foreign('journal_id')->references('id')->on('journals');
             $table->foreign('service_id')->references('id')->on('services');
             $table->foreign('product_id')->references('id')->on('products');
             $table->foreign('employee_id')->references('id')->on('employees');
@@ -706,7 +706,7 @@ return new class extends Migration
             $table->decimal('received_amount');
             $table->decimal('receivable_amount');
             $table->boolean('is_adjustment')->default(false);
-            $table->unsignedBigInteger('cashbook_id');
+            $table->unsignedBigInteger('journal_id');
             $table->unsignedBigInteger('bill_id');
             $table->unsignedBigInteger('customer_id');
             $table->timestamps();
@@ -714,7 +714,7 @@ return new class extends Migration
             $table->index('customer_id', null, 'hash');
             $table->index('bill_id', null, 'hash');
 
-            $table->foreign('cashbook_id')->references('id')->on('cashbooks');
+            $table->foreign('journal_id')->references('id')->on('journals');
             $table->foreign('bill_id')->references('id')->on('bills');
             $table->foreign('customer_id')->references('id')->on('customers');
         });
@@ -749,11 +749,11 @@ return new class extends Migration
             $table->text('description');
             $table->string('invoice_path')->nullable();
             $table->unsignedBigInteger('expense_id');
-            $table->unsignedBigInteger('cashbook_id');
+            $table->unsignedBigInteger('journal_id');
             $table->timestamps();
 
             $table->foreign('expense_id')->references('id')->on('expenses');
-            $table->foreign('cashbook_id')->references('id')->on('cashbooks');
+            $table->foreign('journal_id')->references('id')->on('journals');
         });
         Schema::create('marketing_documents', function (Blueprint $table) {
             $table->bigIncrements('id');
@@ -869,8 +869,8 @@ return new class extends Migration
         Schema::dropIfExists('expenses');
         Schema::dropIfExists('closed_months');
         Schema::dropIfExists('customer_arrears');
-        Schema::dropIfExists('cashbook_entries');
-        Schema::dropIfExists('cashbooks');
+        Schema::dropIfExists('journal_entries');
+        Schema::dropIfExists('journals');
         Schema::dropIfExists('promotion_customer');
         Schema::dropIfExists('promotion_coupon_uses');
         Schema::dropIfExists('promotion_coupons');

@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Schema;
@@ -9,7 +10,8 @@ use Illuminate\Database\Migrations\Migration;
  * Creates activity logs tables
  * @author Abdul Wadood
  */
-return new class extends Migration {
+return new class extends Migration
+{
     public function up()
     {
         Schema::connection(config('activitylog.database_connection'))
