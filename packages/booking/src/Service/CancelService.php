@@ -54,7 +54,7 @@ class CancelService
 
         //prepare vouchers for reversing transactions
         $vouchers = [];
-        foreach ($bill->journals as $journal) {
+        foreach ($journals as $journal) {
             $arrJournal = collect($journal->toArray())->except(['id', 'created_at', 'updated_at'])->toArray();
             $arrJournal['user_id'] = $user->id;
             $arrJournal['user_name'] = $user->name;
@@ -76,6 +76,7 @@ class CancelService
 
                 $entries[] = $arrEntry;
             }
+
             $vouchers[] = ['journal' => $arrJournal, 'entries' => $entries];
         }
 
