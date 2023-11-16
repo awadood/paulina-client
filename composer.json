@@ -13,7 +13,7 @@
         "laravel/fortify": "^1.10",
         "laravel/framework": "^10.0",
         "laravel/sanctum": "^3.2",
-        "laravel/telescope": "^4.14",
+        "laravel/telescope": "^4.17",
         "lezhnev74/pasvl": "^1.0",
         "spatie/laravel-activitylog": "^4.4",
         "spatie/laravel-fractal": "^6.0",
@@ -65,9 +65,7 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": [
-                "laravel/telescope"
-            ]
+            "dont-discover": []
         },
         "merge-plugin": {
             "require": [
