@@ -32,18 +32,6 @@ class Customer extends AbstractLogModel
 
     // Lifecycle
 
-    public static function boot()
-    {
-        parent::boot();
-
-        static::creating(function ($model) {
-            $model->group_id = CustomerGroup::where('default', true)
-                ->where('client_id', $model->client_id)
-                ->first()
-                ->id;
-        });
-    }
-
     // Relationships
 
     /**

@@ -58,7 +58,7 @@ class CancelService
             $arrJournal = collect($journal->toArray())->except(['id', 'created_at', 'updated_at'])->toArray();
             $arrJournal['user_id'] = $user->id;
             $arrJournal['user_name'] = $user->name;
-            $arrJournal['narration'] = 'canceling the bill';
+            $arrJournal['narration'] = 'Canceling the bill';
             $arrJournal['tx_type'] = self::VOUCHERS[$arrJournal['tx_type']];
 
             $entries = [];
