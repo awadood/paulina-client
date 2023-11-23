@@ -21,7 +21,7 @@ class ProductGroupRepository extends BaseRepository implements IProductGroupRepo
     /**
      * @inheritDoc
      */
-    public function list(int $clientId): Collection|static
+    public function list(int $clientId): Collection
     {
         return ProductGroup::where('client_id', $clientId)
             ->orderBy('active', 'desc')

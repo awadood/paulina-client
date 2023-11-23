@@ -16,9 +16,9 @@ use Illuminate\Database\Eloquent\Collection;
 interface IProductGroupRepository extends IBaseRepository
 {
     /**
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function list(int $clientId): Collection|static;
+    public function list(int $clientId): Collection;
 
     /**
      * @param \App\Models\ProductGroup $productGroup

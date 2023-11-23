@@ -36,15 +36,16 @@ class ActionService
             foreach ($cart[self::$productsOrServices[$action['on']]] as $soldItem) {
                 //if sold item is eligible for discount
                 if ($groupIds->contains($soldItem->group_id) || $ids->contains($soldItem->id)) {
+                    $retailPrice = $soldItem->retail_price ?? $soldItem->stockItemStatus->retail_price;
                     switch ($action['discount_type']) {
                         case Constant::ACTION_DISCOUNT_TYPE_FIXED:
                             $discount += $action['discount_value'];
                             break;
                         case Constant::ACTION_DISCOUNT_TYPE_NEW_PRICE:
-                            $discount += $soldItem->retail_price - $action['discount_value'];
+                            $discount += $retailPrice - $action['discount_value'];
                             break;
                         case Constant::ACTION_DISCOUNT_TYPE_PERCENTAGE:
-                            $discount += round($soldItem->retail_price * $action['discount_value'] / 100, 2);
+                            $discount += round($retailPrice * $action['discount_value'] / 100, 2);
                             break;
                     }
                 }

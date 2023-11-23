@@ -22,7 +22,7 @@ class ProductRepository extends BaseRepository implements IProductRepository
     /**
      * @inheritDoc
      */
-    public function list(int $clientId, array $productIds = [], bool $active = null): Collection|static
+    public function list(int $clientId, array $productIds = [], bool $active = null): Collection
     {
         $stock = ProductStock::where('client_id', $clientId)->first();
         $builder = Product::with('stockItemStatus')->with('group')

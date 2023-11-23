@@ -18,9 +18,9 @@ interface IProductRepository extends IBaseRepository
     /**
      * @param int $clientId
      * @param array $productIds if particular products are needed.
-     * @return \Illuminate\Database\Eloquent\Collection|$this
+     * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function list(int $clientId, array $productIds = [], bool $active = null): Collection|static;
+    public function list(int $clientId, array $productIds = [], bool $active = null): Collection;
 
     /**
      * @param \App\Models\Product $product
