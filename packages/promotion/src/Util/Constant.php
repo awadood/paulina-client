@@ -25,4 +25,6 @@ class Constant
     public const ACTION_DISCOUNT_TYPE_FIXED = 'fixed';
     public const ACTION_DISCOUNT_TYPE_PERCENTAGE = 'percentage';
     public const ACTION_DISCOUNT_TYPE_NEW_PRICE = 'new_price';
+
+    public const PRODUCT_QUANTITY = 'product_quantities';
 }

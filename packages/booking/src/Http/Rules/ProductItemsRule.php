@@ -23,8 +23,8 @@ class ProductItemsRule implements ValidationRule
     {
         $this->pattern = [
             '*' => [
-                "product_id" => ':number :int :positive',
-                "quantity" => ':number :int :positive',
+                'product_id' => ':number :int :positive',
+                'quantity' => ':number :int :positive',
                 'final_price' => ':number :positive',
             ],
         ];

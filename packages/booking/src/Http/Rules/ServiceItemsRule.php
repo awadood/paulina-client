@@ -23,7 +23,7 @@ class ServiceItemsRule implements ValidationRule
     {
         $this->pattern = [
             '*' => [
-                "booking_id" => ':number :int :positive',
+                'booking_id' => ':number :int :positive',
                 'final_price' => ':number :positive',
             ],
         ];

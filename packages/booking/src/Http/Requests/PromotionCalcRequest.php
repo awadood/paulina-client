@@ -6,6 +6,7 @@ namespace Paulina\Booking\Http\Requests;
 
 use App\Http\Rules\IntegerArrayRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Paulina\Booking\Http\Rules\ProductItemsRule;
 
 /**
  * Class PromotionCalcRequest
@@ -35,7 +36,7 @@ class PromotionCalcRequest extends FormRequest
             'customer_id' => ['required', 'integer'],
             'billing_date' => ['required', 'date_format:Y-m-d'],
             'services' => ['present', new IntegerArrayRule],
-            'products' => ['present', new IntegerArrayRule],
+            'products' => ['present', new ProductItemsRule],
             'promotions' => ['present', new IntegerArrayRule],
         ];
     }

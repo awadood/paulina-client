@@ -81,6 +81,7 @@ class PromotionService
         Carbon $billingDate,
         array $serviceIds,
         array $productIds,
+        array $quantities,
         array $promotionIds
     ): array {
         $appliedPromotions = [];
@@ -98,6 +99,7 @@ class PromotionService
             Constant::CONDITION_CUSTOMER => [$customer],
             Constant::CONDITION_PRODUCT => $products,
             Constant::CONDITION_SERVICE => $services,
+            Constant::PRODUCT_QUANTITY => $quantities,
         ];
 
         foreach ($promotions as $promotion) {

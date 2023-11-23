@@ -103,12 +103,18 @@ class BillController extends Controller
     {
         $data = $request->validated();
 
+        $productIds = collect($data['products'])->pluck('product_id')->toArray();
+        $quantities = collect($data['products'])->mapWithKeys(function (array $item, int $key) {
+            return [$item['product_id'] => $item['quantity']];
+        })->toArray();
+
         $appliedPromotions = $this->promotionService->calculatePromotionAmount(
             (int) session('client_id'),
             $data['customer_id'],
             Carbon::createFromFormat('Y-m-d', $data['billing_date']),
             $data['services'],
-            $data['products'],
+            $productIds,
+            $quantities,
             $data['promotions']
         );
 
