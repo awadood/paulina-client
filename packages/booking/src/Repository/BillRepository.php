@@ -131,16 +131,6 @@ class BillRepository implements IBillRepository
         /** @var \App\Models\Bill $bill */
         $bill = Bill::create($billData);
 
-        foreach ($vouchersData as $voucher) {
-            /** @var \App\Models\Journal $journal */
-            $journal = $bill->journals()->create($voucher['journal']);
-            $journal->entries()->createMany($voucher['entries']);
-            if ($voucher['arrear']) {
-                $voucher['arrear']['bill_id'] = $bill->id;
-                $journal->arrear()->create($voucher['arrear']);
-            }
-        }
-
         foreach ($bookings as $booking) {
             $booking->bill_id = $bill->id;
             $booking->save();

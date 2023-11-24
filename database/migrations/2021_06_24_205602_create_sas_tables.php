@@ -343,6 +343,7 @@ return new class extends Migration
             $table->decimal('balance');
             $table->boolean('adjust_balance');
             $table->boolean('is_canceled');
+            $table->boolean('is_closed')->default(false)->comment('closed means no more editing. Journal entries has been passed');
             $table->text('notes')->nullable();
             $table->string('user_name');
             $table->text('bookings_serialized')->nullable()->comment('It is an array of bookings');
@@ -350,6 +351,7 @@ return new class extends Migration
             $table->text('promotions_serialized')->nullable()->comment('It is an array of promotions');
             $table->text('products_serialized')->nullable()->comment('It is an array of products');
             $table->text('taxes_serialized')->nullable()->comment('It is an array keyed as gst, vat, other, models');
+            $table->text('vouchers_serialized')->comment('Vouchers: each voucher array is keyed as journal, entries, arrear');
             $table->text('package_serialized')->nullable();
             $table->unsignedBigInteger('package_id')->nullable();
             $table->unsignedBigInteger('customer_id');

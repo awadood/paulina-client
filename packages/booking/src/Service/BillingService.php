@@ -118,8 +118,6 @@ class BillingService
         $this->updateBookingPaymentInfo($bookings, $data['services'], $data['payment']);
         $this->updateStockItemStatus($products, $data['products']);
 
-        $bill = $this->prepareBill($clientId, $bookings, $products, $discount, $promotions, $taxes, $data);
-
         $voucherCategory = $this->determineVoucherCategory($data['total'], $data['payment']);
         $vouchers = [];
         switch ($voucherCategory) {
@@ -135,6 +133,8 @@ class BillingService
         }
 
         $this->checkGeneralJournalHealth($vouchers);
+
+        $bill = $this->prepareBill($clientId, $bookings, $products, $discount, $promotions, $taxes, $vouchers, $data);
 
         return $this->repository->createBill($bill, $vouchers, $bookings, $products);
     }
@@ -198,8 +198,9 @@ class BillingService
      * @param \Illuminate\Database\Eloquent\Collection $bookings
      * @param \Illuminate\Database\Eloquent\Collection $products
      * @param \App\Models\Discount|null $discount
-     * @param \App\Models\Promotion|null $promotion
-     * @param array $taxes
+     * @param array|null $promotions
+     * @param array|null $taxes
+     * @param array $vouchers
      * @param array $data
      * @return array
      */
@@ -208,8 +209,9 @@ class BillingService
         Collection $bookings,
         Collection $products,
         ?Discount $discount,
-        ?array $promotions,
-        ?array $taxes,
+        array|null $promotions,
+        array|null $taxes,
+        array $vouchers,
         array $data
     ): array {
         $transformedBookings = fractal($bookings, new BookingTransformer)->toArray();
@@ -241,6 +243,7 @@ class BillingService
             'balance' => $data['payment']['balance'],
             'adjust_balance' => $data['payment']['adjust_balance'],
             'is_canceled' => false,
+            'is_closed' => false,
             'notes' => $data['notes'],
             'user_name' => $this->authUser->name,
             'bookings_serialized' => $bookings->count() > 0 ? serialize($transformedBookings) : null,
@@ -248,6 +251,7 @@ class BillingService
             'taxes_serialized' => $taxes ? serialize($taxes) : null,
             'discount_serialized' => $discount ? serialize($transformedDiscount) : null,
             'promotions_serialized' => $promotions ? serialize($promotions) : null,
+            'vouchers_serialized' => serialize($vouchers),
             'package_serialized' => null,
             'package_id' => null,
             'customer_id' => $data['customer_id'],

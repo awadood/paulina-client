@@ -51,6 +51,9 @@ class PromotionVerifier
 
         $serviceIds = $bookings->pluck('service_id')->all();
         $productIds = $products->pluck('product_id')->all();
+        $quantities = collect($data['products'])->mapWithKeys(function (array $product) {
+            return [$product['product_id'] => $product['quantity']];
+        })->toArray();
         $promotionIds = collect($data['promotion']['promotions'])->map(function ($promotion) {
             return $promotion['id'];
         })->toArray();
@@ -61,6 +64,7 @@ class PromotionVerifier
             Carbon::createFromFormat('Y-m-d', $data['tx_date']),
             $serviceIds,
             $productIds,
+            $quantities,
             $promotionIds
         );
 
