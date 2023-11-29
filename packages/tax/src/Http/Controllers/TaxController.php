@@ -33,7 +33,7 @@ class TaxController extends Controller
     public function index(): JsonResponse
     {
         $taxes = $this->repository->list((int) session('client_id'));
-        return response()->json(fractal()->collection($taxes)->transformWith(new TaxTransformer())->toArray());
+        return response()->json(fractal()->collection($taxes)->transformWith(new TaxTransformer)->toArray());
     }
 
     /**
@@ -62,7 +62,7 @@ class TaxController extends Controller
 
         $tax = $this->repository->create($data);
 
-        return response()->json(fractal()->item($tax)->transformWith(new TaxTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($tax)->transformWith(new TaxTransformer)->toArray(), 201);
     }
 
     /**
@@ -73,7 +73,7 @@ class TaxController extends Controller
      */
     public function show(TaxRate $tax): JsonResponse
     {
-        return response()->json(fractal()->item($tax)->transformWith(new TaxTransformer())->toArray());
+        return response()->json(fractal()->item($tax)->transformWith(new TaxTransformer)->toArray());
     }
 
     /**
@@ -86,7 +86,7 @@ class TaxController extends Controller
 
         $this->repository->update($tax, $data);
 
-        return response()->json(fractal()->item($tax)->transformWith(new TaxTransformer())->toArray());
+        return response()->json(fractal()->item($tax)->transformWith(new TaxTransformer)->toArray());
     }
 
     /**

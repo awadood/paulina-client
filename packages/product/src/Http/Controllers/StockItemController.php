@@ -49,7 +49,7 @@ class StockItemController extends Controller
         $this->repository->create($data);
 
         $product = Product::with(['stockItemStatus', 'group'])->find($data['product_id']);
-        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer)->toArray(), 201);
     }
 
     /**

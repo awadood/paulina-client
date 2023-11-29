@@ -33,7 +33,7 @@ class CustomerController extends Controller
     public function index(): JsonResponse
     {
         $customers = $this->repository->list((int)session('client_id'));
-        return response()->json(fractal()->collection($customers)->transformWith(new CustomerTransformer())->toArray());
+        return response()->json(fractal()->collection($customers)->transformWith(new CustomerTransformer)->toArray());
     }
 
     /**
@@ -52,7 +52,7 @@ class CustomerController extends Controller
         $criteria[] = ['col' => 'contact_number', 'op' => 'like', 'value' => '%' . $data['query'] . '%'];
 
         $customers = $this->repository->search((int)session('client_id'), $criteria);
-        return response()->json(fractal()->collection($customers)->transformWith(new CustomerTransformer())->toArray());
+        return response()->json(fractal()->collection($customers)->transformWith(new CustomerTransformer)->toArray());
     }
 
     /**
@@ -67,7 +67,7 @@ class CustomerController extends Controller
 
         $customer = $this->repository->create($data);
 
-        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer)->toArray(), 201);
     }
 
     /**
@@ -78,7 +78,7 @@ class CustomerController extends Controller
      */
     public function show(Customer $customer): JsonResponse
     {
-        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray());
+        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer)->toArray());
     }
 
     /**
@@ -91,7 +91,7 @@ class CustomerController extends Controller
 
         $this->repository->update($customer, $data);
 
-        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer())->toArray());
+        return response()->json(fractal()->item($customer)->transformWith(new CustomerTransformer)->toArray());
     }
 
     /**

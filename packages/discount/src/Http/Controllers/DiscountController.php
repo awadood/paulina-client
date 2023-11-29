@@ -34,7 +34,7 @@ class DiscountController extends Controller
     public function index(): JsonResponse
     {
         $discounts = $this->repository->list((int) session('client_id'));
-        return response()->json(fractal()->collection($discounts)->transformWith(new DiscountTransformer())->toArray());
+        return response()->json(fractal()->collection($discounts)->transformWith(new DiscountTransformer)->toArray());
     }
 
     /**
@@ -49,7 +49,7 @@ class DiscountController extends Controller
 
         $discount = $this->repository->create($data);
 
-        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer)->toArray(), 201);
     }
 
     /**
@@ -60,7 +60,7 @@ class DiscountController extends Controller
      */
     public function show(Discount $discount): JsonResponse
     {
-        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer())->toArray());
+        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer)->toArray());
     }
 
     /**
@@ -73,7 +73,7 @@ class DiscountController extends Controller
 
         $this->repository->update($discount, $data);
 
-        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer())->toArray());
+        return response()->json(fractal()->item($discount)->transformWith(new DiscountTransformer)->toArray());
     }
 
     /**

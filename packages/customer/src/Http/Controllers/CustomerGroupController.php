@@ -33,7 +33,7 @@ class CustomerGroupController extends Controller
     {
         $customerGroups = $this->repository->list((int)session('client_id'));
         return response()->json(
-            fractal()->collection($customerGroups)->transformWith(new CustomerGroupTransformer())->toArray()
+            fractal()->collection($customerGroups)->transformWith(new CustomerGroupTransformer)->toArray()
         );
     }
 
@@ -50,7 +50,7 @@ class CustomerGroupController extends Controller
         $customerGroup = $this->repository->create($data);
 
         return response()->json(
-            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer())->toArray(),
+            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer)->toArray(),
             201
         );
     }
@@ -64,7 +64,7 @@ class CustomerGroupController extends Controller
     public function show(CustomerGroup $customerGroup): JsonResponse
     {
         return response()->json(
-            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer())->toArray()
+            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer)->toArray()
         );
     }
 
@@ -79,7 +79,7 @@ class CustomerGroupController extends Controller
         $this->repository->update($customerGroup, $data);
 
         return response()->json(
-            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer())->toArray()
+            fractal()->item($customerGroup)->transformWith(new CustomerGroupTransformer)->toArray()
         );
     }
 

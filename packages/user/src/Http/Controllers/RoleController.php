@@ -33,7 +33,7 @@ class RoleController extends Controller
     public function index(): JsonResponse
     {
         $roles = $this->repository->list((int) session('client_id'), auth()->id());
-        return response()->json(fractal()->collection($roles)->transformWith(new RoleTransformer())->toArray());
+        return response()->json(fractal()->collection($roles)->transformWith(new RoleTransformer)->toArray());
     }
 
     /**
@@ -47,7 +47,7 @@ class RoleController extends Controller
 
         $role = $this->repository->registerNewRole(session('client_id'), $data);
 
-        return response()->json(fractal()->item($role)->transformWith(new RoleTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($role)->transformWith(new RoleTransformer)->toArray(), 201);
     }
 
     /**
@@ -58,7 +58,7 @@ class RoleController extends Controller
      */
     public function show(Role $role): JsonResponse
     {
-        return response()->json(fractal()->item($role)->transformWith(new RoleTransformer())->toArray());
+        return response()->json(fractal()->item($role)->transformWith(new RoleTransformer)->toArray());
     }
 
     /**
@@ -71,7 +71,7 @@ class RoleController extends Controller
 
         $this->repository->update($role, $data);
 
-        return response()->json(fractal()->item($role)->transformWith(new RoleTransformer())->toArray());
+        return response()->json(fractal()->item($role)->transformWith(new RoleTransformer)->toArray());
     }
 
     /**

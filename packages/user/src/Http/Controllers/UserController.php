@@ -35,7 +35,7 @@ class UserController extends Controller
     public function index(): JsonResponse
     {
         $users = $this->repository->list((int) session('client_id'));
-        return response()->json(fractal()->collection($users)->transformWith(new UserTransformer())->toArray());
+        return response()->json(fractal()->collection($users)->transformWith(new UserTransformer)->toArray());
     }
 
     /**
@@ -49,7 +49,7 @@ class UserController extends Controller
 
         $user = $this->repository->addNewUser((int) session('client_id'), $employee, $role, $data['password']);
 
-        return response()->json(fractal()->item($user)->transformWith(new UserTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($user)->transformWith(new UserTransformer)->toArray(), 201);
     }
 
     /**
@@ -60,7 +60,7 @@ class UserController extends Controller
      */
     public function show(User $user): JsonResponse
     {
-        return response()->json(fractal()->item($user)->transformWith(new UserTransformer())->toArray());
+        return response()->json(fractal()->item($user)->transformWith(new UserTransformer)->toArray());
     }
 
     /**
@@ -73,7 +73,7 @@ class UserController extends Controller
 
         $this->repository->update($user, $data);
 
-        return response()->json(fractal()->item($user)->transformWith(new UserTransformer())->toArray());
+        return response()->json(fractal()->item($user)->transformWith(new UserTransformer)->toArray());
     }
 
     /**

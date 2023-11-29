@@ -34,7 +34,7 @@ class EmployeeController extends Controller
     public function index(): JsonResponse
     {
         $employees = $this->repository->list((int) session('client_id'));
-        return response()->json(fractal()->collection($employees)->transformWith(new EmployeeTransformer())->toArray());
+        return response()->json(fractal()->collection($employees)->transformWith(new EmployeeTransformer)->toArray());
     }
 
     /**
@@ -45,7 +45,7 @@ class EmployeeController extends Controller
     public function specialists(): JsonResponse
     {
         $employees = $this->repository->listSpecialists((int) session('client_id'));
-        return response()->json(fractal()->collection($employees)->transformWith(new SpecialistTransformer())->toArray());
+        return response()->json(fractal()->collection($employees)->transformWith(new SpecialistTransformer)->toArray());
     }
 
     /**
@@ -62,7 +62,7 @@ class EmployeeController extends Controller
 
         $employee = $this->repository->create($data);
 
-        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer)->toArray(), 201);
     }
 
     /**
@@ -73,7 +73,7 @@ class EmployeeController extends Controller
      */
     public function show(Employee $employee): JsonResponse
     {
-        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer())->toArray());
+        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer)->toArray());
     }
 
     /**
@@ -87,7 +87,7 @@ class EmployeeController extends Controller
 
         $this->repository->update($employee, $data);
 
-        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer())->toArray());
+        return response()->json(fractal()->item($employee)->transformWith(new EmployeeTransformer)->toArray());
     }
 
     /**

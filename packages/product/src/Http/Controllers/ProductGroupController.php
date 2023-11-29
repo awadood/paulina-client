@@ -34,7 +34,7 @@ class ProductGroupController extends Controller
     {
         $productGroups = $this->repository->list((int)session('client_id'));
         return response()->json(
-            fractal()->collection($productGroups)->transformWith(new ProductGroupTransformer())->toArray()
+            fractal()->collection($productGroups)->transformWith(new ProductGroupTransformer)->toArray()
         );
     }
 
@@ -51,7 +51,7 @@ class ProductGroupController extends Controller
         $productGroup = $this->repository->create($data);
 
         return response()->json(
-            fractal()->item($productGroup)->transformWith(new ProductGroupTransformer())->toArray(),
+            fractal()->item($productGroup)->transformWith(new ProductGroupTransformer)->toArray(),
             201
         );
     }
@@ -65,7 +65,7 @@ class ProductGroupController extends Controller
     public function show(ProductGroup $productGroup): JsonResponse
     {
         return response()->json(
-            fractal()->item($productGroup)->transformWith(new ProductGroupTransformer())->toArray()
+            fractal()->item($productGroup)->transformWith(new ProductGroupTransformer)->toArray()
         );
     }
 
@@ -80,7 +80,7 @@ class ProductGroupController extends Controller
         $this->repository->update($productGroup, $data);
 
         return response()->json(
-            fractal()->item($productGroup)->transformWith(new ProductGroupTransformer())->toArray()
+            fractal()->item($productGroup)->transformWith(new ProductGroupTransformer)->toArray()
         );
     }
 

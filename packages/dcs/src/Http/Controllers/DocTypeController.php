@@ -34,7 +34,7 @@ class DocTypeController extends Controller
     {
         $dates = $this->repository->list((int) session('client_id'));
         return response()->json(
-            fractal()->collection($dates)->transformWith(new DocTypeTransformer())->toArray()
+            fractal()->collection($dates)->transformWith(new DocTypeTransformer)->toArray()
         );
     }
 
@@ -51,7 +51,7 @@ class DocTypeController extends Controller
         $documentType = $this->repository->create($data);
 
         return response()->json(
-            fractal()->item($documentType)->transformWith(new DocTypeTransformer())->toArray(),
+            fractal()->item($documentType)->transformWith(new DocTypeTransformer)->toArray(),
             201
         );
     }
@@ -65,7 +65,7 @@ class DocTypeController extends Controller
     public function show(DocumentType $documentType): JsonResponse
     {
         return response()->json(
-            fractal()->item($documentType)->transformWith(new DocTypeTransformer())->toArray()
+            fractal()->item($documentType)->transformWith(new DocTypeTransformer)->toArray()
         );
     }
 
@@ -80,7 +80,7 @@ class DocTypeController extends Controller
         $this->repository->update($documentType, $data);
 
         return response()->json(
-            fractal()->item($documentType)->transformWith(new DocTypeTransformer())->toArray()
+            fractal()->item($documentType)->transformWith(new DocTypeTransformer)->toArray()
         );
     }
 

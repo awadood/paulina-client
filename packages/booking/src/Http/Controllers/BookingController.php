@@ -53,7 +53,7 @@ class BookingController extends Controller
         $date = request('agenda_date') ? request()->validate($rule) : ['agenda_date' => $today];
 
         $bookings = $this->repository->listBookings((int) session('client_id'), $date['agenda_date']);
-        $bookings = fractal()->collection($bookings)->transformWith(new BookingTransformer());
+        $bookings = fractal()->collection($bookings)->transformWith(new BookingTransformer);
 
         return response()->json($bookings->toArray());
     }
@@ -89,7 +89,7 @@ class BookingController extends Controller
         $data['contact_number'] = $customer->contact_number;
 
         $booking = $this->repository->create($data);
-        $booking = fractal()->item($booking)->transformWith(new BookingTransformer())->toArray();
+        $booking = fractal()->item($booking)->transformWith(new BookingTransformer)->toArray();
 
         return response()->json($booking, 201);
     }
@@ -102,7 +102,7 @@ class BookingController extends Controller
      */
     public function show(Booking $booking): JsonResponse
     {
-        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer)->toArray());
     }
 
     /**
@@ -117,7 +117,7 @@ class BookingController extends Controller
 
         $this->repository->update($booking, $data);
 
-        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer)->toArray());
     }
 
     /**
@@ -132,7 +132,7 @@ class BookingController extends Controller
 
         $this->repository->update($booking, $data);
 
-        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer)->toArray());
     }
 
     /**
@@ -149,7 +149,7 @@ class BookingController extends Controller
 
         $this->agendaService->updateBookingState($booking, $data);
 
-        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer)->toArray());
     }
 
     /**
@@ -165,7 +165,7 @@ class BookingController extends Controller
 
         $this->repository->update($booking, $data);
 
-        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer())->toArray());
+        return response()->json(fractal()->item($booking)->transformWith(new BookingTransformer)->toArray());
     }
 
     /**

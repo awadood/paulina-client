@@ -35,7 +35,7 @@ class ExpenseController extends Controller
     {
         $expenses = $this->repository->list((int)session('client_id'));
         return response()->json(
-            fractal()->collection($expenses)->transformWith(new ExpenseTransformer())->toArray()
+            fractal()->collection($expenses)->transformWith(new ExpenseTransformer)->toArray()
         );
     }
 
@@ -51,7 +51,7 @@ class ExpenseController extends Controller
 
         $expense = $this->repository->create($data);
 
-        return response()->json(fractal()->item($expense)->transformWith(new ExpenseTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($expense)->transformWith(new ExpenseTransformer)->toArray(), 201);
     }
 
     /**
@@ -62,7 +62,7 @@ class ExpenseController extends Controller
      */
     public function show(Expense $expense): JsonResponse
     {
-        return response()->json(fractal()->item($expense)->transformWith(new ExpenseTransformer())->toArray());
+        return response()->json(fractal()->item($expense)->transformWith(new ExpenseTransformer)->toArray());
     }
 
     /**
@@ -75,7 +75,7 @@ class ExpenseController extends Controller
 
         $this->repository->update($expense, $data);
 
-        return response()->json(fractal()->item($expense)->transformWith(new ExpenseTransformer())->toArray());
+        return response()->json(fractal()->item($expense)->transformWith(new ExpenseTransformer)->toArray());
     }
 
     /**

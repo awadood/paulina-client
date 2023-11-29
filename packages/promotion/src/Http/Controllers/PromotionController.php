@@ -34,7 +34,7 @@ class PromotionController extends Controller
     public function index(): JsonResponse
     {
         $promotions = $this->repository->list((int) session('client_id'));
-        $promotions = fractal()->collection($promotions)->transformWith(new PromotionTransformer())->toArray();
+        $promotions = fractal()->collection($promotions)->transformWith(new PromotionTransformer)->toArray();
         return response()->json($promotions);
     }
 
@@ -47,7 +47,7 @@ class PromotionController extends Controller
     {
         $promotion = $this->repository->createPromotion((int) session('client_id'), $this->validatedData());
 
-        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer)->toArray(), 201);
     }
 
     /**
@@ -58,7 +58,7 @@ class PromotionController extends Controller
      */
     public function show(Promotion $promotion): JsonResponse
     {
-        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray());
+        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer)->toArray());
     }
 
     /**
@@ -71,7 +71,7 @@ class PromotionController extends Controller
 
         $this->repository->update($promotion, $data);
 
-        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray());
+        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer)->toArray());
     }
 
     /**
@@ -85,7 +85,7 @@ class PromotionController extends Controller
         $data = $request->validated();
         $this->repository->updatePatch($promotion, $data['patch'], $data);
 
-        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer())->toArray());
+        return response()->json(fractal()->item($promotion)->transformWith(new PromotionTransformer)->toArray());
     }
 
     /**

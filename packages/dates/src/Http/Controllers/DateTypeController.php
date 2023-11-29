@@ -34,7 +34,7 @@ class DateTypeController extends Controller
     {
         $dates = $this->repository->list((int) session('client_id'));
         return response()->json(
-            fractal()->collection($dates)->transformWith(new DateTypeTransformer())->toArray()
+            fractal()->collection($dates)->transformWith(new DateTypeTransformer)->toArray()
         );
     }
 
@@ -51,7 +51,7 @@ class DateTypeController extends Controller
         $dateType = $this->repository->create($data);
 
         return response()->json(
-            fractal()->item($dateType)->transformWith(new DateTypeTransformer())->toArray(),
+            fractal()->item($dateType)->transformWith(new DateTypeTransformer)->toArray(),
             201
         );
     }
@@ -65,7 +65,7 @@ class DateTypeController extends Controller
     public function show(DateType $dateType): JsonResponse
     {
         return response()->json(
-            fractal()->item($dateType)->transformWith(new DateTypeTransformer())->toArray()
+            fractal()->item($dateType)->transformWith(new DateTypeTransformer)->toArray()
         );
     }
 
@@ -80,7 +80,7 @@ class DateTypeController extends Controller
         $this->repository->update($dateType, $data);
 
         return response()->json(
-            fractal()->item($dateType)->transformWith(new DateTypeTransformer())->toArray()
+            fractal()->item($dateType)->transformWith(new DateTypeTransformer)->toArray()
         );
     }
 

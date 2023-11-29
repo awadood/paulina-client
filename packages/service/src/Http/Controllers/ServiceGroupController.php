@@ -34,7 +34,7 @@ class ServiceGroupController extends Controller
     {
         $serviceGroups = $this->repository->list((int)session('client_id'));
         return response()->json(
-            fractal()->collection($serviceGroups)->transformWith(new ServiceGroupTransformer())->toArray()
+            fractal()->collection($serviceGroups)->transformWith(new ServiceGroupTransformer)->toArray()
         );
     }
 
@@ -51,7 +51,7 @@ class ServiceGroupController extends Controller
         $serviceGroup = $this->repository->create($data);
 
         return response()->json(
-            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer())->toArray(),
+            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer)->toArray(),
             201
         );
     }
@@ -65,7 +65,7 @@ class ServiceGroupController extends Controller
     public function show(ServiceGroup $serviceGroup): JsonResponse
     {
         return response()->json(
-            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer())->toArray()
+            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer)->toArray()
         );
     }
 
@@ -80,7 +80,7 @@ class ServiceGroupController extends Controller
         $this->repository->update($serviceGroup, $data);
 
         return response()->json(
-            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer())->toArray()
+            fractal()->item($serviceGroup)->transformWith(new ServiceGroupTransformer)->toArray()
         );
     }
 

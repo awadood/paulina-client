@@ -34,7 +34,7 @@ class ServiceController extends Controller
     public function index(): JsonResponse
     {
         $services = $this->repository->list((int) session('client_id'));
-        return response()->json(fractal()->collection($services)->transformWith(new ServiceTransformer())->toArray());
+        return response()->json(fractal()->collection($services)->transformWith(new ServiceTransformer)->toArray());
     }
 
     /**
@@ -55,7 +55,7 @@ class ServiceController extends Controller
         $criteria[] = ['col' => 'name', 'op' => 'ilike', 'value' => '%' . $data['name'] . '%'];
 
         $services = $this->repository->search((int)session('client_id'), $criteria);
-        return response()->json(fractal()->collection($services)->transformWith(new ServiceTransformer())->toArray());
+        return response()->json(fractal()->collection($services)->transformWith(new ServiceTransformer)->toArray());
     }
 
     /**
@@ -70,7 +70,7 @@ class ServiceController extends Controller
 
         $service = $this->repository->create($data);
 
-        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer)->toArray(), 201);
     }
 
     /**
@@ -81,7 +81,7 @@ class ServiceController extends Controller
      */
     public function show(Service $service): JsonResponse
     {
-        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer())->toArray());
+        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer)->toArray());
     }
 
     /**
@@ -94,7 +94,7 @@ class ServiceController extends Controller
 
         $this->repository->update($service, $data);
 
-        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer())->toArray());
+        return response()->json(fractal()->item($service)->transformWith(new ServiceTransformer)->toArray());
     }
 
     /**

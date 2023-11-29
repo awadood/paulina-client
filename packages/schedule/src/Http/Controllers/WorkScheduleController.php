@@ -37,7 +37,7 @@ class WorkScheduleController extends Controller
     public function index(): JsonResponse
     {
         $schedules = $this->repository->list((int) session('client_id'));
-        $schedules = fractal()->collection($schedules)->transformWith(new ScheduleTransformer())->toArray();
+        $schedules = fractal()->collection($schedules)->transformWith(new ScheduleTransformer)->toArray();
         return response()->json($schedules);
     }
 
@@ -55,7 +55,7 @@ class WorkScheduleController extends Controller
 
         $schedule = $this->scheduleService->findSchedule($date['agenda_date'], (int) session('client_id'));
 
-        return response()->json(fractal()->item($schedule)->transformWith(new ScheduleTransformer())->toArray());
+        return response()->json(fractal()->item($schedule)->transformWith(new ScheduleTransformer)->toArray());
     }
 
     /**
@@ -68,7 +68,7 @@ class WorkScheduleController extends Controller
     {
         $workSchedule = $this->scheduleService->addNewSchedule($request->validated(), (int)session('client_id'));
 
-        $schedule = fractal()->item($workSchedule)->transformWith(new ScheduleTransformer())->toArray();
+        $schedule = fractal()->item($workSchedule)->transformWith(new ScheduleTransformer)->toArray();
         return response()->json($schedule, 201);
     }
 
@@ -80,7 +80,7 @@ class WorkScheduleController extends Controller
      */
     public function show(WorkSchedule $schedule): JsonResponse
     {
-        $schedule = fractal()->item($schedule)->transformWith(new ScheduleTransformer())->toArray();
+        $schedule = fractal()->item($schedule)->transformWith(new ScheduleTransformer)->toArray();
         return response()->json($schedule);
     }
 
@@ -95,7 +95,7 @@ class WorkScheduleController extends Controller
     {
         $this->scheduleService->updateSchedule($schedule, $request->validated(), (int)session('client_id'));
 
-        $schedule = fractal()->item($schedule)->transformWith(new ScheduleTransformer())->toArray();
+        $schedule = fractal()->item($schedule)->transformWith(new ScheduleTransformer)->toArray();
         return response()->json($schedule);
     }
 

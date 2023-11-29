@@ -33,7 +33,7 @@ class ProductController extends Controller
     public function index(): JsonResponse
     {
         $products = $this->repository->list((int)session('client_id'));
-        return response()->json(fractal()->collection($products)->transformWith(new ProductTransformer())->toArray());
+        return response()->json(fractal()->collection($products)->transformWith(new ProductTransformer)->toArray());
     }
 
     /**
@@ -48,7 +48,7 @@ class ProductController extends Controller
 
         $product = $this->repository->create($data);
 
-        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray(), 201);
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer)->toArray(), 201);
     }
 
     /**
@@ -59,7 +59,7 @@ class ProductController extends Controller
      */
     public function show(Product $product): JsonResponse
     {
-        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray());
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer)->toArray());
     }
 
     /**
@@ -72,7 +72,7 @@ class ProductController extends Controller
 
         $this->repository->update($product, $data);
 
-        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer())->toArray());
+        return response()->json(fractal()->item($product)->transformWith(new ProductTransformer)->toArray());
     }
 
     /**
