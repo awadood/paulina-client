@@ -50,6 +50,15 @@ Route::put('/bookings/payment/status/{booking}', [BookingController::class, 'upd
 |--------------------------------------------------------------------------
 */
 
+Route::get('/bills/open', [BillController::class, 'indexOpen'])
+    ->name(config('permission.route.client.bill-open-bills'));
+
+Route::get('/bills/canceled', [BillController::class, 'indexCanceled'])
+    ->name(config('permission.route.client.bill-canceled-bills'));
+
+Route::get('/bills/recent', [BillController::class, 'indexRecent'])
+    ->name(config('permission.route.client.bill-recent-bills'));
+
 Route::get('/bills/billables/{agendaDate}/{customerId}', [BillController::class, 'showBillableBookings'])
     ->name(config('permission.route.client.bill-show-billables'));
 

@@ -30,6 +30,20 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
+    public function listBills(int $clientId, bool $isClosed, bool $isCanceled = null): Collection
+    {
+        $builder = Bill::with('customer')->where('client_id', $clientId)->where('is_closed', $isClosed);
+        if ($isClosed) {
+            $builder->latest('updated_at')->take(10);
+        } else {
+            $builder->where('is_canceled', $isCanceled ?? false);
+        }
+        return $builder->orderBy('billing_date', 'desc')->get();
+    }
+
+    /**
+     * @inheritDoc
+     */
     public function listBillableBookings(int $clientId, string $agendaDate, int $customerId): Collection
     {
         $from = Carbon::createFromFormat('Y-m-d', $agendaDate)->toDateString();

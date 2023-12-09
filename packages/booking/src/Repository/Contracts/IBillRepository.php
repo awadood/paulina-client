@@ -41,6 +41,18 @@ interface IBillRepository
     public function findBillableBookings(int $clientId, int $customerId, array $bookingIds): Collection;
 
     /**
+     * lists the generated bills either closed or open or canceled bills. Note
+     * that a bill is open if isClosed and isCanceled both equal false. If
+     * isClosed equals true then the value of isCanceled becomes meaningless.
+     * 
+     * @param int $clientId
+     * @param int $customerId
+     * @param array $bookingIds
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function listBills(int $clientId, bool $isClosed, bool $isCanceled = null): Collection;
+
+    /**
      * checks if the given product IDs belong to the client and the products 
      * are in stock.
      * 

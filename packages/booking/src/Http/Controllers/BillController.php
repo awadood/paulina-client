@@ -49,6 +49,45 @@ class BillController extends Controller
     }
 
     /**
+     * Display a listing of open bills
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function indexOpen(): JsonResponse
+    {
+        $bills = $this->billRepository->listBills((int)session('client_id'), false);
+        return response()->json(
+            fractal()->collection($bills)->transformWith(new BillTransformer)->toArray()
+        );
+    }
+
+    /**
+     * Display a listing of canceled bills
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function indexCanceled(): JsonResponse
+    {
+        $bills = $this->billRepository->listBills((int)session('client_id'), false, true);
+        return response()->json(
+            fractal()->collection($bills)->transformWith(new BillTransformer)->toArray()
+        );
+    }
+
+    /**
+     * Display a listing of recent bills
+     *
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function indexRecent(): JsonResponse
+    {
+        $bills = $this->billRepository->listBills((int)session('client_id'), true);
+        return response()->json(
+            fractal()->collection($bills)->transformWith(new BillTransformer)->toArray()
+        );
+    }
+
+    /**
      * Creates bill for a customer.
      *
      * @param \Paulina\Booking\Http\Requests\BillRequest $request
@@ -88,7 +127,7 @@ class BillController extends Controller
     {
         $bookings = $this->billRepository->listBillableBookings((int) session('client_id'), $agendaDate, $customerId);
 
-        return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer())->toArray());
+        return response()->json(fractal()->collection($bookings)->transformWith(new BookingTransformer)->toArray());
     }
 
     /**
@@ -129,7 +168,7 @@ class BillController extends Controller
      */
     public function show(Bill $bill): JsonResponse
     {
-        return response()->json(fractal()->item($bill)->transformWith(new BillTransformer())->toArray());
+        return response()->json(fractal()->item($bill)->transformWith(new BillTransformer)->toArray());
     }
 
     /**
@@ -144,6 +183,6 @@ class BillController extends Controller
 
         $this->cancelService->cancelBill(auth()->user(), $bill, $data['reason']);
 
-        return response()->json(fractal()->item($bill)->transformWith(new BillTransformer())->toArray());
+        return response()->json(fractal()->item($bill)->transformWith(new BillTransformer)->toArray());
     }
 }
