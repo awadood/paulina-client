@@ -46,6 +46,8 @@ class BillTransformer extends TransformerAbstract
             'package' => $bill->package_serialized !== null ? unserialize($bill->package_serialized) : null,
             'package_id' => $bill->package_id,
             'customer_id' => $bill->customer_id,
+            'customer_name' => $bill->customer->name,
+            'contact_number' => $bill->customer->contact_number,
             'user_id' => $bill->user_id,
             'client_id' => $bill->client_id,
         ];
