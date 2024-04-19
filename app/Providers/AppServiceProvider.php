@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Providers;
 
 use App\Models\PersonalAccessToken;
@@ -16,6 +14,7 @@ use Laravel\Sanctum\Sanctum;
 
 /**
  * Class AppServiceProvider
+ *
  * @package App\Providers
  * @author Abdul Wadood
  */
@@ -23,10 +22,8 @@ class AppServiceProvider extends ServiceProvider
 {
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         $this->app->bind(ICoreConfigDataRepository::class, CoreConfigDataRepository::class);
         $this->app->bind(IClientRepository::class, ClientRepository::class);
@@ -39,10 +36,8 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
     }

@@ -133,7 +133,7 @@ class CoaLevel3 extends AbstractModel
      */
     public function levelTwo(): BelongsTo
     {
-        return $this->belongsTo(CoaLevelTwo::class, 'level_two_id');
+        return $this->belongsTo(CoaLevel2::class, 'level_two_id');
     }
 
     /**
@@ -141,6 +141,6 @@ class CoaLevel3 extends AbstractModel
      */
     public function levelOne(): BelongsTo
     {
-        return $this->belongsTo(CoaLevelOne::class, 'level_one_id');
+        return $this->belongsTo(CoaLevel1::class, 'level_one_id');
     }
 }

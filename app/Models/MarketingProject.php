@@ -15,7 +15,17 @@ class MarketingProject extends AbstractLogModel
 {
     protected $fillable = ['name', 'notes', 'total_expense', 'date', 'client_id'];
 
-    protected $casts = ['total_expense' => 'float'];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'total_expense' => 'float',
+        ];
+    }
 
     // Relationships
 

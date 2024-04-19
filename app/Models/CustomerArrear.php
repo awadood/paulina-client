@@ -23,10 +23,18 @@ class CustomerArrear extends AbstractLogModel
         'customer_id',
     ];
 
-    protected $casts = [
-        'received_amount' => 'float',
-        'receivable_amount' => 'float',
-    ];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'received_amount' => 'float',
+            'receivable_amount' => 'float',
+        ];
+    }
 
     // Relationships
 

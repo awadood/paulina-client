@@ -1,5 +1,4 @@
 <?php
-declare(strict_types=1);
 
 use Paulina\Promotion\Util\OperatorBelongsTo;
 use Paulina\Promotion\Util\OperatorDoesNotBelongTo;

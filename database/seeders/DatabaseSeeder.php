@@ -8,6 +8,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Class DatabaseSeeder
+ * 
  * @package Database\Seeders
  * @author Abdul Wadood
  */
@@ -15,10 +16,8 @@ class DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         $this->call(CoreConfigSeeder::class);
         $this->call(AllStatusesSeeder::class);

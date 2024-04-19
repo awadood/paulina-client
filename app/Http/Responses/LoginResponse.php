@@ -29,6 +29,8 @@ class LoginResponse implements LoginResponseContract
         if ($request->wantsJson()) {
             $user = User::with('client')->with('permissions')->find($request->user()->id);
 
+            //TODO I should add set team id, user transformation must not be here.
+
             //as it is needed to load permissions in transformer therefore we are setting team id.
             app(PermissionRegistrar::class)->setPermissionsTeamId($user->client_id ?? 0);
 
@@ -39,7 +41,8 @@ class LoginResponse implements LoginResponseContract
             session(['client_id' => $user->client?->id]);
             session(['user' => $transformedUser]);
 
-            return response()->json($transformedUser);
+            // return response()->json($transformedUser);
+            return response()->json(status: 204);
         }
 
         return redirect()->intended(config('fortify.home'));

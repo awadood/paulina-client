@@ -28,11 +28,19 @@ class Service extends AbstractLogModel
         'client_id',
     ];
 
-    protected $casts = [
-        'retail_price' => 'float',
-        'cost_price' => 'float',
-        'commission' => 'float',
-    ];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'retail_price' => 'float',
+            'cost_price' => 'float',
+            'commission' => 'float',
+        ];
+    }
 
     // Relationships
 

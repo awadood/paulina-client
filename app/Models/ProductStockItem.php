@@ -24,11 +24,19 @@ class ProductStockItem extends AbstractLogModel
         'product_stock_id',
     ];
 
-    protected $casts = [
-        'cost_price' => 'float',
-        'retail_price' => 'float',
-        'sales_commission' => 'float',
-    ];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'cost_price' => 'float',
+            'retail_price' => 'float',
+            'sales_commission' => 'float',
+        ];
+    }
 
     // Relationships
 

@@ -28,7 +28,17 @@ class TaxRate extends AbstractLogModel
         'active',
     ];
 
-    protected $casts = ['amount' => 'float'];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'amount' => 'float',
+        ];
+    }
 
     // Relationships
 

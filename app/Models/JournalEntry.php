@@ -27,10 +27,18 @@ class JournalEntry extends AbstractLogModel
         'tax_rule_id',
     ];
 
-    protected $casts = [
-        'debit' => 'float',
-        'credit' => 'float',
-    ];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'debit' => 'float',
+            'credit' => 'float',
+        ];
+    }
 
     // Relationships
 
@@ -39,7 +47,7 @@ class JournalEntry extends AbstractLogModel
      */
     public function debitHead(): BelongsTo
     {
-        return $this->belongsTo(CoaLevelThree::class);
+        return $this->belongsTo(CoaLevel3::class);
     }
 
     /**
@@ -47,7 +55,7 @@ class JournalEntry extends AbstractLogModel
      */
     public function creditHead(): BelongsTo
     {
-        return $this->belongsTo(CoaLevelThree::class);
+        return $this->belongsTo(CoaLevel3::class);
     }
 
     /**

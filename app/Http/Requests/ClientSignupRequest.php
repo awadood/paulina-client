@@ -10,6 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 /**
  * Class ClientSignupRequest
+ *
  * @package App\Http\Requests
  * @author Abdul Wadood
  */

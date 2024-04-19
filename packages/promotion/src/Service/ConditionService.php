@@ -50,7 +50,7 @@ class ConditionService
             if (in_array($condition['type'], $this->singleConditions)) {
                 $operatorClass = config('promotion.operators.' . $condition['operator']);
                 /** @var \Paulina\Promotion\Util\Operator $operator */
-                $operator = app()->make($operatorClass);
+                $operator = app($operatorClass);
 
                 $applied = false;
                 foreach ($cart[$condition['type']] as $customerOrProductsOrServices) {

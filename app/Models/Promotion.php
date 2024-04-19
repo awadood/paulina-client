@@ -30,10 +30,18 @@ class Promotion extends AbstractLogModel
         'client_id',
     ];
 
-    protected $casts = [
-        'from_date' => 'date:Y-m-d H:i:s',
-        'to_date' => 'date:Y-m-d H:i:s',
-    ];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'from_date' => 'date:Y-m-d H:i:s',
+            'to_date' => 'date:Y-m-d H:i:s',
+        ];
+    }
 
     // Relationships
 

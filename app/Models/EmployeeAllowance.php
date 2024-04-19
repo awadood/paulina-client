@@ -15,7 +15,17 @@ class EmployeeAllowance extends AbstractLogModel
 {
     protected $fillable = ['amount', 'allowance_id', 'employee_id'];
 
-    protected $casts = ['amount' => 'float'];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'amount' => 'float',
+        ];
+    }
 
     // Relationships
 

@@ -37,7 +37,7 @@ class CoaLevel1 extends AbstractModel
      */
     public function levelTwo(): HasMany
     {
-        return $this->hasMany(CoaLevelTwo::class, 'level_one_id');
+        return $this->hasMany(CoaLevel2::class, 'level_one_id');
     }
 
     /**
@@ -45,6 +45,6 @@ class CoaLevel1 extends AbstractModel
      */
     public function levelThree(): HasMany
     {
-        return $this->hasMany(CoaLevelThree::class, 'level_one_id');
+        return $this->hasMany(CoaLevel3::class, 'level_one_id');
     }
 }

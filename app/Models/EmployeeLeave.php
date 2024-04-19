@@ -28,7 +28,17 @@ class EmployeeLeave extends AbstractLogModel
         'employee_id',
     ];
 
-    protected $casts = ['leave_date' => 'float'];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'leave_date' => 'float',
+        ];
+    }
 
     // Relationships
 

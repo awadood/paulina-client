@@ -7,6 +7,7 @@ namespace App\Http\Rules;
 use Closure;
 use App\Repository\Contracts\ICoreConfigDataRepository;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Support\Facades\App;
 
 /**
  * Class ServiceDurationRule
@@ -26,7 +27,7 @@ class ServiceDurationRule implements ValidationRule
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         /** @var ICoreConfigDataRepository $repository */
-        $repository = app()->make(ICoreConfigDataRepository::class);
+        $repository = app(ICoreConfigDataRepository::class);
         $configTSLength = $repository->getTimeSlotLength((int) session('client_id'));
 
         if (is_integer($value) && ((int) $value) % $configTSLength !== 0) {

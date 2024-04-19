@@ -39,10 +39,18 @@ class Journal extends AbstractLogModel
         'client_id',
     ];
 
-    protected $casts = [
-        'debit' => 'float',
-        'credit' => 'float',
-    ];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'debit' => 'float',
+            'credit' => 'float',
+        ];
+    }
 
     // Lifecycle
 

@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Actions\Fortify;
 
 use App\Models\User;
@@ -12,6 +10,7 @@ use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 /**
  * Class CreateNewUser
+ *
  * @package App\Actions\Fortify
  * @author Abdul Wadood
  */
@@ -22,11 +21,11 @@ class CreateNewUser implements CreatesNewUsers
     /**
      * Validate and create a newly registered user.
      *
-     * @param array $input
+     * @param  array<string, string>  $input
      * @return \App\Models\User
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function create(array $input)
+    public function create(array $input): User
     {
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],

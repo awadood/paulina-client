@@ -176,7 +176,7 @@ class PromotionCriteriaRule implements ValidationRule
     private function validateValue(array $condition): void
     {
         $operatorClass = config('promotion.operators.' . $condition['operator']);
-        $operator = app()->make($operatorClass);
+        $operator = app($operatorClass);
         if ($operator instanceof Operator) {
             $operator->validateValue($condition['value']);
         } else {

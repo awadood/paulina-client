@@ -9,13 +9,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * Class Discount
  * @package App\Models
- * @@author Abdul Wadood
+ * @author Abdul Wadood
  */
 class Discount extends AbstractLogModel
 {
     protected $fillable = ['name', 'amount', 'active', 'discount_type_code', 'customer_group_id', 'client_id'];
 
-    protected $casts = ['amount' => 'float'];
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'amount' => 'float',
+        ];
+    }
 
     // Relationships
 
