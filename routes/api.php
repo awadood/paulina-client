@@ -17,10 +17,8 @@ use App\Http\Controllers\UserController;
 |
 */
 
-//TODO remove these APIs
 Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/user/profile', [UserController::class, 'profile']);
-    Route::get('/user/data', [UserController::class, 'userData']);
+    Route::get('/user', [UserController::class, 'authenticatedUser']);
 });
 
 /*

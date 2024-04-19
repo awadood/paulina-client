@@ -13,7 +13,5 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/user', [UserController::class, 'profile'])->middleware('auth:sanctum');
-
 Route::get('/genders', [ConfigController::class, 'genders']);
 Route::post('/register/user', [UserController::class, 'register']);
