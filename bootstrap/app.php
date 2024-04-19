@@ -30,11 +30,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api([\App\Http\Middleware\TeamsPermission::class]);
         $middleware->web([\App\Http\Middleware\TeamsPermission::class]);
         $middleware->alias([
-            'role' => \Spatie\Permission\Middlewares\RoleMiddleware::class,
-            'permission' => \Spatie\Permission\Middlewares\PermissionMiddleware::class,
-            'role_or_permission' => \Spatie\Permission\Middlewares\RoleOrPermissionMiddleware::class,
+            'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
+            'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
+            'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
         ]);
-        $middleware->redirectTo(users: '/api/user/profile');
+        $middleware->redirectTo(users: '/user');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(function (Throwable $e, Request $request) {
