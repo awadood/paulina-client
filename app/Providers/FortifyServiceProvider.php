@@ -46,20 +46,6 @@ class FortifyServiceProvider extends ServiceProvider
                 ->where('client_id', '<>', null)
                 ->first();
 
-            //TODO I should add set team id, user transformation must not be here.
-            //TODO user data and user profile APIs must be replaced with /user that
-            //returns authenticated user and ensures the transformed user is set in session.
-
-            //as it is needed to load permissions in transformer therefore we are setting team id.
-            app(PermissionRegistrar::class)->setPermissionsTeamId($user->client_id ?? 0);
-
-            $transformedUser = fractal($user, UserTransformer::class)->toArray();
-
-            // set session values here if any.
-            session(['user_id' => $user->id]);
-            session(['client_id' => $user->client?->id]);
-            session(['user' => $transformedUser]);
-
             if ($user && Hash::check($request->password, $user->password)) {
                 return $user;
             }
