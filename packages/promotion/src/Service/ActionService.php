@@ -80,10 +80,10 @@ class ActionService
                 $discount = $retailPrice - $action['discount_value'];
                 break;
             case Constant::ACTION_DISCOUNT_TYPE_PERCENTAGE:
-                $discount = round($retailPrice * $action['discount_value'] / 100, 2);
+                $discount = $retailPrice * $action['discount_value'] / 100;
                 break;
         }
 
-        return $discount;
+        return round((float) $discount, 2);
     }
 }
