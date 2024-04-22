@@ -39,6 +39,7 @@ class BillRequest extends FormRequest
             'discount.id' => ['exclude_if:discount,null', 'required', 'integer', 'gt:0'],
             'discount.amount' => ['exclude_if:discount,null', 'required', 'numeric', 'gt:0'],
             'promotion' => ['present', 'nullable'],
+            //TODO decide whether or not to include zero amount promotion
             'promotion.total' => ['exclude_if:promotion,null', 'required', 'numeric', 'gt:0'],
             'promotion.promotions.*.id' => ['exclude_if:promotion,null', 'required', 'integer', 'gt:0'],
             'promotion.promotions.*.amount' => ['exclude_if:promotion,null', 'required', 'numeric', 'gt:0'],
