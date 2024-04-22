@@ -62,14 +62,14 @@ Route::get('/bills/recent', [BillController::class, 'indexRecent'])
 Route::get('/bills/billables/{agendaDate}/{customerId}', [BillController::class, 'showBillableBookings'])
     ->name(config('permission.route.client.bill-show-billables'));
 
+Route::get('/bills/{bill}', [BillController::class, 'show'])
+    ->name(config('permission.route.client.bill-show'));
+
 Route::post('/bills/calc/promotion', [BillController::class, 'calculatePromotionAmount'])
     ->name(config('permission.route.client.bill-calculate-promotion'));
 
 Route::post('/bills', [BillController::class, 'store'])
     ->name(config('permission.route.client.bill-create'));
-
-Route::get('/bills/{bill}', [BillController::class, 'show'])
-    ->name(config('permission.route.client.bill-show'));
 
 Route::post('/bills/refund', [BillController::class, 'refund'])
     ->name(config('permission.route.client.bill-refund'));
