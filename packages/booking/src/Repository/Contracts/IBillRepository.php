@@ -123,14 +123,23 @@ interface IBillRepository
     ): Bill;
 
     /**
-     * Marks the bill as canceled, updated the notes for canceling bill.
-     * Generates the new vouchers to reverse the transactions.
+     * Marks the bill as canceled and updates the notes for canceling bill.
+     *
+     * @param \App\Models\Bill $bill
+     * @param string $reason
+     * @return \App\Models\Bill
+     */
+    public function cancelOpenBill(Bill $bill, string $reason): Bill;
+
+    /**
+     * Marks the bill as canceled and updates the notes for canceling the
+     * bill. It also reverses the account transactions.
      *
      * @param \App\Models\Bill $bill
      * @param array $vouchersData
      * @return \App\Models\Bill
      */
-    public function cancelBill(Bill $bill, array $vouchersData): Bill;
+    public function cancelClosedBill(Bill $bill, array $vouchersData, string $reason): Bill;
 
     /**
      * @param array $billData

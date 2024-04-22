@@ -36,6 +36,7 @@ class BillTransformer extends TransformerAbstract
             'balance' => $bill->balance,
             'adjust_balance' => $bill->adjust_balance,
             'is_canceled' => $bill->is_canceled,
+            'is_closed' => $bill->is_closed,
             'notes' => $bill->notes,
             'user_name' => $bill->user_name,
             'bookings_serialized' => $bill->bookings_serialized !== null ? unserialize($bill->bookings_serialized) : null,

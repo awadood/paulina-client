@@ -33,27 +33,23 @@ class CancelService
 
     /**
      * It marks the bill as canceled. It generates the one or more vouchers to
-     * reverse the trasactions of the bill. The tables bills, journals,
-     * journal_entries are updated.
+     * reverse the trasactions of the bill if the bill is already closed. The 
+     * tables to updated are: bills, journals, journal_entries.
      *
-     * @param int $clientId
      * @param \App\Models\User $user
-     * @param array $data
+     * @param \App\Models\Bill $bill
+     * @param string $string
      * @return \App\Models\Bill
      */
     public function cancelBill(User $user, Bill $bill, string $reason): Bill
     {
-        $journals = $this->repository->findJournals($bill->id);
-        if ($journals->count() === 0) {
-            throw new InvalidJournalException;
+        if (!$bill->is_closed) {
+            return $this->repository->cancelOpenBill($bill, $reason);
         }
-
-        //mark bill as canceled
-        $bill->is_canceled = true;
-        $bill->notes = $reason;
 
         //prepare vouchers for reversing transactions
         $vouchers = [];
+        $journals = $this->repository->findJournals($bill->id);
         foreach ($journals as $journal) {
             $arrJournal = collect($journal->toArray())->except(['id', 'created_at', 'updated_at'])->toArray();
             $arrJournal['user_id'] = $user->id;
@@ -64,7 +60,7 @@ class CancelService
             $entries = [];
             foreach ($journal->entries as $entry) {
                 $arrEntry = collect($entry->toArray())->except(['id', 'created_at', 'updated_at'])->toArray();
-                //swap debit with debit
+                //swap debit with credit
                 $tmp = $arrEntry['debit'];
                 $arrEntry['debit'] = $arrEntry['credit'];
                 $arrEntry['credit'] = $tmp;
@@ -82,7 +78,7 @@ class CancelService
 
         $this->checkGeneralJournalHealth($vouchers);
 
-        return $this->repository->cancelBill($bill, $vouchers);
+        return $this->repository->cancelClosedBill($bill, $vouchers, $reason);
     }
 
     /**

@@ -22,6 +22,7 @@ use Paulina\Booking\Repository\Contracts\IBillRepository;
 
 /**
  * Class BillRepository
+ *
  * @package Paulina\Booking\Repository
  * @author Abdul Wadood
  */
@@ -146,8 +147,7 @@ class BillRepository implements IBillRepository
         $bill = Bill::create($billData);
 
         foreach ($bookings as $booking) {
-            $booking->bill_id = $bill->id;
-            $booking->save();
+            $booking->update(['bill_id' => $bill->id]);
         }
 
         foreach ($stockItemStatuses as $itemStatus) {
@@ -162,17 +162,35 @@ class BillRepository implements IBillRepository
     /**
      * @inheritDoc
      */
-    public function cancelBill(Bill $bill, array $vouchersData): Bill
+    public function closeBill(Bill $bill, array $vouchersData): Bill
+    {
+        return $bill;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function cancelOpenBill(Bill $bill, string $reason): Bill
+    {
+        $bill->update(['is_canceled' => true, 'reason' => $reason]);
+
+        return $bill;
+    }
+
+    /**
+     * @inheritDoc
+     */
+    public function cancelClosedBill(Bill $bill, array $vouchersData, string $reason): Bill
     {
         DB::beginTransaction();
+
+        $bill->update(['is_canceled' => true, 'reason' => $reason]);
 
         foreach ($vouchersData as $voucher) {
             /** @var \App\Models\Journal $journal */
             $journal = $bill->journals()->create($voucher['journal']);
             $journal->entries()->createMany($voucher['entries']);
         }
-
-        $bill->save();
 
         DB::commit();
 
