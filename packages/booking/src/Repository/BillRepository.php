@@ -39,7 +39,7 @@ class BillRepository implements IBillRepository
         } else {
             $builder->where('is_canceled', $isCanceled ?? false);
         }
-        return $builder->orderBy('billing_date', 'desc')->get();
+        return $builder->orderBy('updated_at', 'desc')->get();
     }
 
     /**

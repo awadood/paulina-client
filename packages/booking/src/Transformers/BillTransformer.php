@@ -51,6 +51,8 @@ class BillTransformer extends TransformerAbstract
             'contact_number' => $bill->customer->contact_number,
             'user_id' => $bill->user_id,
             'client_id' => $bill->client_id,
+            'created_at' => $bill->created_at,
+            'updated_at' => $bill->updated_at,
         ];
     }
 }
