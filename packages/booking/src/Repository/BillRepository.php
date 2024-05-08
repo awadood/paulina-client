@@ -172,7 +172,7 @@ class BillRepository implements IBillRepository
      */
     public function cancelOpenBill(Bill $bill, string $reason): Bill
     {
-        $bill->update(['is_canceled' => true, 'reason' => $reason]);
+        $bill->update(['is_canceled' => true, 'notes' => $reason]);
 
         return $bill;
     }
