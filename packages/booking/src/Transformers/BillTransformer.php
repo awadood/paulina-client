@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Paulina\Booking\Transformers;
 
 use App\Models\Bill;
+use Carbon\Carbon;
 use League\Fractal\TransformerAbstract;
 
 /**
@@ -51,8 +52,8 @@ class BillTransformer extends TransformerAbstract
             'contact_number' => $bill->customer->contact_number,
             'user_id' => $bill->user_id,
             'client_id' => $bill->client_id,
-            'created_at' => $bill->created_at,
-            'updated_at' => $bill->updated_at,
+            'created_at' => (new Carbon($bill->created_at))->toDateTimeString(),
+            'updated_at' => (new Carbon($bill->updated_at))->toDateTimeString(),
         ];
     }
 }
